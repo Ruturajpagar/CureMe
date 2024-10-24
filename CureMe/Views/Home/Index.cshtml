@@ -1,24 +1,23 @@
-﻿<div>
-    <label for="prompt">Enter your prompt:</label>
-    <input type="text" id="prompt" name="prompt" />
-    <button id="sendButton">Send</button>
+﻿@model CureMe.Models.DiseaseInfo
+
+<div>
+    <form asp-action="GetChatGptResponse" method="post">
+        <label for="prompt">Enter your prompt:</label>
+        <input type="text" id="prompt" name="Prompt" />
+        <button type="submit">Send</button>
+    </form>
 </div>
 
-<div id="responseContainer">
-    <h3>Response:</h3>
-    <p id="responseText"></p>
-</div>
-
-@section Scripts {
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $('#sendButton').click(function () {
-                var prompt = $('#prompt').val();
-                $.post('/Home/GetChatGptResponse', { prompt: prompt }, function (result) {
-                    $('#responseText').text(result);
-                })
-            });
-        });
-    </script>
+@if (Model != null)
+{
+    <p>Possible Disease Name: @(Model.PossibleDiseaseName != null ? string.Join(", ", Model.PossibleDiseaseName) : "No data available.")</p>
+    <p>Symptoms: @(Model.Symptoms != null ? string.Join(", ", Model.Symptoms) : "No data available.")</p>
+    <p>Home Remedies: @(Model.HomeRemedies != null ? string.Join(", ", Model.HomeRemedies) : "No data available.")</p>
+    <p>Category: @(Model.Category != null ? string.Join(", ", Model.Category) : "No data available.")</p>
 }
+
+<div>
+   
+    <a asp-controller="DoctorsList" asp-action="DoctorsList" asp-route-categories="@(Model.Category != null ? string.Join(", ", Model.Category) : "")">See Doctors</a>
+
+</div>

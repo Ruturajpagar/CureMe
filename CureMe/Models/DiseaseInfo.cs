@@ -2,8 +2,9 @@
 {
     public class DiseaseInfo
     {
-        public string PossibleDiseaseName { get; set; }
-        public string Symptoms { get; set; }
-        public string HomeRemedies { get; set; }
+        public List<string> PossibleDiseaseName { get; set; }
+        public List<string> Symptoms { get; set; }
+        public List<string> HomeRemedies { get; set; }
+        public List<string> Category {  get; set; }
     }
 }

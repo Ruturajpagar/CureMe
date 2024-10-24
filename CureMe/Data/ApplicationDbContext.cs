@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using CureMe.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Data
@@ -9,5 +10,7 @@ namespace CureMe.Data
             : base(options)
         {
         }
+
+        public DbSet<DoctorsDetails> DoctorsDetails { get; set; }
     }
 }

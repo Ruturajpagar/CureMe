@@ -1,0 +1,29 @@
+﻿@model List<DoctorsDetails>
+
+<h2>Doctors List</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Qualification</th>
+            <th>Short Address</th>
+            <th>GeoLocation</th>
+            <th>Category</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doctor in Model)
+        {
+            <tr>
+                <td>@doctor.Name</td>
+                <td>@doctor.Email</td>
+                <td>@doctor.Qualification</td>
+                <td>@doctor.ShortAddress</td>
+                <td>@doctor.GeoLocation</td>
+                <td>@doctor.Category</td>
+            </tr>
+        }
+    </tbody>
+</table>
