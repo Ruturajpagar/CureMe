@@ -1,0 +1,29 @@
+﻿using CureMe.Data;
+using CureMe.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace CureMe.Controllers
+{
+    public class MyAppointmentsController: Controller
+    {
+        private readonly ApplicationDbContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
+
+        public MyAppointmentsController( ApplicationDbContext context , UserManager<IdentityUser> userManager)
+        { 
+            _context = context;
+            _userManager = userManager;
+        }
+
+        public async Task<IActionResult> UserAppointments() 
+        {   
+            var userId = _userManager.GetUserId(User);
+
+            List<Appointment> appointments = await _context.Appointment.Where(a => a.UserId == userId).ToListAsync();
+
+            return View(appointments);
+        }
+    }
+}

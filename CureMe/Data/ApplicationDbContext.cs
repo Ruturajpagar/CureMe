@@ -12,5 +12,6 @@ namespace CureMe.Data
         }
 
         public DbSet<DoctorsDetails> DoctorsDetails { get; set; }
+        public DbSet<Appointment> Appointment { get; set; }
     }
 }

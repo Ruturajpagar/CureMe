@@ -7,6 +7,8 @@
 <div>@(Model.Category)</div>
 <div id='map'></div>
 
+<a class="btn btn-primary" asp-controller="Appointment" asp-action="Appointment" asp-route-doctorId="@(Model.Id)">Book Appointment</a>
+
 <script>
     var map = L.map('map').setView([@(Model.GeoLocation)], 13);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
