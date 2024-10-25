@@ -11,6 +11,7 @@
             <th>Short Address</th>
             <th>GeoLocation</th>
             <th>Category</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -23,6 +24,7 @@
                 <td>@doctor.ShortAddress</td>
                 <td>@doctor.GeoLocation</td>
                 <td>@doctor.Category</td>
+                <td><a class="btn btn-primary" asp-action="DoctorDetails" asp-route-id="@doctor.Id">See details</a></td>
             </tr>
         }
     </tbody>

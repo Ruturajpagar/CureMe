@@ -1,0 +1,16 @@
+﻿@model DoctorsDetails
+
+<div>@(Model.Name)</div>
+<div>@(Model.Email)</div>
+<div>@(Model.Qualification)</div>
+<div>@(Model.ShortAddress)</div>
+<div>@(Model.Category)</div>
+<div id='map'></div>
+
+<script>
+    var map = L.map('map').setView([@(Model.GeoLocation)], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+    }).addTo(map);
+    L.marker([@(Model.GeoLocation)]).addTo(map);
+</script>

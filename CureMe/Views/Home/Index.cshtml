@@ -18,6 +18,6 @@
 
 <div>
    
-    <a asp-controller="DoctorsList" asp-action="DoctorsList" asp-route-categories="@(Model.Category != null ? string.Join(", ", Model.Category) : "")">See Doctors</a>
+    <a class="btn btn-primary"  asp-controller="DoctorsList" asp-action="DoctorsList" asp-route-categories="@(Model.Category != null ? string.Join(", ", Model.Category) : "")">See Doctors</a>
 
 </div>

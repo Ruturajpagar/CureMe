@@ -34,5 +34,16 @@ namespace CureMe.Controllers
 
             return View(doctors);
         }
+
+        public async Task<IActionResult> DoctorDetails(int id) {
+            var doctorsDetails = await _context.DoctorsDetails.FirstOrDefaultAsync(d => d.Id == id);
+
+            if (doctorsDetails == null)
+            {
+                return NotFound();
+            }
+
+            return View(doctorsDetails);
+        }
     }
 }
