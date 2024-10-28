@@ -1,0 +1,50 @@
+﻿@model DoctorDetailsAndMeetingDetails
+
+<h1>Doctors Dashboard</h1>
+<div>Lets get verified</div>
+
+<form method="post">
+    <div class="row">
+        <label asp-for="DoctorsDetails.Name"></label>
+        <input asp-for="DoctorsDetails.Name" palceholder="Name" />
+    </div>
+    <div class="row">
+        <label asp-for="DoctorsDetails.Qualification"></label>
+        <input asp-for="DoctorsDetails.Qualification" palceholder="qualification" />
+    </div>
+    <div class="row">
+        <label asp-for="DoctorsDetails.ShortAddress"></label>
+        <input asp-for="DoctorsDetails.ShortAddress" palceholder="address" />
+    </div>
+    <div class="row">
+        <label asp-for="DoctorsDetails.Category"></label>
+        <input asp-for="DoctorsDetails.Category" palceholder="categorydropdown" />
+    </div>
+    <div class="row">
+        <label asp-for="DoctorsDetails.GeoLocation"></label>
+        <input asp-for="DoctorsDetails.GeoLocation" value="20.123455,12.123456" />
+    </div>
+    <div class="form-group">
+        <label asp-for="DoctorVerificationMeeting.Date"></label>
+        <input asp-for="DoctorVerificationMeeting.Date" class="form-control" type="date" />
+        <span asp-validation-for="DoctorVerificationMeeting.Date" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DoctorVerificationMeeting.Time"></label>
+        <select asp-for="DoctorVerificationMeeting.Time" class="form-control">
+            <option value="">Select a time</option>
+            @for (var hour = 7; hour <= 22; hour++)
+            {
+                for (var minute = 0; minute < 60; minute += 30)
+                {
+                    var timeValue = new TimeOnly(hour, minute);
+                    <option value="@timeValue">@timeValue.ToString(@"hh\:mm tt")</option>
+                    // Format as desired
+                }
+            }
+        </select>
+        <span asp-validation-for="DoctorVerificationMeeting.Time" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Submit</button>
+</form>

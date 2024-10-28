@@ -1,4 +1,7 @@
-﻿namespace CureMe.Models
+﻿using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+
+namespace CureMe.Models
 {
     public class DoctorsDetails
     {
@@ -9,5 +12,8 @@
         public string ShortAddress { get; set; }
         public string GeoLocation { get; set; }
         public string Category { get; set; }
+
+        [DefaultValue(false)]
+        public bool Verified { get; set; }
     }
 }
