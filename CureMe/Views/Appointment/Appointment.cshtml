@@ -10,6 +10,7 @@
     <input asp-for="DoctorName" hidden value="@(Model.DoctorName)" />
     <input asp-for="Appointment.Status" hidden value="Pending Approval" />
     <input asp-for="Appointment.UserId" hidden value="@(Model.Appointment.UserId)" />
+    <input asp-for="Appointment.UserName" hidden value="@(Model.Appointment.UserName)" />
 
     <div class="form-group">
         <label asp-for="Appointment.Date"></label>
@@ -27,7 +28,6 @@
                 {
                     var timeValue = new TimeOnly(hour, minute);
                     <option value="@timeValue">@timeValue.ToString(@"hh\:mm tt")</option>
-                    // Format as desired
                 }
             }
         </select>

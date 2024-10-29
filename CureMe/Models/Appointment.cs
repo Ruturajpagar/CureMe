@@ -4,6 +4,7 @@
     {
         public int Id { get; set; }
         public string UserId { get; set; }
+        public string UserName { get; set; }
         public int DoctorId { get; set; }
         public DateOnly Date { get; set; }
         public TimeOnly Time { get; set; }

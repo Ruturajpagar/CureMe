@@ -24,11 +24,12 @@ namespace CureMe.Controllers
         {
             var doctor = await _context.DoctorsDetails.FirstOrDefaultAsync(d => d.Id == doctorId);
 
-            var userId = _userManager.GetUserId(User);
+            var user = _userManager.GetUserAsync(User);
 
             var appointment = new Appointment
             { 
-                UserId = userId
+                UserId = user.Result.Id,
+                UserName = user.Result.Email
             };
 
             var doctorAndAppointmentView = new DoctorAndAppointment

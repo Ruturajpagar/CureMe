@@ -1,0 +1,7 @@
+﻿@model DoctorsDetails
+
+<div>Doctor Name To Verify: @Model.Name</div>
+<form method="post">
+    <input asp-for="Id" hidden value="@Model.Id" />
+    <button type="submit">Verify Him</button>
+</form>

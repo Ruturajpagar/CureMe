@@ -1,0 +1,8 @@
+﻿@model Appointment
+
+<div>@Model.UserId</div>
+
+<form method="post">
+    <input asp-for="Id" hidden value="@Model.Id" />
+    <button type="submit">Confirm Approve</button>
+</form>

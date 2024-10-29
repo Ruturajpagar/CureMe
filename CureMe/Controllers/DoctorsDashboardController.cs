@@ -3,7 +3,7 @@ using CureMe.Models;
 using CureMe.Models.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using SQLitePCL;
+using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
@@ -17,9 +17,19 @@ namespace CureMe.Controllers
             _userManager = userManager;
         }
 
-        public IActionResult DoctorsDashboard()
+        public async Task<IActionResult> DoctorsDashboard()
         {
-            
+            var userEmail = _userManager.GetUserAsync(User).Result.Email;
+            DoctorsDetails doctorsDetails = await _context.DoctorsDetails.FirstOrDefaultAsync(doctor => doctor.Email == userEmail);
+            @ViewBag.AppliedForVerification = "Not Applied";
+            if (doctorsDetails != null && !doctorsDetails.Verified)
+            {   
+                @ViewBag.AppliedForVerification = "Applied";
+            }
+            else if (doctorsDetails != null && doctorsDetails.Verified)
+            {
+                @ViewBag.AppliedForVerification = "Already Approved";
+            }
             return View();
         }
 
@@ -49,6 +59,8 @@ namespace CureMe.Controllers
                 _context.SaveChanges();
             }
 
+            //ensure logic if saveChanges failed
+            @ViewBag.AppliedForVerification = true;
             return View();
         }
     }
