@@ -130,6 +130,14 @@ namespace CureMe.Areas.Identity.Pages.Account
                 {
                     _logger.LogInformation("User created a new account with password.");
 
+                    if(user.IsDoctor)
+                    {
+                        await _userManager.AddToRoleAsync(user, "Doctor");
+                    }else
+                    {
+                        await _userManager.AddToRoleAsync(user, "Patient");
+                    }
+
                     var userId = await _userManager.GetUserIdAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                     code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
