@@ -53,7 +53,7 @@ namespace CureMe.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Appointment");
+                    b.ToTable("Appointment", (string)null);
                 });
 
             modelBuilder.Entity("CureMe.Models.DoctorVerificationMeeting", b =>
@@ -78,7 +78,7 @@ namespace CureMe.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("DoctorVerificationMeetings");
+                    b.ToTable("DoctorVerificationMeetings", (string)null);
                 });
 
             modelBuilder.Entity("CureMe.Models.DoctorsDetails", b =>
@@ -118,7 +118,7 @@ namespace CureMe.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("DoctorsDetails");
+                    b.ToTable("DoctorsDetails", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

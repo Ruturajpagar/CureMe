@@ -60,8 +60,7 @@ namespace CureMe.Controllers
             }
 
             //ensure logic if saveChanges failed
-            @ViewBag.AppliedForVerification = true;
-            return View();
+            return RedirectToAction("DoctorsDashboard");
         }
     }
 }

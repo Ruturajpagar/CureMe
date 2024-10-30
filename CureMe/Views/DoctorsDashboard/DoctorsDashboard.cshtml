@@ -1,12 +1,12 @@
-﻿
-
-@model DoctorDetailsAndMeetingDetails
+﻿@model DoctorDetailsAndMeetingDetails
 
 <h1>Doctors Dashboard</h1>
 <div>Lets get verified</div>
 @if (ViewBag.AppliedForVerification == "Not Applied")
 {  
     <form method="post">
+        <input asp-for="DoctorsDetails.GeoLocation" hidden value="20.123455,12.123456" />
+
         <div class="row">
             <label asp-for="DoctorsDetails.Name"></label>
             <input asp-for="DoctorsDetails.Name" palceholder="Name" />
@@ -22,11 +22,8 @@
         <div class="row">
             <label asp-for="DoctorsDetails.Category"></label>
             <input asp-for="DoctorsDetails.Category" palceholder="categorydropdown" />
-        </div>
-        <div class="row">
-            <label asp-for="DoctorsDetails.GeoLocation"></label>
-            <input asp-for="DoctorsDetails.GeoLocation" value="20.123455,12.123456" />
-        </div>
+        </div>        
+        <div id="map"></div>
         <div class="form-group">
             <label asp-for="DoctorVerificationMeeting.Date"></label>
             <input asp-for="DoctorVerificationMeeting.Date" class="form-control" type="date" />
@@ -61,3 +58,20 @@ else if (ViewBag.AppliedForVerification == "Already Approved")
     <div><a class="btn btn-primary" asp-controller="PatientAppointments" asp-action="PatientAppointmentsList">Patient Appointments</a></div>
 }
 
+<script>
+    var map = L.map('map').setView([19.987008, 73.784208], 13);
+    var marker = L.marker([19.987008, 73.784208]).addTo(map);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+    }).addTo(map);
+
+    map.on('click', function (e) {
+        var lat = e.latlng.lat;
+        var lng = e.latlng.lng;
+
+        marker.setLatLng([lat, lng]);
+        
+        document.querySelector('input[name="DoctorsDetails.GeoLocation"]').value = lat + ',' + lng;
+    });
+</script>
