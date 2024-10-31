@@ -5,16 +5,20 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Text.Encodings.Web;
 using System.Text;
+using CureMe.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
     public class AdminController: Controller
     {
+        private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IEmailSender _emailSender;
 
-        public AdminController(UserManager<IdentityUser> userManager, IEmailSender emailSender)
+        public AdminController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
         {
+            _context = context;
             _userManager = userManager;
             _emailSender = emailSender;
         }
@@ -59,6 +63,16 @@ namespace CureMe.Controllers
                 else
                 {
                     await _userManager.AddToRoleAsync(user, "Staff");
+
+                    DoctorVerificationMeeting meetingPreparation = new DoctorVerificationMeeting
+                    {
+                        StaffId = user.Id,
+                        DoctorId = 0,
+                        Date = DateOnly.Parse("2000-01-01"),
+                        Time = TimeOnly.Parse("04:00:00.1000000")
+                    };
+
+                    await _context.DoctorVerificationMeetings.AddAsync(meetingPreparation);
                 }
 
                 // Generate email confirmation token
@@ -105,6 +119,13 @@ namespace CureMe.Controllers
         {
             IdentityUser user = await _userManager.FindByIdAsync(id);
             await _userManager.DeleteAsync(user);
+
+            if (await _userManager.IsInRoleAsync(user, "Staff"))
+            {
+                await _context.DoctorVerificationMeetings
+                    .Where(m => m.StaffId == user.Id)
+                    .ExecuteDeleteAsync();
+            }
             return RedirectToAction("AdminDashboard");
         }
     }
