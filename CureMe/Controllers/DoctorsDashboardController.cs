@@ -1,7 +1,9 @@
-﻿using CureMe.Data;
+﻿using Azure.Core;
+using CureMe.Data;
 using CureMe.Models;
 using CureMe.Models.ViewModels;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
@@ -12,10 +14,12 @@ namespace CureMe.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
-        public DoctorsDashboardController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
+        private readonly IEmailSender _emailSender;
+        public DoctorsDashboardController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
         {
             _context = context;
             _userManager = userManager;
+            _emailSender = emailSender;
         }
 
         public async Task<IActionResult> DoctorsDashboard()
@@ -94,6 +98,33 @@ namespace CureMe.Controllers
                 };
                 _context.DoctorVerificationMeetings.Add(meeting);
                 _context.SaveChanges();
+
+                var doctor = await _userManager.FindByEmailAsync(userEmail);
+                var staff = await _userManager.FindByIdAsync(StaffIdWithLeastMeetings);
+
+                var htmlMessage = @"
+                    <html>
+                    <body>
+                        <div style='padding: 20px; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9;'>
+                            <h2 style='color: #4A90E2;'>New Doctor Verification Request</h2>
+                            <p style='font-size: 16px;'>
+                                A new verification has been requested by <strong>" + doctor.UserName + @"</strong>.
+                            </p>
+                            <p style='font-size: 16px;'>
+                                <strong>Date:</strong> " + meeting.Date + @"<br>
+                                <strong>Time:</strong> " + meeting.Time + @"
+                            </p>
+                            <p style='font-size: 16px;'>
+                                Please be ready to contact the doctor at the scheduled time.
+                            </p>
+                            <footer style='margin-top: 20px; font-size: 12px; color: #888;'>
+                                Thank you for your attention!
+                            </footer>
+                        </div>
+                    </body>
+                    </html>";
+
+                await _emailSender.SendEmailAsync(staff.Email, "Doctor Verification Requested", htmlMessage);
             }
 
             //ensure logic if saveChanges failed

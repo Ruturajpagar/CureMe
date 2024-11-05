@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
-using System.Text.Encodings.Web;
 using System.Text;
 using CureMe.Data;
 using Microsoft.EntityFrameworkCore;
+using Azure.Core;
 
 namespace CureMe.Controllers
 {
@@ -49,6 +49,7 @@ namespace CureMe.Controllers
             {
                 UserName = staffDetails.Email,
                 Email = staffDetails.Email,
+                EmailConfirmed = true
             };
 
             var result = await _userManager.CreateAsync(user, staffDetails.Password);
@@ -75,15 +76,40 @@ namespace CureMe.Controllers
                     await _context.DoctorVerificationMeetings.AddAsync(meetingPreparation);
                 }
 
+                var htmlMessage = @"
+                    <html>
+                    <body>
+                        <div style='padding: 20px; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9;'>
+                            <h2 style='color: #4A90E2;'>Account Created Successfully</h2>
+                            <p style='font-size: 16px;'>
+                                Admin has created an account for you with the following details:
+                            </p>
+                            <ul style='font-size: 16px;'>
+                                <li><strong>Email:</strong> " + user.Email + @"</li>
+                                <li><strong>Password:</strong> " + staffDetails.Password + @"</li>
+                                <li><strong>Role:</strong> " + (staffDetails.IsAdmin ? "Admin" : "Staff") + @"</li>
+                            </ul>
+                            <p style='font-size: 16px;'>
+                                Please keep your login details secure. You can log in to the application using your email and password.
+                            </p>
+                            <footer style='margin-top: 20px; font-size: 12px; color: #888;'>
+                                Thank you!
+                            </footer>
+                        </div>
+                    </body>
+                    </html>";
+
+                await _emailSender.SendEmailAsync(user.Email, "Your Account Created Successfully", htmlMessage);
+
                 // Generate email confirmation token
-                var userId = await _userManager.GetUserIdAsync(user);
-                var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-                code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+                //var userId = await _userManager.GetUserIdAsync(user);
+                //var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+                //code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
 
-                //decode and confirm the token
+                ////decode and confirm the token
 
-                code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
-                var result2 = await _userManager.ConfirmEmailAsync(user, code);
+                //code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
+                //var result2 = await _userManager.ConfirmEmailAsync(user, code);
 
 
                 //var callbackUrl = Url.Action(

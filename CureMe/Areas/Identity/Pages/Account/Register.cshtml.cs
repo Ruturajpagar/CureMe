@@ -146,9 +146,20 @@ namespace CureMe.Areas.Identity.Pages.Account
                         pageHandler: null,
                         values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
                         protocol: Request.Scheme);
-
-                    await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                        $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                    var htmlMessage = @"
+                        <html>
+                        <body>
+                            <div style='padding: 20px; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9;'>
+                                <h2 style='color: #4A90E2;'>Welcome To Cure Me!</h2>
+                                <p>To complete your registration, please confirm your account by <a href='" + HtmlEncoder.Default.Encode(callbackUrl) + @"' style='color: #4A90E2; text-decoration: none; font-weight: bold;'>clicking here</a>.</p>
+                                <p>Thank you for joining us!</p>
+                                <footer style='margin-top: 20px; font-size: 12px; color: #888;'>
+                                    <p>If you did not create an account, please do not click on above link.</p>
+                                </footer>
+                            </div>
+                        </body>
+                        </html>";
+                    await _emailSender.SendEmailAsync(Input.Email, "Confirm your email", htmlMessage);
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {

@@ -14,7 +14,7 @@
             <td>
                 @if(!doctor.Verified)
                 {
-                    <a asp-controller="StaffDashboard" asp-action="VerifyDoctor" asp-route-doctorId="@doctor.Id">Verify</a>
+                    <a asp-controller="StaffDashboard" asp-action="VerifyDoctor" asp-route-doctorId="@doctor.Id" asp-route-origin="StaffDashboard">Verify</a>
                 }
                 else
                 {
@@ -22,7 +22,7 @@
                 }
             </td>
             <td>
-                <a asp-controller="StaffDashboard" asp-action="RemoveDoctor" asp-route-doctorId="@doctor.Id">Remove</a>
+                <a asp-controller="StaffDashboard" asp-action="RemoveDoctor" asp-route-doctorId="@doctor.Id" asp-route-origin="StaffDashboard">Remove</a>
             </td>
         </tr>
     }
