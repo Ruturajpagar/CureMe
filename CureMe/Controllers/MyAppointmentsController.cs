@@ -1,5 +1,6 @@
 ﻿using CureMe.Data;
 using CureMe.Models;
+using CureMe.Models.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,7 @@ namespace CureMe.Controllers
             var userId = _userManager.GetUserId(User);
 
             List<Appointment> appointments = await _context.Appointment.Where(a => a.UserId == userId).ToListAsync();
+
 
             return View(appointments);
         }

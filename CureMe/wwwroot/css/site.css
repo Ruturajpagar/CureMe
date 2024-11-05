@@ -18,5 +18,7 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background-image: url("../Images/CureMeAppBg.jpg"); /* Image and overlay */
+    background-size: cover;
 }

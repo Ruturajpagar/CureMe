@@ -1,5 +1,10 @@
 ﻿@model IEnumerable<IdentityUser>
 
+@section Styles
+{
+    <link href="~/css/AdminDashboard.css" rel="stylesheet" />
+}
+
 <h2>Users in Role</h2>
 <div><a asp-controller="Admin" asp-action="CreateStaff">Add Staff</a></div>
 

@@ -3,7 +3,7 @@
 <table>
     <thead>
         <tr>
-            <th>DoctorId</th>
+            <th>Doctor Name</th>
             <th>Date</th>
             <th>Time</th>
             <th>Status</th>
@@ -13,7 +13,7 @@
         @foreach ( var appointment in Model )
         {
             <tr>
-                <td>@appointment.DoctorId</td>
+                <td>@appointment.DoctorName</td>
                 <td>@appointment.Date</td>
                 <td>@appointment.Time</td>
                 <td>@appointment.Status</td>

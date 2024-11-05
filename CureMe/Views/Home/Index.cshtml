@@ -1,14 +1,21 @@
 ﻿@model CureMe.Models.DiseaseInfo
 
+@section Styles
+{
+    <link href="~/css/Index.css" rel="stylesheet" />
+}
+
 <div>
     <form asp-action="GetChatGptResponse" method="post">
         <label for="prompt">Enter your prompt:</label>
         <input type="text" id="prompt" name="Prompt" />
         <button type="submit">Send</button>
     </form>
+
+    
 </div>
 
-@if (Model != null)
+@if (Model.Category != null)
 {
     <p>Possible Disease Name: @(Model.PossibleDiseaseName != null ? string.Join(", ", Model.PossibleDiseaseName) : "No data available.")</p>
     <p>Symptoms: @(Model.Symptoms != null ? string.Join(", ", Model.Symptoms) : "No data available.")</p>
@@ -19,5 +26,5 @@
 <div>
    
     <a class="btn btn-primary"  asp-controller="DoctorsList" asp-action="DoctorsList" asp-route-categories="@(Model.Category != null ? string.Join(", ", Model.Category) : "")">See Doctors</a>
-
+  
 </div>

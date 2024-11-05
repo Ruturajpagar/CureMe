@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="~/CureMe.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    @RenderSection("Styles", required: false)
     <style>
         #map {
             height: 500px;
@@ -64,7 +66,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2024 - CureMe - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2024 - CureMe
         </div>
 
     </footer>
