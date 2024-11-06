@@ -1,1 +1,85 @@
 ﻿
+
+/* Add a class to the main content so it grows and fills available space */
+.main-content {
+    flex-grow: 1; /* This ensures the content expands to fill available space */
+    padding: 20px;
+}
+
+/* Your form styling should remain the same */
+.form-container {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.btn-submit {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+    .btn-submit:hover {
+        background-color: #45a049;
+    }
+
+/* Information Display Section */
+.info-display {
+    margin-bottom: 30px;
+}
+
+    .info-display p {
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 10px 0;
+    }
+
+    .info-display strong {
+        color: #4CAF50;
+    }
+
+/* Button Styling */
+.see-doctors-btn {
+    text-align: center;
+}
+
+    .see-doctors-btn .btn-primary {
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 4px;
+        text-decoration: none;
+    }
+
+        .see-doctors-btn .btn-primary:hover {
+            background-color: #45a049;
+        }
+
+
+.text-shadow {
+    text-shadow: 0.2px 0.2px 0 red, /* shadow on the right and bottom */
+    -0.2px -0.2px 0 red, /* shadow on the left and top */
+    0.2px -0.2px 0 red, /* shadow on the left and top */
+    -0.2px 0.2px 0 red
+}

@@ -15,5 +15,7 @@ namespace CureMe.Models
 
         [DefaultValue(false)]
         public bool Verified { get; set; }
+        [DefaultValue(0)]
+        public double Distance { get; set; }
     }
 }

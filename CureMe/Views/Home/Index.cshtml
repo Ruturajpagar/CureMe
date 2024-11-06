@@ -5,26 +5,36 @@
     <link href="~/css/Index.css" rel="stylesheet" />
 }
 
-<div>
-    <form asp-action="GetChatGptResponse" method="post">
-        <label for="prompt">Enter your prompt:</label>
-        <input type="text" id="prompt" name="Prompt" />
-        <button type="submit">Send</button>
-    </form>
+<div class="container">
+    <!-- Form Section -->
+    <div class="form-container">
+        <form asp-action="GetChatGptResponse" method="post">
+            <label for="prompt" class="form-label">Enter your issue in detail:</label>
+            <input type="text" id="prompt" name="Prompt" class="form-input" />
+            <button type="submit" class="btn-submit">Send</button>
+        </form>
+    </div>
 
-    
+    <!-- Information Display Section -->
+    @if (Model.Category != null)
+    {
+        <div class="info-display">
+            <p><strong>Possible Disease Name:</strong> <div class="text-danger">@(Model.PossibleDiseaseName != null ? string.Join(", ", Model.PossibleDiseaseName) : "No data available.")</div></p>
+            <p><strong>Symptoms:</strong><div class="text-danger">@(Model.Symptoms != null ? string.Join(", ", Model.Symptoms) : "No data available.")</div></p>
+            <p><strong>Home Remedies:</strong><div class="text-danger"> @(Model.HomeRemedies != null ? string.Join(", ", Model.HomeRemedies) : "No data available.")</div></p>
+            <p><strong>Category:</strong><div class="text-danger"> @(Model.Category != null ? string.Join(", ", Model.Category) : "No data available.")</div></p>
+        </div>
+        <!-- Button to see doctors -->
+        <div class="see-doctors-btn">
+            @* <a id="DoctorsListLink" class="btn btn-primary" asp-controller="DoctorsList" asp-action="DoctorsList" asp-route-categories="@(Model.Category != null ? string.Join(", ", Model.Category) : "")">See Doctors</a> *@
+            <button class="btn btn-primary" type="button" onclick="showNearestDoctors('@(Model.Category != null ? string.Join(", ", Model.Category) : "")')">See Doctors</button>
+        </div>
+
+    }
+
 </div>
 
-@if (Model.Category != null)
+@section Scripts
 {
-    <p>Possible Disease Name: @(Model.PossibleDiseaseName != null ? string.Join(", ", Model.PossibleDiseaseName) : "No data available.")</p>
-    <p>Symptoms: @(Model.Symptoms != null ? string.Join(", ", Model.Symptoms) : "No data available.")</p>
-    <p>Home Remedies: @(Model.HomeRemedies != null ? string.Join(", ", Model.HomeRemedies) : "No data available.")</p>
-    <p>Category: @(Model.Category != null ? string.Join(", ", Model.Category) : "No data available.")</p>
+    <script src="~/js/Index.js"></script>
 }
-
-<div>
-   
-    <a class="btn btn-primary"  asp-controller="DoctorsList" asp-action="DoctorsList" asp-route-categories="@(Model.Category != null ? string.Join(", ", Model.Category) : "")">See Doctors</a>
-  
-</div>

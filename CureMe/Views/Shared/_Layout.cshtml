@@ -32,7 +32,8 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="DoctorsList" asp-action="DoctorsList">Doctors List</a>
+                            @* <a class="nav-link text-dark" asp-area="" asp-controller="DoctorsList" asp-action="DoctorsList">Doctors List</a> *@
+                            <a class="nav-link text-dark" onclick="showNearestDoctors(null)" href="#">Doctors List</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="MyAppointments" asp-action="UserAppointments">My Appointments</a>
@@ -74,6 +75,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/Index.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

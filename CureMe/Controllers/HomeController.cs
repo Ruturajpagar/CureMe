@@ -3,6 +3,7 @@ using CureMe.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using Org.BouncyCastle.Tls;
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Net.Http.Headers;
@@ -32,7 +33,17 @@ namespace CureMe.Controllers
         [HttpPost]
         public async Task<IActionResult> GetChatGptResponse(string prompt)
         {
-            var diseaseInfo = await GetChatCompletionResponseAsync(prompt);
+            DiseaseInfo diseaseInfo = null;
+            try
+            {
+
+                diseaseInfo = await GetChatCompletionResponseAsync(prompt);
+            }
+            catch (Exception ex)
+            {
+                return View();
+            }
+
             return View("Index", diseaseInfo); // Return the same view with the model
         }
 

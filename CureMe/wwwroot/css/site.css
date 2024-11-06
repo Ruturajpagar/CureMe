@@ -18,7 +18,11 @@ html {
 }
 
 body {
-    margin-bottom: 60px;
-    background-image: url("../Images/CureMeAppBg.jpg"); /* Image and overlay */
-    background-size: cover;
+    margin-bottom: 60px; /* You can adjust this as needed */
+    background-image: url("../Images/doctor-bg-1200x461.jpg"); /* Image and overlay */
+
+    background-size: 100% 100%;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: top; /* Centers the image */
 }
