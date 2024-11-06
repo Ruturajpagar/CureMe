@@ -34,7 +34,9 @@ namespace CureMe.Controllers
                                       .Where(user => user.Id != currentUserId)
                                       .ToList();
 
-            return View(allStaffList);
+            var applicationUsers = allStaffList.Cast<ApplicationUser>().ToList();
+
+            return View(applicationUsers);
         }
 
         public async Task<IActionResult> CreateStaff()
@@ -47,6 +49,7 @@ namespace CureMe.Controllers
         {
             var user = new ApplicationUser
             {
+                FullName = staffDetails.Name,
                 UserName = staffDetails.Email,
                 Email = staffDetails.Email,
                 EmailConfirmed = true

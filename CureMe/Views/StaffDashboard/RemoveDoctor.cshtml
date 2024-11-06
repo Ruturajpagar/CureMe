@@ -1,7 +1,32 @@
-﻿@model DoctorsDetails
+﻿@* @model DoctorsDetails
 
 <div>Doctor Name To Verify: @Model.Name</div>
 <form method="post">
     <input asp-for="Id" hidden value="@Model.Id" />
     <button type="submit">Remove @Model.Name</button>
-</form>
+</form> *@
+
+@model DoctorsDetails
+
+<div class="container my-4">
+    <h2 class="text-center mb-4">Delete Doctor Record</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Verify doctor email and confirm remove</h5>
+            <p class="card-text">You are about to remove the following doctor from the system:</p>
+
+            <div class="alert alert-warning">
+                <strong>@Model.Name</strong> - <em>@Model.Email</em>
+            </div>
+
+            <!-- Form to remove the doctor -->
+            <form method="post">
+                <input asp-for="Id" hidden value="@Model.Id" />
+
+                <!-- Remove Button -->
+                <button type="submit" class="btn btn-danger btn-lg btn-block">Remove @Model.Name</button>
+            </form>
+        </div>
+    </div>
+</div>

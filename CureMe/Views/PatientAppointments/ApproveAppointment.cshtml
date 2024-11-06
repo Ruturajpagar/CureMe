@@ -1,8 +1,38 @@
-﻿@model Appointment
+﻿@* @model Appointment
 
-<div>@Model.UserId</div>
+<div>@Model.UserName</div>
+<div>@Model.Date</div>
+<div>@Model.Time</div>
 
 <form method="post">
     <input asp-for="Id" hidden value="@Model.Id" />
     <button type="submit">Confirm Approve</button>
-</form>
+</form> *@
+
+@model Appointment
+
+<div class="container my-4">
+    <h2 class="text-center mb-4">Appointment Confirmation</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Confirm Appointment</h5>
+            <p class="card-text">You are about to confirm the following appointment:</p>
+
+            <!-- Appointment Information -->
+            <div class="alert alert-info">
+                <strong>Patient : @Model.UserName</strong> <br />
+                <em>Appointment Date : @Model.Date</em> <br />
+                <em>Appointment Time : @Model.Time</em>
+            </div>
+
+            <!-- Form to confirm appointment -->
+            <form method="post">
+                <input asp-for="Id" hidden value="@Model.Id" />
+
+                <!-- Confirm Button -->
+                <button type="submit" class="btn btn-success btn-lg btn-block">Confirm Appointment</button>
+            </form>
+        </div>
+    </div>
+</div>

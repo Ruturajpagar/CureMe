@@ -1,0 +1,55 @@
+﻿/* Ensures the table is scrollable while the header remains fixed */
+.table-responsive {
+    max-height: 500px; /* Set a maximum height for the table */
+    overflow-y: auto; /* Enable vertical scrolling */
+}
+
+/* Sticky header */
+thead {
+    background-color: #343a40;
+    position: sticky;
+    top: 0;
+    z-index: 1; /* Ensure header stays above the rows */
+    color: white;
+}
+
+/* Optional: Add styling for hover and alternating row colors */
+.table-striped tbody tr:nth-child(odd) {
+    background-color: #f9f9f9; /* Light gray for odd rows */
+}
+
+.table-striped tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Light gray for even rows */
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1; /* Light highlight when hovering */
+}
+
+.table th, .table td {
+    vertical-align: middle; /* Center align text */
+}
+
+/* Custom Scrollbar Styling */
+.table-responsive::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #4CAF50;
+    border-radius: 4px;
+}
+
+    .table-responsive::-webkit-scrollbar-thumb:hover {
+        background: #45a049;
+    }
+
+/* Button styling */
+.btn-primary {
+    background-color: #4CAF50;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background-color: #45a049;
+    }

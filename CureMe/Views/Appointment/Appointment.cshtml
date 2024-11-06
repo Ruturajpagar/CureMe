@@ -1,40 +1,60 @@
 ﻿@model DoctorAndAppointment
 
-<h2>Book Appointment</h2>
+<h2 class="text-center mb-4">Book Appointment</h2>
 
-<div>Doctors name: @(Model.DoctorName)</div>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4>Appointment Details for Dr. @Model.DoctorName</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <!-- Hidden Fields -->
+                        <input asp-for="Appointment.DoctorId" hidden value="@(Model.DoctorId)" />
+                        <input asp-for="DoctorId" hidden value="@(Model.DoctorId)" />
+                        <input asp-for="DoctorName" hidden value="@(Model.DoctorName)" />
+                        <input asp-for="Appointment.DoctorName" hidden value="@(Model.Appointment.DoctorName)" />
+                        <input asp-for="DoctorEmail" hidden value="@(Model.DoctorEmail)" />
+                        <input asp-for="Appointment.Status" hidden value="Pending Approval" />
+                        <input asp-for="Appointment.UserId" hidden value="@(Model.Appointment.UserId)" />
+                        <input asp-for="Appointment.UserName" hidden value="@(Model.Appointment.UserName)" />
 
-<form method="post">
-    <input asp-for="Appointment.DoctorId" hidden value="@(Model.DoctorId)" />
-    <input asp-for="DoctorId" hidden value="@(Model.DoctorId)" />
-    <input asp-for="DoctorName" hidden value="@(Model.DoctorName)" />
-    <input asp-for="Appointment.DoctorName" hidden value="@(Model.Appointment.DoctorName)" />
-    <input asp-for="DoctorEmail" hidden value="@(Model.DoctorEmail)" />
-    <input asp-for="Appointment.Status" hidden value="Pending Approval" />
-    <input asp-for="Appointment.UserId" hidden value="@(Model.Appointment.UserId)" />
-    <input asp-for="Appointment.UserName" hidden value="@(Model.Appointment.UserName)" />
+                        <!-- Appointment Date -->
+                        <div class="form-group mb-4">
+                            <label asp-for="Appointment.Date" class="form-label">Select Appointment Date</label>
+                            <input asp-for="Appointment.Date" class="form-control" type="date"
+                                   min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")"
+                                   value="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="Appointment.Date" class="text-danger"></span>
+                        </div>
 
-    <div class="form-group">
-        <label asp-for="Appointment.Date"></label>
-        <input asp-for="Appointment.Date" class="form-control" type="date"/>
-        <span asp-validation-for="Appointment.Date" class="text-danger"></span>
+                        <!-- Appointment Time -->
+                        <div class="form-group mb-4">
+                            <label asp-for="Appointment.Time" class="form-label">Select Appointment Time</label>
+                            <select asp-for="Appointment.Time" class="form-control">
+                                <option value="">Select a time</option>
+                                @for (var hour = 7; hour <= 22; hour++)
+                                {
+                                    for (var minute = 0; minute < 60; minute += 30)
+                                    {
+                                        var timeValue = new TimeOnly(hour, minute);
+                                        <option value="@timeValue">@timeValue.ToString(@"hh\:mm tt")</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="Appointment.Time" class="text-danger"></span>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-calendar-plus"></i> Book Appointment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="form-group">
-        <label asp-for="Appointment.Time"></label>
-        <select asp-for="Appointment.Time" class="form-control">
-            <option value="">Select a time</option>
-            @for (var hour = 7; hour <= 22; hour++)
-            {
-                for (var minute = 0; minute < 60; minute += 30)
-                {
-                    var timeValue = new TimeOnly(hour, minute);
-                    <option value="@timeValue">@timeValue.ToString(@"hh\:mm tt")</option>
-                }
-            }
-        </select>
-        <span asp-validation-for="Appointment.Time" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Book Appointment</button>
-</form>
+</div>

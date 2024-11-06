@@ -1,7 +1,43 @@
-﻿@model Appointment
+﻿@* @model Appointment
+<div>@Model.UserName</div>
+<div>@Model.Date</div>
+<div>@Model.Time</div>
 
 <form method="post">
     <div>Appointment Details</div>
-    <input asp-for="Id" value="@Model.Id" />
+    <input asp-for="Id" hidden value="@Model.Id" />
     <button type="submit">Confirm Delete</button>
 </form>
+ *@
+
+
+ @model Appointment
+
+<div class="container my-4">
+    <h2 class="text-center mb-4">Disapprove Appointment</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Confirm Appointment Deletion</h5>
+            <p class="card-text">You are about to disapprove and delete the following appointment:</p>
+
+            <!-- Appointment Information -->
+            <div class="alert alert-warning">
+                <strong>Patient: @Model.UserName</strong> <br />
+                <em>Appointment Date: @Model.Date</em> <br />
+                <em>Appointment Time: @Model.Time</em>
+            </div>
+
+            <!-- Form to confirm delete -->
+            <form method="post">
+                <div class="mb-3">
+                    <span class="text-danger">Please confirm if you want to disapprove and delete this appointment permanently.</span>
+                </div>
+                <input asp-for="Id" hidden value="@Model.Id" />
+
+                <!-- Confirm Delete Button -->
+                <button type="submit" class="btn btn-danger btn-lg btn-block">Confirm Delete</button>
+            </form>
+        </div>
+    </div>
+</div>

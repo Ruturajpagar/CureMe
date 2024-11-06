@@ -1,4 +1,4 @@
-﻿@model List<Appointment>
+﻿@* @model List<Appointment>
 
 <table>
     <thead>
@@ -20,4 +20,40 @@
             </tr>
         }
     </tbody>
-</table>
+</table> *@
+
+@model List<Appointment>
+
+@section Styles
+{
+    <link href="~/css/DoctorsList.css" rel="stylesheet" />
+}
+
+<div class="container my-4">
+    <h2 class="text-center mb-4">Appointments List</h2>
+
+    <!-- Table with Bootstrap styling -->
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Doctor Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model)
+                {
+                    <tr>
+                        <td>@appointment.DoctorName</td>
+                        <td>@appointment.Date</td>
+                        <td>@appointment.Time</td>
+                        <td>@appointment.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
