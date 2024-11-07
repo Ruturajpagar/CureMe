@@ -1,13 +1,10 @@
-﻿using Azure.Core;
-using CureMe.Data;
+﻿using CureMe.Data;
 using CureMe.Models;
 using CureMe.Models.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Client;
-using System.Numerics;
 
 
 namespace CureMe.Controllers

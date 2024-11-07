@@ -2,14 +2,15 @@
 using CureMe.Data;
 using CureMe.Models;
 using CureMe.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
+    [Authorize(Roles = "Doctor")]
     public class DoctorsDashboardController: Controller
     {
         private readonly ApplicationDbContext _context;
@@ -41,6 +42,13 @@ namespace CureMe.Controllers
         [HttpPost]
         public async Task<IActionResult> DoctorsDashboard(DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
         {
+            
+            if (!ModelState.IsValid)
+            {
+                @ViewBag.AppliedForVerification = "Not Applied";
+                return View(doctorAndMeetingDetails);
+            }
+
             var StaffMeetings = await _context.DoctorVerificationMeetings
                 .GroupBy(m => m.StaffId)
                 .Select(m => new {
@@ -81,14 +89,6 @@ namespace CureMe.Controllers
 
                 var doctorId = doctorAndMeetingDetails.DoctorsDetails.Id;
 
-                //await _userManager.GetUsersInRoleAsync("Staff");
-                //var StaffMeetings = await _context.DoctorVerificationMeetings.GroupBy(m=>m.StaffId).ToListAsync();
-
-                //var LowestMeetingsStaff = StaffMeetings.FirstOrDefault();
-
-                //var StaffToScheduleMeeting = LowestMeetingsStaff.StaffId;
-
-                //change the staffId later on
                 var meeting = new DoctorVerificationMeeting
                 {
                     StaffId = StaffIdWithLeastMeetings,
@@ -127,7 +127,6 @@ namespace CureMe.Controllers
                 await _emailSender.SendEmailAsync(staff.Email, "Doctor Verification Requested", htmlMessage);
             }
 
-            //ensure logic if saveChanges failed
             return RedirectToAction("DoctorsDashboard");
         }
     }

@@ -1,15 +1,4 @@
-﻿@* @model Appointment
-
-<div>@Model.UserName</div>
-<div>@Model.Date</div>
-<div>@Model.Time</div>
-
-<form method="post">
-    <input asp-for="Id" hidden value="@Model.Id" />
-    <button type="submit">Confirm Approve</button>
-</form> *@
-
-@model Appointment
+﻿@model Appointment
 
 <div class="container my-4">
     <h2 class="text-center mb-4">Appointment Confirmation</h2>
@@ -29,8 +18,7 @@
             <!-- Form to confirm appointment -->
             <form method="post">
                 <input asp-for="Id" hidden value="@Model.Id" />
-
-                <!-- Confirm Button -->
+                
                 <button type="submit" class="btn btn-success btn-lg btn-block">Confirm Appointment</button>
             </form>
         </div>

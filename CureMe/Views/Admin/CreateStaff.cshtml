@@ -1,79 +1,51 @@
-﻿@* @model StaffRegistration
-
-<form method="post">
-    <div class="form-floating mb-3">
-        <input asp-for="Name" class="form-control" />
-        <label asp-for="Name">Name</label>
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
-    <div class="form-floating mb-3">
-        <input asp-for="Email" class="form-control" />
-        <label asp-for="Email">Email</label>
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-    <div class="form-floating mb-3">
-        <input asp-for="@Model.Password" class="form-control" placeholder="password" />
-        <label asp-for="@Model.Password">Password</label>
-        <span asp-validation-for="@Model.Password" class="text-danger"></span>
-    </div>
-    <div class="form-floating mb-3">
-        <input asp-for="@Model.ConfirmPassword" class="form-control" placeholder="password" />
-        <label asp-for="@Model.ConfirmPassword">Confirm Password</label>
-        <span asp-validation-for="@Model.ConfirmPassword" class="text-danger"></span>
-    </div>
-    <div>
-        <input asp-for="IsAdmin" class="form-check-input" type="checkbox" />
-        <label asp-for="IsAdmin" class="form-check-label">Register As Admin</label>
-        <span asp-validation-for="IsAdmin" class="text-danger"></span>
-    </div>
-    <div>
-        <button type="submit">Create</button>
-    </div>
-</form>
- *@
-
-@model StaffRegistration
+﻿@model StaffRegistration
 
 <div class="container my-4">
     <h2 class="text-center mb-4">Create New Staff</h2>
+    
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
 
     <form method="post">
-        <!-- Name Field -->
         <div class="form-floating mb-3">
             <input asp-for="Name" class="form-control" id="name" placeholder="Name" />
             <label asp-for="Name">Full Name</label>
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
 
-        <!-- Email Field -->
         <div class="form-floating mb-3">
             <input asp-for="Email" class="form-control" id="email" placeholder="Email" />
             <label asp-for="Email">Email</label>
             <span asp-validation-for="Email" class="text-danger"></span>
         </div>
 
-        <!-- Password Field -->
         <div class="form-floating mb-3">
-            <input asp-for="Password" class="form-control" id="password" placeholder="Password" type="password" />
+            <input asp-for="Password" class="form-control" id="password" placeholder="Password" />
             <label asp-for="Password">Password</label>
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
 
-        <!-- Confirm Password Field -->
         <div class="form-floating mb-3">
-            <input asp-for="ConfirmPassword" class="form-control" id="confirmPassword" placeholder="Confirm Password" type="password" />
+            <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm Password"/>
             <label asp-for="ConfirmPassword">Confirm Password</label>
             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
         </div>
 
-        <!-- Admin Checkbox -->
         <div class="form-check mb-3">
             <input asp-for="IsAdmin" class="form-check-input" type="checkbox" id="isAdmin" />
             <label class="form-check-label" asp-for="IsAdmin">Register As Admin</label>
             <span asp-validation-for="IsAdmin" class="text-danger"></span>
         </div>
 
-        <!-- Submit Button -->
         <div class="d-flex justify-content-center">
             <button type="submit" class="btn btn-primary btn-lg">Create Staff</button>
         </div>

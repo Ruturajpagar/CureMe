@@ -1,14 +1,11 @@
-using Azure;
+
 using CureMe.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using Org.BouncyCastle.Tls;
-using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace CureMe.Controllers
 {
@@ -17,16 +14,40 @@ namespace CureMe.Controllers
         public IConfiguration Configuration { get; }
         private readonly ILogger<HomeController> _logger;
         private readonly HttpClient _httpClient;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public HomeController(ILogger<HomeController> logger, IConfiguration configuration)
+        public HomeController(ILogger<HomeController> logger, IConfiguration configuration, UserManager<IdentityUser> userManager)
         {
             _logger = logger;
             Configuration = configuration;
             _httpClient = new HttpClient();
+            _userManager = userManager;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            if (!User.Identity.IsAuthenticated)
+            {
+                return Redirect($"~/Identity/Account/Login");
+            }
+
+            var user = await _userManager.GetUserAsync(User);
+
+            var roles = await _userManager.GetRolesAsync(user);
+
+            if (roles.Contains("Admin"))
+            {
+                return RedirectToAction("AdminDashboard", "Admin");
+            }
+            else if (roles.Contains("Doctor"))
+            {
+                return RedirectToAction("DoctorsDashboard", "DoctorsDashboard");
+            }
+            else if (roles.Contains("Staff"))
+            {
+                return RedirectToAction("StaffDashBoard", "StaffDashBoard");
+            }
+
             return View(new DiseaseInfo());
         }
 
@@ -44,7 +65,7 @@ namespace CureMe.Controllers
                 return View();
             }
 
-            return View("Index", diseaseInfo); // Return the same view with the model
+            return View("Index", diseaseInfo);
         }
 
         private static readonly string apiUrl = "https://api.groq.com/openai/v1/chat/completions";
@@ -74,7 +95,7 @@ namespace CureMe.Controllers
 
             var resultMain = result.choices[0].message.content.ToString();
             _logger.LogInformation($"{resultMain}");
-            var cutResult = JsonConvert.DeserializeObject<DiseaseInfo>(resultMain); // Deserialize into DiseaseInfo
+            var cutResult = JsonConvert.DeserializeObject<DiseaseInfo>(resultMain);
 
             return cutResult;
         }

@@ -2,12 +2,14 @@
 using CureMe.Models;
 using CureMe.Models.ViewModels;
 using CureMe.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Identity.Client;
 
 namespace CureMe.Controllers
 {
+    [Authorize(Roles = "Patient")]
     public class DoctorsListController: Controller
     {
         private readonly ApplicationDbContext _context;
@@ -31,14 +33,13 @@ namespace CureMe.Controllers
                 {
                     
                     //make ascending to doctor names and make one search input by location
-                    List<DoctorsDetails> doctorsDetails = await _context.DoctorsDetails.OrderBy(d => d.Name).ToListAsync();
+                    List<DoctorsDetails> doctorsDetails = await _context.DoctorsDetails.Where(d => d.Verified == true).OrderBy(d => d.Name).ToListAsync();
                     return View(doctorsDetails);
                 }
 
                 List<DoctorsDetails> doctorsSorted = await _context.DoctorsDetails
-                .ToListAsync(); // Get data from the database first
+                .ToListAsync();
 
-                // Now perform the calculation on the client-side
                 doctorsSorted = doctorsSorted
                     .Select(doctor => new DoctorsDetails
                     {
@@ -52,9 +53,9 @@ namespace CureMe.Controllers
                         Verified = doctor.Verified,
                         Distance = _calculateDistance.CalculateGeoDistance(lat, lon, doctor.GeoLocation)
                     })
-                    .Where(d => d.Distance > 0)  // Optionally filter out invalid distances
-                    .OrderBy(d => d.Distance)    // Sort by the calculated distance
-                    .ToList();                  // Final list of sorted doctors
+                    .Where(d => d.Distance > 0 && d.Verified == true)
+                    .OrderBy(d => d.Distance)
+                    .ToList();
 
                 return View(doctorsSorted);
 
@@ -62,12 +63,12 @@ namespace CureMe.Controllers
             }
 
             List<string> categoriesList = categories
-            .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries) // Split by comma
-            .Select(c => c.Trim()) // Trim whitespace from each category
+            .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(c => c.Trim())
             .ToList();
 
             List<DoctorsDetails> doctors = await _context.DoctorsDetails
-                .Where(d => categoriesList.Contains(d.Category))
+                .Where(d => categoriesList.Contains(d.Category) && d.Verified == true)
                 .OrderBy(d => d.Name)
                 .ToListAsync();
 
@@ -89,8 +90,8 @@ namespace CureMe.Controllers
                         Verified = doctor.Verified,
                         Distance = _calculateDistance.CalculateGeoDistance(lat, lon, doctor.GeoLocation)
                     })
-                    .Where(d => d.Distance > 0)  // Optionally filter out invalid distances
-                    .OrderBy(d => d.Distance)    // Sort by the calculated distance
+                    .Where(d => d.Distance > 0 && d.Verified == true) 
+                    .OrderBy(d => d.Distance) 
                     .ToList();
 
             return View(doctors);

@@ -7,9 +7,11 @@ using System.Text;
 using CureMe.Data;
 using Microsoft.EntityFrameworkCore;
 using Azure.Core;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CureMe.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminController: Controller
     {
         private readonly ApplicationDbContext _context;
@@ -47,6 +49,11 @@ namespace CureMe.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateStaff(StaffRegistration staffDetails)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(staffDetails);
+            }
+
             var user = new ApplicationUser
             {
                 FullName = staffDetails.Name,
@@ -59,7 +66,6 @@ namespace CureMe.Controllers
 
             if (result.Succeeded)
             {
-                // Assign the role
                 if (staffDetails.IsAdmin)
                 {
                     await _userManager.AddToRoleAsync(user, "Admin");
@@ -104,37 +110,15 @@ namespace CureMe.Controllers
 
                 await _emailSender.SendEmailAsync(user.Email, "Your Account Created Successfully", htmlMessage);
 
-                // Generate email confirmation token
-                //var userId = await _userManager.GetUserIdAsync(user);
-                //var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-                //code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
-
-                ////decode and confirm the token
-
-                //code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
-                //var result2 = await _userManager.ConfirmEmailAsync(user, code);
-
-
-                //var callbackUrl = Url.Action(
-                //    "ConfirmEmail", // Action name in AccountController
-                //    "Account", // Controller name
-                //    new { area = "Identity", userId = userId, code = code },
-                //    protocol: Request.Scheme);
-
-                //// Send confirmation email
-                //await _emailSender.SendEmailAsync(user.Email, "Confirm your email",
-                //    $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
-
-                //// Optionally, redirect to a confirmation page or show a success message
+               
                 return RedirectToAction("AdminDashboard");
             }
 
-            // If we got this far, something failed, redisplay form
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError(string.Empty, error.Description);
             }
-            return View();
+            return View(staffDetails);
         }
 
         public async Task<IActionResult> DeleteStaff(string id)

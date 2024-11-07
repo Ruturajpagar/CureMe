@@ -1,50 +1,18 @@
-﻿@* @model IEnumerable<DoctorsDetails>
-
-<table>
-    <tr>
-        <th>Doctors Name</th>
-        <th>Email</th>
-        <th>Action</th>
-    </tr>
-    @foreach (var doctor in Model)
-    {
-        <tr>
-            <td>@doctor.Name</td>
-            <td>@doctor.Email</td>
-            <td>
-                @if (!doctor.Verified)
-                {
-                    <a asp-controller="StaffDashboard" asp-action="VerifyDoctor" asp-route-doctorId="@doctor.Id" asp-route-origin="MyAssignedDoctors" >Verify</a>
-                }
-                else
-                {
-                    <div class="text-success">Verified</div>
-                }
-            </td>
-            <td>
-                <a asp-controller="StaffDashboard" asp-action="RemoveDoctor" asp-route-doctorId="@doctor.Id" asp-route-origin="MyAssignedDoctors" >Remove</a>
-            </td>
-        </tr>
-    }
-</table>
- *@
-
-@model IEnumerable<DoctorsDetails>
+﻿@model IEnumerable<DoctorsDetails>
 @section Styles
  {
     <link href="~/css/DoctorsList.css" rel="stylesheet" />
 }
 <div class="container my-4">
-    <h2 class="text-center mb-4">Doctors List</h2>
+    <h2 class="text-center mb-4">Assigned Doctors Verification</h2>
 
-    <!-- Scrollable table with sticky header -->
     <div class="table-responsive">
         <table class="table table-striped table-hover">
             <thead>
                 <tr>
                     <th>Doctors Name</th>
                     <th>Email</th>
-                    <th>Action</th>
+                    <th>Status</th>
                     <th>Remove</th>
                 </tr>
             </thead>
@@ -57,19 +25,16 @@
                         <td>
                             @if (!doctor.Verified)
                             {
-                                <!-- Verify Button -->
                                 <a asp-controller="StaffDashboard" asp-action="VerifyDoctor" asp-route-doctorId="@doctor.Id" asp-route-origin="MyAssignedDoctors" class="btn btn-primary btn-sm">
                                     Verify
                                 </a>
                             }
                             else
                             {
-                                <!-- Verified Message -->
                                 <div class="text-success">Verified</div>
                             }
                         </td>
                         <td>
-                            <!-- Remove Button -->
                             <a asp-controller="StaffDashboard" asp-action="RemoveDoctor" asp-route-doctorId="@doctor.Id" asp-route-origin="MyAssignedDoctors" class="btn btn-danger btn-sm">
                                 Remove
                             </a>

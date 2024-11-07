@@ -22,22 +22,8 @@ namespace CureMe.Services
         {
             var message = new MimeMessage();
             message.From.Add(new MailboxAddress("Cure Me", "ruturajpagar7@gmail.com"));
-            message.To.Add(new MailboxAddress("", email)); // Recipient's email
+            message.To.Add(new MailboxAddress("", email));
             message.Subject = subject;
-
-            //var htmlMessage = @"
-            //    <html>
-            //    <body>
-            //        <div style='padding: 20px;'>
-            //            <h2 style='color: #4A90E2;'>Welcome To Cure Me!</h2>
-            //            <p>To complete your registration, please confirm your account by <a href='" + HtmlEncoder.Default.Encode(callbackUrl) + @"' style='color: #4A90E2; text-decoration: none; font-weight: bold;'>clicking here</a>.</p>
-            //            <p>Thank you for joining us!</p>
-            //            <footer style='margin-top: 20px; font-size: 12px; color: #888;'>
-            //                <p>If you did not create an account, please do not click on above link.</p>
-            //            </footer>
-            //        </div>
-            //    </body>
-            //    </html>";
 
             message.Body = new TextPart("html") { Text = htmlMessage };
             using (var client = new SmtpClient())

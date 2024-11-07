@@ -1,6 +1,7 @@
 ﻿using Azure.Core;
 using CureMe.Data;
 using CureMe.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
+    [Authorize(Roles = "Staff")]
     public class StaffDashboardController: Controller
     {
         private readonly ApplicationDbContext _context;

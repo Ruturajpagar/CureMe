@@ -6,7 +6,6 @@
 }
 
 <div class="container">
-    <!-- Form Section -->
     <div class="form-container">
         <form asp-action="GetChatGptResponse" method="post">
             <label for="prompt" class="form-label">Enter your issue in detail:</label>
@@ -15,7 +14,6 @@
         </form>
     </div>
 
-    <!-- Information Display Section -->
     @if (Model.Category != null)
     {
         <div class="info-display">
@@ -24,9 +22,8 @@
             <p><strong>Home Remedies:</strong><div class="text-danger"> @(Model.HomeRemedies != null ? string.Join(", ", Model.HomeRemedies) : "No data available.")</div></p>
             <p><strong>Category:</strong><div class="text-danger"> @(Model.Category != null ? string.Join(", ", Model.Category) : "No data available.")</div></p>
         </div>
-        <!-- Button to see doctors -->
+
         <div class="see-doctors-btn">
-            @* <a id="DoctorsListLink" class="btn btn-primary" asp-controller="DoctorsList" asp-action="DoctorsList" asp-route-categories="@(Model.Category != null ? string.Join(", ", Model.Category) : "")">See Doctors</a> *@
             <button class="btn btn-primary" type="button" onclick="showNearestDoctors('@(Model.Category != null ? string.Join(", ", Model.Category) : "")')">See Doctors</button>
         </div>
 

@@ -1,61 +1,107 @@
 ﻿@model DoctorDetailsAndMeetingDetails
 
 <h1>Doctors Dashboard</h1>
-<div>Lets get verified</div>
+
 @if (ViewBag.AppliedForVerification == "Not Applied")
-{  
+{
+    <div class="alert alert-info">
+        <strong>Let's get you verified!</strong> Please fill in the following details to complete your profile.
+    </div>
     <form method="post">
-        <input asp-for="DoctorsDetails.GeoLocation" hidden value="20.123455,12.123456" />
+        <div class="row mb-3">
+            <label asp-for="DoctorsDetails.Name" class="col-sm-2 col-form-label">Full Name</label>
+            <div class="col-sm-10">
+                <input asp-for="DoctorsDetails.Name" class="form-control" placeholder="Enter your name" />
+                <span asp-validation-for="DoctorsDetails.Name" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label asp-for="DoctorsDetails.Qualification" class="col-sm-2 col-form-label">Qualification</label>
+            <div class="col-sm-10">
+                <input asp-for="DoctorsDetails.Qualification" class="form-control" placeholder="Your qualification" />
+                <span asp-validation-for="DoctorsDetails.Qualification" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label asp-for="DoctorsDetails.ShortAddress" class="col-sm-2 col-form-label">Address</label>
+            <div class="col-sm-10">
+                <input asp-for="DoctorsDetails.ShortAddress" class="form-control" placeholder="Your clinic address" />
+                <span asp-validation-for="DoctorsDetails.ShortAddress" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <label asp-for="DoctorsDetails.Category" class="col-sm-2 col-form-label">Specialization</label>
+            <div class="col-sm-10">
+                <select asp-for="DoctorsDetails.Category" class="form-control">
+                    <option value="">Select Specialization</option>
+                    <option value="General Practitioner">General Practitioner</option>
+                    <option value="ENT Specialist">ENT Specialist</option>
+                    <option value="Dermatologist">Dermatologist</option>
+                    <option value="Neurologist">Neurologist</option>
+                    <option value="Psychiatrist / Psychologist">Psychiatrist / Psychologist</option>
+                    <option value="Endocrinologist">Endocrinologist</option>
+                    <option value="Rheumatologist">Rheumatologist</option>
+                    <option value="Hematologist">Hematologist</option>
+                    <option value="Oncologist">Oncologist</option>
+                    <option value="Gastroenterologist">Gastroenterologist</option>
+                </select>
+                <span asp-validation-for="DoctorsDetails.Category" class="text-danger"></span>
+            </div>
+        </div>
 
-        <div class="row">
-            <label asp-for="DoctorsDetails.Name"></label>
-            <input asp-for="DoctorsDetails.Name" palceholder="Name" />
-        </div>
-        <div class="row">
-            <label asp-for="DoctorsDetails.Qualification"></label>
-            <input asp-for="DoctorsDetails.Qualification" palceholder="qualification" />
-        </div>
-        <div class="row">
-            <label asp-for="DoctorsDetails.ShortAddress"></label>
-            <input asp-for="DoctorsDetails.ShortAddress" palceholder="address" />
-        </div>
-        <div class="row">
-            <label asp-for="DoctorsDetails.Category"></label>
-            <input asp-for="DoctorsDetails.Category" palceholder="categorydropdown" />
-        </div>        
-        <div id="map"></div>
-        <div class="form-group">
-            <label asp-for="DoctorVerificationMeeting.Date"></label>
-            <input asp-for="DoctorVerificationMeeting.Date" class="form-control" type="date" />
-            <span asp-validation-for="DoctorVerificationMeeting.Date" class="text-danger"></span>
-        </div>
+        <div>Pinpoint Your Clinic Location :</div>
+        <input asp-for="DoctorsDetails.GeoLocation" hidden />
 
-        <div class="form-group">
-            <label asp-for="DoctorVerificationMeeting.Time"></label>
-            <select asp-for="DoctorVerificationMeeting.Time" class="form-control">
-                <option value="">Select a time</option>
-                @for (var hour = 7; hour <= 22; hour++)
-                {
-                    for (var minute = 0; minute < 60; minute += 30)
+        <div id="map" style="height: 300px;"></div>
+        <span asp-validation-for="DoctorsDetails.GeoLocation" class="text-danger"></span>
+
+        <div class="row mt-4">
+            <div class="form-group mb-3 col-6">
+                <label asp-for="DoctorVerificationMeeting.Date" class="col-form-label">Verification Meeting Date</label>
+                <input asp-for="DoctorVerificationMeeting.Date" class="form-control" type="date"
+                       min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")"
+                       value="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="DoctorVerificationMeeting.Date" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3 col-6">
+                <label asp-for="DoctorVerificationMeeting.Time" class="col-form-label">Select Time Slot</label>
+                <select asp-for="DoctorVerificationMeeting.Time" class="form-control">
+                    <option value="">Select a time</option>
+                    @for (var hour = 7; hour <= 22; hour++)
                     {
-                        var timeValue = new TimeOnly(hour, minute);
-                        <option value="@timeValue">@timeValue.ToString(@"hh\:mm tt")</option>
-                        // Format as desired
+                        for (var minute = 0; minute < 60; minute += 30)
+                        {
+                            var timeValue = new TimeOnly(hour, minute);
+                            <option value="@timeValue">@timeValue.ToString(@"hh\:mm tt")</option>
+                        }
                     }
-                }
-            </select>
-            <span asp-validation-for="DoctorVerificationMeeting.Time" class="text-danger"></span>
+                </select>
+                <span asp-validation-for="DoctorVerificationMeeting.Time" class="text-danger"></span>
+            </div>
         </div>
-        <button class="btn btn-primary" type="submit">Submit</button>
+        <div class="text-center">
+            <button class="btn btn-success" type="submit">Submit</button>
+        </div>
     </form>
 }
 else if (ViewBag.AppliedForVerification == "Applied")
 {
-    <div>You have applied. Our Team will contact you on provided time slot.</div>
+    <div class="alert alert-success mt-4">
+        <strong>Application Submitted!</strong> Our team will reach out to you at the provided time slot.
+    </div>
 }
 else if (ViewBag.AppliedForVerification == "Already Approved")
 {
-    <div><a class="btn btn-primary" asp-controller="PatientAppointments" asp-action="PatientAppointmentsList">Patient Appointments</a></div>
+    <div class="alert alert-success mt-4">
+        <strong>Verification Complete!</strong> You're all set to begin.
+        <div>
+            <a class="btn btn-primary mt-2" asp-controller="PatientAppointments" asp-action="PatientAppointmentsList">View Patient Appointments</a>
+        </div>
+        <div class="mt-3 text-center text-muted">
+            <em>"The best way to find yourself is to lose yourself in the service of others." — Mahatma Gandhi</em>
+        </div>
+    </div>
 }
 
 <script>
@@ -71,7 +117,7 @@ else if (ViewBag.AppliedForVerification == "Already Approved")
         var lng = e.latlng.lng;
 
         marker.setLatLng([lat, lng]);
-        
+
         document.querySelector('input[name="DoctorsDetails.GeoLocation"]').value = lat + ',' + lng;
     });
 </script>

@@ -1,12 +1,14 @@
 ﻿using CureMe.Data;
 using CureMe.Models;
 using CureMe.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
+    [Authorize(Roles = "Patient")]
     public class MyAppointmentsController: Controller
     {
         private readonly ApplicationDbContext _context;

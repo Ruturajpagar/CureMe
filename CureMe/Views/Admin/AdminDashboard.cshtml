@@ -1,35 +1,4 @@
-﻿@* @model IEnumerable<IdentityUser>
-
-@section Styles
-{
-    <link href="~/css/AdminDashboard.css" rel="stylesheet" />
-}
-
-<h2>Users in Role</h2>
-<div><a asp-controller="Admin" asp-action="CreateStaff">Add Staff</a></div>
-
-<table>
-    <thead>
-        <tr>
-            <th>Email</th>
-            <th>Username</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var user in Model)
-        {
-            <tr>
-                <td>@user.Email</td>
-                <td>@user.UserName</td>
-                <td><a asp-controller="Admin" asp-action="DeleteStaff" asp-route-id="@user.Id">Delete</a></td>
-            </tr>
-        }
-    </tbody>
-</table>
- *@
-
- @model IEnumerable<ApplicationUser>
+﻿@model IEnumerable<ApplicationUser>
 
 @section Styles
 {
@@ -39,12 +8,10 @@
 <div class="container my-4">
     <h2 class="text-center mb-4">Admin Dashboard</h2>
 
-    <!-- Button to add new staff -->
     <div class="mb-3 text-right">
         <a class="btn btn-success" asp-controller="Admin" asp-action="CreateStaff">Add Staff</a>
     </div>
 
-    <!-- Table with scrollable content -->
     <div class="table-responsive">
         <table class="table table-striped table-hover">
             <thead>
