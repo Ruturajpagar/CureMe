@@ -14,7 +14,8 @@
         </form>
     </div>
 
-    @if (Model.Category != null)
+    @* only show when user entered isuue has got some responce from ai *@
+    @if (Model.Category != null && Model.PossibleDiseaseName != null)
     {
         <div class="info-display">
             <p><strong>Possible Disease Name:</strong> <div class="text-danger">@(Model.PossibleDiseaseName != null ? string.Join(", ", Model.PossibleDiseaseName) : "No data available.")</div></p>

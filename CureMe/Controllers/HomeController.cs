@@ -1,4 +1,3 @@
-
 using CureMe.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -31,6 +30,7 @@ namespace CureMe.Controllers
                 return Redirect($"~/Identity/Account/Login");
             }
 
+            // get user role and redirect to their respective landing page
             var user = await _userManager.GetUserAsync(User);
 
             var roles = await _userManager.GetRolesAsync(user);
@@ -62,48 +62,52 @@ namespace CureMe.Controllers
             }
             catch (Exception ex)
             {
+                TempData["ErrorMessage"] = "Please type your Issue again";
                 return View();
             }
 
             return View("Index", diseaseInfo);
         }
-
+        
         private static readonly string apiUrl = "https://api.groq.com/openai/v1/chat/completions";
 
+        // get diseas info from chat gpt regarding the patient issue
         private async Task<DiseaseInfo> GetChatCompletionResponseAsync(string userMessage)
         {
-            var apiKey = Configuration["chatgptapiKey"].ToString();
-            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
-
-            var prompt = $"Respond in JSON format only: {{ 'possibleDiseaseName': '[]', 'symptoms': '[]', 'homeRemedies': '[]', 'category': '[]' }} in which the category should be list of the following which relate to the possibleDiseasesNames [General Practitioner, ENT Specialist, Dermatologist, Neurologist, Psychiatrist / Psychologist, Endocrinologist, Rheumatologist, Hematologist, Oncologist, Gastroenterologist]. Question: {userMessage}";
-            
-            var requestBody = new
+            try
             {
-                model = "llama3-8b-8192",
-                messages = new[]
+                var apiKey = Configuration["chatgptapiKey"].ToString();
+
+                _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+
+                var prompt = $"Respond in JSON format only: {{ 'possibleDiseaseName': '[]', 'symptoms': '[]', 'homeRemedies': '[]', 'category': '[]' }} in which the category should be list of the following which relate to the possibleDiseasesNames [General Practitioner, ENT Specialist, Dermatologist, Neurologist, Psychiatrist / Psychologist, Endocrinologist, Rheumatologist, Hematologist, Oncologist, Gastroenterologist]. Question: {userMessage}";
+            
+                var requestBody = new
                 {
-                    new { role = "user", content = prompt }
-                }
-            };
-            var content = new StringContent(JsonConvert.SerializeObject(requestBody), Encoding.UTF8, "application/json");
+                    model = "llama3-8b-8192",
+                    messages = new[]
+                    {
+                        new { role = "user", content = prompt }
+                    }
+                };
+                var content = new StringContent(JsonConvert.SerializeObject(requestBody), Encoding.UTF8, "application/json");
 
-            var response = await _httpClient.PostAsync(apiUrl, content);
-            response.EnsureSuccessStatusCode();
+                var response = await _httpClient.PostAsync(apiUrl, content);
+                response.EnsureSuccessStatusCode();
 
-            var responseBody = await response.Content.ReadAsStringAsync();
-            dynamic result = JsonConvert.DeserializeObject(responseBody);
+                var responseBody = await response.Content.ReadAsStringAsync();
+                dynamic result = JsonConvert.DeserializeObject(responseBody);
 
-            var resultMain = result.choices[0].message.content.ToString();
-            _logger.LogInformation($"{resultMain}");
-            var cutResult = JsonConvert.DeserializeObject<DiseaseInfo>(resultMain);
+                var resultMain = result.choices[0].message.content.ToString();
+                _logger.LogInformation($"{resultMain}");
+                var cutResult = JsonConvert.DeserializeObject<DiseaseInfo>(resultMain);
 
-            return cutResult;
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+                return cutResult;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while communicating with the ChatGPT API.", ex);
+            }
         }
     }
 }

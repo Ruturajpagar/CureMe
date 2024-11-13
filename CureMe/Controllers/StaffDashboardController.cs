@@ -25,9 +25,11 @@ namespace CureMe.Controllers
         public async Task<ActionResult> StaffDashBoard()
         {
             List<DoctorsDetails> doctorsList = await _context.DoctorsDetails.OrderBy(d => d.Verified).ToListAsync();
+            
             return View(doctorsList);
         }
 
+        // get list of doctor verification meetings assigned to current staff user
         public async Task<IActionResult> MyAssignedDoctors()
         {
             IdentityUser currentStaffUser = await _userManager.GetUserAsync(User);
@@ -50,6 +52,7 @@ namespace CureMe.Controllers
             return View(doctorDetails);
         }
 
+        // verify the doctor account and notify him through email
         [HttpPost, ActionName("VerifyDoctor")]
         public async Task<IActionResult> VerifyDoctorPost(int id)
         {
@@ -84,6 +87,8 @@ namespace CureMe.Controllers
                     </html>";
 
                 await _emailSender.SendEmailAsync(doctor.Email, "Congrats! Your Are Now A Verified Doctor On Cure Me", htmlMessage);
+
+                TempData["SuccessMessage"] = "Doctor Verification Successfully";
             }
 
             string origin = TempData["Origin"] as string;
@@ -108,7 +113,8 @@ namespace CureMe.Controllers
             _context.SaveChanges();
 
             string origin = TempData["Origin"] as string;
-
+            
+            TempData["SuccessMessage"] = "Doctor Deletion Successfull";
             return RedirectToAction(origin);
         }
     }

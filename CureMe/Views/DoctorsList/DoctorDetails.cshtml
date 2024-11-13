@@ -42,6 +42,7 @@
 @section Scripts
 {
     <script>
+        // show doctors clinic location on map
         var map = L.map('map').setView([@(Model.GeoLocation)], 13);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19

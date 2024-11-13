@@ -2,11 +2,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.WebUtilities;
-using System.Text;
 using CureMe.Data;
 using Microsoft.EntityFrameworkCore;
-using Azure.Core;
 using Microsoft.AspNetCore.Authorization;
 
 namespace CureMe.Controllers
@@ -31,7 +28,7 @@ namespace CureMe.Controllers
             var adminUsers = await _userManager.GetUsersInRoleAsync("Admin");
             var currentUserId = _userManager.GetUserId(User);
 
-            // Combine both lists and filter out the current user
+            // Combine staff and admin lists and filter out the current user
             IEnumerable<IdentityUser> allStaffList = staffUsers.Concat(adminUsers)
                                       .Where(user => user.Id != currentUserId)
                                       .ToList();
@@ -41,7 +38,7 @@ namespace CureMe.Controllers
             return View(applicationUsers);
         }
 
-        public async Task<IActionResult> CreateStaff()
+        public IActionResult CreateStaff()
         {
             return View();
         }
@@ -62,10 +59,12 @@ namespace CureMe.Controllers
                 EmailConfirmed = true
             };
 
+            // create new user with autoconfirmed email
             var result = await _userManager.CreateAsync(user, staffDetails.Password);
 
             if (result.Succeeded)
             {
+                // give new user admin or staff role
                 if (staffDetails.IsAdmin)
                 {
                     await _userManager.AddToRoleAsync(user, "Admin");
@@ -85,6 +84,7 @@ namespace CureMe.Controllers
                     await _context.DoctorVerificationMeetings.AddAsync(meetingPreparation);
                 }
 
+                // send email to newly created user with login details
                 var htmlMessage = @"
                     <html>
                     <body>
@@ -110,36 +110,54 @@ namespace CureMe.Controllers
 
                 await _emailSender.SendEmailAsync(user.Email, "Your Account Created Successfully", htmlMessage);
 
-               
+                TempData["SuccessMessage"] = "User Created Successfully";
+
                 return RedirectToAction("AdminDashboard");
             }
-
+            // show errors on form if any
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError(string.Empty, error.Description);
             }
+
             return View(staffDetails);
         }
 
         public async Task<IActionResult> DeleteStaff(string id)
         {
             IdentityUser user = await _userManager.FindByIdAsync(id);
+
             return View(user);
         }
 
         [HttpPost, ActionName("DeleteStaff")]
         public async Task<IActionResult> ConfirmDeleteStaff(string id)
         {
-            IdentityUser user = await _userManager.FindByIdAsync(id);
-            await _userManager.DeleteAsync(user);
-
-            if (await _userManager.IsInRoleAsync(user, "Staff"))
+            try
             {
-                await _context.DoctorVerificationMeetings
-                    .Where(m => m.StaffId == user.Id)
-                    .ExecuteDeleteAsync();
+                IdentityUser user = await _userManager.FindByIdAsync(id);
+
+                // delete user
+                await _userManager.DeleteAsync(user);
+
+                if (await _userManager.IsInRoleAsync(user, "Staff"))
+                {
+                    // if deleted user is staff, cancel its all verification meetings with doctors
+                    await _context.DoctorVerificationMeetings
+                        .Where(m => m.StaffId == user.Id)
+                        .ExecuteDeleteAsync();
+                }
+
+                TempData["SuccessMessage"] = "Staff Deleted Successfully";
+
+                return RedirectToAction("AdminDashboard");
             }
-            return RedirectToAction("AdminDashboard");
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = "Error Deleting Staff";
+
+                return RedirectToAction("AdminDashboard");
+            }
         }
     }
 }

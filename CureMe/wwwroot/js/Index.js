@@ -33,6 +33,7 @@ function showNearestDoctors(category) {
         window.location.href = url;
     } else {
         var url = '/DoctorsList/DoctorsList';
+
         window.location.href = url;
     }
 }

@@ -20,12 +20,12 @@ namespace CureMe.Controllers
             _userManager = userManager;
         }
 
+        // get users appointments with doctors
         public async Task<IActionResult> UserAppointments() 
         {   
             var userId = _userManager.GetUserId(User);
 
             List<Appointment> appointments = await _context.Appointment.Where(a => a.UserId == userId).ToListAsync();
-
 
             return View(appointments);
         }

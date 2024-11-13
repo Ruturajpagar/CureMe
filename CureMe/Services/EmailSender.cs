@@ -1,11 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.UI.Services;
 using MailKit.Net.Smtp;
 using MimeKit;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Configuration;
-using System.Net.Security;
-using System.Security.Cryptography.X509Certificates;
-using System.Text.Encodings.Web;
 
 namespace CureMe.Services
 {

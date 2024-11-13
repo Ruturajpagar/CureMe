@@ -11,6 +11,7 @@ namespace CureMe.Models
         [Required(ErrorMessage = "Name is required.")]
         [StringLength(150, ErrorMessage = "Name cannot be longer than 150 characters.")]
         public string Name { get; set; }
+
         [ValidateNever]
         public string Email { get; set; }
 

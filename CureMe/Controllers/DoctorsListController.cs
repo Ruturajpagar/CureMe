@@ -1,11 +1,9 @@
 ﻿using CureMe.Data;
 using CureMe.Models;
-using CureMe.Models.ViewModels;
 using CureMe.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Client;
 
 namespace CureMe.Controllers
 {
@@ -21,19 +19,22 @@ namespace CureMe.Controllers
             _calculateDistance = calculateDistance;
         }
 
-
         public async Task<IActionResult> DoctorsList(string categories, string latitude, string longitude)
         {
             double lat = Convert.ToDouble(latitude);
             double lon = Convert.ToDouble(longitude);
 
+            // depending on data in url show doctors of that categories or 
+            // if user latitude and longitude is present sort doctors based on location nearest first
             if (string.IsNullOrEmpty(categories))
             {
                 if (string.IsNullOrEmpty(latitude) || string.IsNullOrEmpty(longitude))
                 {
-                    
-                    //make ascending to doctor names and make one search input by location
-                    List<DoctorsDetails> doctorsDetails = await _context.DoctorsDetails.Where(d => d.Verified == true).OrderBy(d => d.Name).ToListAsync();
+                    List<DoctorsDetails> doctorsDetails = await _context.DoctorsDetails
+                        .Where(d => d.Verified == true)
+                        .OrderBy(d => d.Name)
+                        .ToListAsync();
+
                     return View(doctorsDetails);
                 }
 
@@ -102,6 +103,7 @@ namespace CureMe.Controllers
 
             if (doctorsDetails == null)
             {
+                TempData["ErrorMessage"] = "Failed to get doctor details";
                 return NotFound();
             }
 

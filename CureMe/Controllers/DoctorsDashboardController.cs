@@ -1,5 +1,4 @@
-﻿using Azure.Core;
-using CureMe.Data;
+﻿using CureMe.Data;
 using CureMe.Models;
 using CureMe.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -25,9 +24,13 @@ namespace CureMe.Controllers
 
         public async Task<IActionResult> DoctorsDashboard()
         { 
+            //get current doctor details and check if he is already verified or not to render respective view
             var userEmail = _userManager.GetUserAsync(User).Result.Email;
+
             DoctorsDetails doctorsDetails = await _context.DoctorsDetails.FirstOrDefaultAsync(doctor => doctor.Email == userEmail);
+
             @ViewBag.AppliedForVerification = "Not Applied";
+
             if (doctorsDetails != null && !doctorsDetails.Verified)
             {   
                 @ViewBag.AppliedForVerification = "Applied"; 
@@ -36,19 +39,20 @@ namespace CureMe.Controllers
             {
                 @ViewBag.AppliedForVerification = "Already Approved";
             }
+
             return View();
         }
 
         [HttpPost]
         public async Task<IActionResult> DoctorsDashboard(DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
         {
-            
             if (!ModelState.IsValid)
             {
                 @ViewBag.AppliedForVerification = "Not Applied";
                 return View(doctorAndMeetingDetails);
             }
 
+            // get staff with least meetings and available time slot for doctor verification meeting
             var StaffMeetings = await _context.DoctorVerificationMeetings
                 .GroupBy(m => m.StaffId)
                 .Select(m => new {
@@ -58,7 +62,8 @@ namespace CureMe.Controllers
                 .OrderBy(g => g.Count)
                 .ToListAsync();
 
-            var StaffIdWithLeastMeetings = "";
+            string StaffIdWithLeastMeetings = "";
+            bool NoStaffAvailable = true;
             for ( var i = 0; i < StaffMeetings.Count(); i++)
             {
                 StaffIdWithLeastMeetings = StaffMeetings[i].StaffId;
@@ -72,11 +77,19 @@ namespace CureMe.Controllers
 
                 if (duplicateMeetingSchedule == null)
                 {
+                    // if no duplicate meeting of that staff is found then keep StaffIdWithLeastMeetings and consider this staff for new meeting
+                    NoStaffAvailable = false;
                     break;
                 }
             }
 
             //if StaffIdWithLeastMeetings = still 0 then logic to add error message saying that datetime slot is currently unavailable
+            if (NoStaffAvailable)
+            {
+                TempData["ErrorMessage"] = "Sorry! This Time Slot Is Unavailable";
+
+                return View(doctorAndMeetingDetails);
+            }
             
             var userEmail = _userManager.GetUserAsync(User).Result.Email;
 
@@ -102,6 +115,7 @@ namespace CureMe.Controllers
                 var doctor = await _userManager.FindByEmailAsync(userEmail);
                 var staff = await _userManager.FindByIdAsync(StaffIdWithLeastMeetings);
 
+                // send email to staff about scheduled meeting with doctor
                 var htmlMessage = @"
                     <html>
                     <body>
@@ -125,6 +139,8 @@ namespace CureMe.Controllers
                     </html>";
 
                 await _emailSender.SendEmailAsync(staff.Email, "Doctor Verification Requested", htmlMessage);
+
+                TempData["SuccessMessage"] = "Meeting Scheduled Successfully";
             }
 
             return RedirectToAction("DoctorsDashboard");

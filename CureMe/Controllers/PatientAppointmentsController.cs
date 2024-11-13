@@ -22,11 +22,15 @@ namespace CureMe.Controllers
             _emailSender = emailSender;
         }
 
+        // get all patient appointments assigned to current user(doctor)
         public async Task<IActionResult> PatientAppointmentsList()
         {
             var userDoctor = _userManager.GetUserAsync(User).Result.Email;
+
             var doctorDetails = _context.DoctorsDetails.FirstOrDefault(doctor => doctor.Email == userDoctor);
+
             List<Appointment> patientAppointments =  _context.Appointment.Where(appointment=> appointment.DoctorId == doctorDetails.Id).OrderByDescending(a => a.Status).ToList();
+            
             return View(patientAppointments);
         }
 
@@ -37,6 +41,7 @@ namespace CureMe.Controllers
             return View(appointment);
         }
 
+        // approve the patient appointment and send email to patient about approval
         [HttpPost, ActionName("ApproveAppointment")]
         public async Task<IActionResult> ApproveAppointmentUpdate(int Id)
         {
@@ -84,6 +89,7 @@ namespace CureMe.Controllers
             return View(appointmentDetails);
         }
 
+        // delete patient appointment request and tell patient via email about appointment disapproval
         [HttpPost, ActionName("DeleteAppointment")]
         public async Task<IActionResult> DeleteAppointmentConfirmation(int appointmentId)
         {

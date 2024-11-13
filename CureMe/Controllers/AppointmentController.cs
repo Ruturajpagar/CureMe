@@ -50,10 +50,12 @@ namespace CureMe.Controllers
         {   
             if (ModelState.IsValid)
             {
+                // create new appointment of user with doctor as per user requested schedule
                 Appointment appointment = obj.Appointment;
                 _context.Appointment.Add(appointment);
                 _context.SaveChanges();
 
+                // send email to doctor about new appointment request
                 var htmlMessage = @"
                     <html>
                     <body>
@@ -77,6 +79,10 @@ namespace CureMe.Controllers
                     </html>";
 
                 await _emailSender.SendEmailAsync(obj.DoctorEmail, "New Appointment Requested", htmlMessage);
+
+                // tempdata to show notification of successfull appointment request creation
+                TempData["SuccessMessage"] = "Appointment Scheduled Successfully";
+
                 return RedirectToAction("UserAppointments", "MyAppointments");
             }
 
