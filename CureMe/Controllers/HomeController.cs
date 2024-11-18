@@ -112,6 +112,8 @@ namespace CureMe.Controllers
                 var EmptyResult = "{\n\"possibleDiseaseName\": [],\n\"symptoms\": [],\n\"homeRemedies\": [],\n\"category\": []\n}";
 
                 return JsonConvert.DeserializeObject<DiseaseInfo>(EmptyResult);
+
+                // try this return new DiseaseInfo()
             }
         }
     }
