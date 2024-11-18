@@ -14,13 +14,13 @@
         {
             if (string.IsNullOrEmpty(doctorGeolocation))
             {
-                throw new ArgumentException("Doctor's geolocation is missing.");
+                return double.MaxValue;
             }
 
             var geolocationParts = doctorGeolocation.Split(',');
             if (geolocationParts.Length != 2)
             {
-                throw new ArgumentException("Invalid geolocation format.");
+                return double.MaxValue;
             }
 
             string doctorLatStr = geolocationParts[0].Trim();
@@ -28,7 +28,7 @@
 
             if (string.IsNullOrEmpty(doctorLatStr) || string.IsNullOrEmpty(doctorLongStr))
             {
-                throw new ArgumentException("Doctor's latitude or longitude is missing or invalid.");
+                return double.MaxValue;
             }
 
             double doctorLat = double.Parse(doctorLatStr);

@@ -21,6 +21,8 @@ namespace CureMe.Controllers
             Configuration = configuration;
             _httpClient = new HttpClient();
             _userManager = userManager;
+
+            _logger.LogDebug("Nlogger is integrated to Home Controller");
         }
 
         public async Task<IActionResult> Index()
@@ -99,14 +101,17 @@ namespace CureMe.Controllers
                 dynamic result = JsonConvert.DeserializeObject(responseBody);
 
                 var resultMain = result.choices[0].message.content.ToString();
-                _logger.LogInformation($"{resultMain}");
                 var cutResult = JsonConvert.DeserializeObject<DiseaseInfo>(resultMain);
 
                 return cutResult;
             }
             catch (Exception ex)
             {
-                throw new Exception("An error occurred while communicating with the ChatGPT API.", ex);
+                _logger.LogError(ex.Message);
+
+                var EmptyResult = "{\n\"possibleDiseaseName\": [],\n\"symptoms\": [],\n\"homeRemedies\": [],\n\"category\": []\n}";
+
+                return JsonConvert.DeserializeObject<DiseaseInfo>(EmptyResult);
             }
         }
     }

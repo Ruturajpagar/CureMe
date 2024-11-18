@@ -54,7 +54,7 @@ namespace CureMe.Controllers
                         Verified = doctor.Verified,
                         Distance = _calculateDistance.CalculateGeoDistance(lat, lon, doctor.GeoLocation)
                     })
-                    .Where(d => d.Distance > 0 && d.Verified == true)
+                    .Where(d => d.Distance > -1 && d.Verified == true)
                     .OrderBy(d => d.Distance)
                     .ToList();
 
