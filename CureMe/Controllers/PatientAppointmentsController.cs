@@ -36,7 +36,7 @@ namespace CureMe.Controllers
 
         public async Task<IActionResult> ApproveAppointment(int Id)
         {
-            Appointment appointment = await _context.Appointment.FirstOrDefaultAsync(a=> a.Id == Id);
+            Appointment appointment = await _context.Appointment.FirstOrDefaultAsync(a => a.Id == Id);
 
             return View(appointment);
         }

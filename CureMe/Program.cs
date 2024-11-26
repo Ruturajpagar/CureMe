@@ -45,6 +45,8 @@ try
 
     builder.Services.AddScoped<CalculateDistance>();
 
+    builder.Services.AddHttpClient();
+
     var app = builder.Build();
 
     if (app.Environment.IsDevelopment())

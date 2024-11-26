@@ -23,8 +23,6 @@ namespace CureMe.Services
             message.Body = new TextPart("html") { Text = htmlMessage };
             using (var client = new SmtpClient())
             {
-                try
-                {
                     // bypassing certificate, not secure.
                     client.ServerCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => true;
 
@@ -34,15 +32,9 @@ namespace CureMe.Services
                     await client.AuthenticateAsync("ruturajpagar7@gmail.com", password);
 
                     await client.SendAsync(message);
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception("Failed to send email", ex);
-                }
-                finally
-                {
+                
                     await client.DisconnectAsync(true);
-                }
+                
             }
         }
     }
