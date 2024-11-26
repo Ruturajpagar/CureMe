@@ -10,7 +10,7 @@ using Moq.Protected;
 using System.Net;
 using System.Security.Claims;
 
-namespace CureMeTests.HomeControllerTests
+namespace CureMeTests.ControllerTests
 {
     public class HomeControllerTests
     {
