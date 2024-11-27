@@ -42,7 +42,7 @@ namespace CureMeTests.ControllerTests
 
             // 3. Seed the in-memory database with sample data
             _context.Appointment.AddRange(
-                new Appointment { Id = 1, UserId = "U1", UserName = "Hairsh Varma", DoctorId = 1, DoctorName = "Hariom Prasad", Date = new DateOnly(2024, 11, 14), Status = "Pending", Time = new TimeOnly(7, 30) },
+                new Appointment { Id = 1, UserId = "U1", UserName = "Harish Varma", DoctorId = 1, DoctorName = "Hariom Prasad", Date = new DateOnly(2024, 11, 14), Status = "Pending", Time = new TimeOnly(7, 30) },
                 new Appointment { Id = 2, UserId = "U2", UserName = "Ramesh Sharma", DoctorId = 2, DoctorName = "Girish More", Date = new DateOnly(2024, 11, 15), Status = "Approved", Time = new TimeOnly(10, 00) }
             );
             _context.SaveChanges();

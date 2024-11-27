@@ -27,7 +27,7 @@ namespace CureMe.Controllers
 
         public async Task<IActionResult> Index()
         {
-            if (User.Identity.IsAuthenticated)
+            if (User != null && User.Identity.IsAuthenticated)
             {
                 // get user role and redirect to their respective landing page
                 var user = await _userManager.GetUserAsync(User);
@@ -48,7 +48,7 @@ namespace CureMe.Controllers
                 }
                 else
                 {
-                    return View(new DiseaseInfo());
+                    return View("Index", new DiseaseInfo());
                 }
             }
 
@@ -62,11 +62,21 @@ namespace CureMe.Controllers
             try
             {
                 diseaseInfo = await GetChatCompletionResponseAsync(prompt);
+
+                bool ListNotEmpty = new List<List<string>> { diseaseInfo.PossibleDiseaseName, diseaseInfo.Symptoms, diseaseInfo.HomeRemedies, diseaseInfo.Category }
+                    .All(list => list != null && list.Any());
+
+                ViewBag.IsResponceEmptyOrNull = ListNotEmpty;
+
+                if (!ListNotEmpty)
+                {
+                    throw new Exception("list is empty");
+                }
             }
             catch (Exception ex)
             {
                 TempData["ErrorMessage"] = "Please type your Issue again";
-                return View();
+                return View("Index", diseaseInfo);
             }
 
             return View("Index", diseaseInfo);
@@ -105,17 +115,22 @@ namespace CureMe.Controllers
                 var resultMain = result.choices[0].message.content.ToString();
                 var cutResult = JsonConvert.DeserializeObject<DiseaseInfo>(resultMain);
 
+
                 return cutResult;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex.Message);
 
-                var EmptyResult = "{\n\"possibleDiseaseName\": [],\n\"symptoms\": [],\n\"homeRemedies\": [],\n\"category\": []\n}";
+                TempData["ErrorMessage"] = "Failed getting possible diseases, please enter issue again";
 
-                return JsonConvert.DeserializeObject<DiseaseInfo>(EmptyResult);
-
-                // try this return new DiseaseInfo()
+                return new DiseaseInfo
+                {
+                    PossibleDiseaseName = [],
+                    Symptoms = [],
+                    HomeRemedies = [],
+                    Category = []
+                };
             }
         }
     }

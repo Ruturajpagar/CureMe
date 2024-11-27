@@ -2,7 +2,9 @@
 using CureMe.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Moq;
@@ -14,16 +16,25 @@ namespace CureMeTests.ControllerTests
 {
     public class HomeControllerTests
     {
-        [Fact]
-        public async Task Index_UserIsAuthenticated_RedirectsToCorrectDashboard()
-        {
-            // Arrange
-            var mockUserStore = new Mock<IUserStore<IdentityUser>>();
+        private readonly Mock<IConfiguration> _mockConfiguration;
+        private readonly Mock<ILogger<HomeController>> _mockLogger;
+        private readonly Mock<HttpMessageHandler> _mockHttpMessageHandler;
+        private readonly Mock<UserManager<IdentityUser>> _mockUserManager;
+        private readonly HttpClient _httpClient;
+        private readonly ClaimsPrincipal _mockCurrentUserClaim;
+        private readonly HomeController _mockHomeController;
 
-            // Mocking the UserManager<IdentityUser> dependency
-            var mockUserManager = new Mock<UserManager<IdentityUser>>(
-                mockUserStore.Object,
-                null, // You can pass null for other parameters if they are not needed
+        public HomeControllerTests ()
+        {
+            _mockConfiguration = new Mock<IConfiguration>();
+
+            _mockLogger = new Mock<ILogger<HomeController>>();
+
+            _mockHttpMessageHandler = new Mock<HttpMessageHandler>();
+
+            _mockUserManager = new Mock<UserManager<IdentityUser>>(
+                new Mock<IUserStore<IdentityUser>>().Object,
+                null,
                 null,
                 null,
                 null,
@@ -32,25 +43,81 @@ namespace CureMeTests.ControllerTests
                 null,
                 null
             );
-            var mockLogger = new Mock<ILogger<HomeController>>();
-            var mockConfig = new Mock<IConfiguration>();
-            mockConfig.Setup(c => c["AppSettings:Key"]).Returns("SomeValue");
-            var mockHttpClient = new Mock<HttpClient>();
-            var controller = new HomeController(mockLogger.Object, mockConfig.Object, mockUserManager.Object, mockHttpClient.Object);
 
-            var user = new IdentityUser { UserName = "testuser" };
-            var claimsPrincipal = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim(ClaimTypes.Name, "testuser") }));
-            controller.ControllerContext = new ControllerContext
+            _httpClient = new HttpClient(_mockHttpMessageHandler.Object);
+
+            _mockHomeController = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
+        }
+
+        [Fact]
+        public async Task Index_UserNotFromAnyAdministrativeRole_StayOnHomePageWithEmptyDiseaseInfo()
+        {
+            // Arrange
+            var user = new IdentityUser { UserName = "testuser" , Id = "T1"};
+
+            var claimsPrincipal = new ClaimsPrincipal(
+                new ClaimsIdentity(
+                    [
+                        new Claim(ClaimTypes.Name, "testuser"),
+                        new Claim(ClaimTypes.NameIdentifier, "1")
+                    ],
+                    "mocked"
+                )
+            );
+
+            _mockUserManager.Setup(x => x.GetUserAsync(claimsPrincipal)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.GetRolesAsync(user)).ReturnsAsync(["Patient"]);
+
+            var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
+
+            _mockHomeController.ControllerContext = new ControllerContext
             {
                 HttpContext = new DefaultHttpContext() { User = claimsPrincipal }
             };
 
+            // Act
+            var result = await _mockHomeController.Index();
+            var resultView = result as ViewResult;
+
+            // Assert
+            Assert.NotNull(result);  // Ensure the result is not null
+            
+            Assert.IsType<ViewResult>(result);  // Ensure the result is a ViewResult
+
+            var redirectResult = Assert.IsType<ViewResult>(result);
+
+            Assert.Equal("Index", redirectResult.ViewName);
+
+            Assert.IsType<DiseaseInfo>(resultView.Model);
+
+        }
+
+        [Fact]
+        public async Task Index_UserIsAuthenticated_RedirectsToCorrectDashboard()
+        {
+            // Arrange
+
+            // Create a mock user and ClaimsPrincipal (representing an authenticated user)
+            var user = new IdentityUser { UserName = "testuser" };
+            var claimsPrincipal = new ClaimsPrincipal(new ClaimsIdentity(
+            [
+                new Claim(ClaimTypes.Name, "testuser"),
+                new Claim(ClaimTypes.NameIdentifier, "1")
+            ], "mocked"));
+
             // Mock the GetUserAsync and GetRolesAsync methods
-            mockUserManager.Setup(x => x.GetUserAsync(It.IsAny<ClaimsPrincipal>())).ReturnsAsync(user);
-            mockUserManager.Setup(x => x.GetRolesAsync(user)).ReturnsAsync(new List<string> { "Admin" });
+            _mockUserManager.Setup(x => x.GetUserAsync(claimsPrincipal)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.GetRolesAsync(user)).ReturnsAsync(new List<string> { "Admin" });
+
+            var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
+
+            _mockHomeController.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext() { User = claimsPrincipal }
+            };
 
             // Act
-            var result = await controller.Index();
+            var result = await _mockHomeController.Index();
 
             // Assert
             var redirectResult = Assert.IsType<RedirectToActionResult>(result);
@@ -76,18 +143,18 @@ namespace CureMeTests.ControllerTests
                 null
             ); // Mock dependencies as needed
             var mockLogger = new Mock<ILogger<HomeController>>();
-            var mockConfig = new Mock<IConfiguration>();
+            var mockConfig = _mockConfiguration;
             var mockHttpClient = new Mock<HttpClient>();
             var controller = new HomeController(mockLogger.Object, mockConfig.Object, mockUserManager.Object, mockHttpClient.Object);
 
             // Simulate an unauthenticated user
-            controller.ControllerContext = new ControllerContext
+            _mockHomeController.ControllerContext = new ControllerContext
             {
                 HttpContext = new DefaultHttpContext()
             };
 
             // Act
-            var result = await controller.Index();
+            var result = await _mockHomeController.Index();
 
             // Assert
             var redirectResult = Assert.IsType<RedirectResult>(result);
@@ -95,34 +162,21 @@ namespace CureMeTests.ControllerTests
         }
 
         [Fact]
+        public async Task GetChatGptResponce_ProperDiseaseInfoIsReturned_ReturnViewWithDiseaseInfo()
+        {
+            //Arrange
+            //Act
+            //Assert
+        }
+
+        [Fact]
         public async Task GetChatCompletionResponseAsync_SuccessfulApiCall_ReturnsDiseaseInfo()
         {
             // Arrange
-            var mockLogger = new Mock<ILogger<HomeController>>();
-            var mockConfig = new Mock<IConfiguration>();
-            mockConfig.Setup(c => c["chatgptapiKey"]).Returns("testapikey");
-
-
-            var mockUserStore = new Mock<IUserStore<IdentityUser>>();
-
-            // Mock UserManager<IdentityUser> dependency
-            var mockUserManager = new Mock<UserManager<IdentityUser>>(
-                mockUserStore.Object,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null
-            );
-
-            // Create a mock HttpMessageHandler
-            var mockHttpMessageHandler = new Mock<HttpMessageHandler>();
+            _mockConfiguration.Setup(c => c["chatgptapiKey"]).Returns("testapikey");
 
             // Mock the successful response with all fields (including id, object, created, model, etc.)
-            mockHttpMessageHandler
+            _mockHttpMessageHandler
                 .Protected()  // Protected method, so we need to use .Protected()
                 .Setup<Task<HttpResponseMessage>>(
                     "SendAsync",
@@ -165,14 +219,12 @@ namespace CureMeTests.ControllerTests
                     }")
                 });
 
-            // Create an HttpClient using the mock HttpMessageHandler
-            var mockHttpClient = new HttpClient(mockHttpMessageHandler.Object);
 
             // Instantiate the controller with the mocked dependencies
-            var controller = new HomeController(mockLogger.Object, mockConfig.Object, mockUserManager.Object, mockHttpClient);
+            var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
 
             // Act
-            var result = await controller.GetChatCompletionResponseAsync("test prompt");
+            var result = await _mockHomeController.GetChatCompletionResponseAsync("test prompt");
 
             // Assert
             Assert.IsType<DiseaseInfo>(result);  // Ensure the result is of type DiseaseInfo
@@ -183,54 +235,41 @@ namespace CureMeTests.ControllerTests
         [Fact]
         public async Task GetChatCompletionResponseAsync_ApiError_ReturnsEmptyDiseaseInfo()
         {
-            //// Mock the error response for an invalid API key with the error structure
-            //mockHttpMessageHandler
-            //    .Protected()  // Protected method, so we need to use .Protected()
-            //    .Setup<Task<HttpResponseMessage>>(
-            //        "SendAsync",
-            //        ItExpr.IsAny<HttpRequestMessage>(), // Use ItExpr.IsAny for HttpRequestMessage
-            //        ItExpr.IsAny<CancellationToken>() // Use ItExpr.IsAny for CancellationToken
-            //    )
-            //    .ReturnsAsync(new HttpResponseMessage
-            //    {
-            //        StatusCode = HttpStatusCode.Unauthorized, // 401 Unauthorized for invalid API key
-            //        Content = new StringContent(@"
-            //        {
-            //            ""error"": {
-            //                ""message"": ""Invalid API Key"",
-            //                ""type"": ""invalid_request_error"",
-            //                ""code"": ""invalid_api_key""
-            //            }
-            //        }")
-            //    });
             // Arrange
-            var mockLogger = new Mock<ILogger<HomeController>>();
-            var mockConfig = new Mock<IConfiguration>();
-            var mockUserStore = new Mock<IUserStore<IdentityUser>>();
-            mockConfig.Setup(c => c["AppSettings:Key"]).Returns("SomeValue");
-            // Mocking UserManager<IdentityUser> dependency
-            var mockUserManager = new Mock<UserManager<IdentityUser>>(
-                mockUserStore.Object,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null
-            );
 
-            // Mock HttpClient (instead of using Setup on controller)
-            var mockHttpClient = new Mock<HttpClient>();
-            mockHttpClient.Setup(x => x.PostAsync(It.IsAny<string>(), It.IsAny<HttpContent>()))
-                          .ThrowsAsync(new HttpRequestException("API call failed"));
+            _mockConfiguration.Setup(c => c["chatgptapiKey"]).Returns("testapikey");
 
-            // Instantiate the controller with the mocked dependencies
-            var controller = new HomeController(mockLogger.Object, mockConfig.Object, mockUserManager.Object, mockHttpClient.Object);
+            // Mock the error response for an invalid API key with the error structure
+            _mockHttpMessageHandler
+                .Protected()  // Protected method, so we need to use .Protected()
+                .Setup<Task<HttpResponseMessage>>(
+                    "SendAsync",
+                    ItExpr.IsAny<HttpRequestMessage>(), // Use ItExpr.IsAny for HttpRequestMessage
+                    ItExpr.IsAny<CancellationToken>() // Use ItExpr.IsAny for CancellationToken
+                )
+                .ReturnsAsync(new HttpResponseMessage
+                {
+                    StatusCode = HttpStatusCode.Unauthorized, // 401 Unauthorized for invalid API key
+                    Content = new StringContent(@"
+                    {
+                        ""error"": {
+                            ""message"": ""Invalid API Key"",
+                            ""type"": ""invalid_request_error"",
+                            ""code"": ""invalid_api_key""
+                        }
+                    }")
+                });
+
+            //// Instantiate the controller with the mocked dependencies
+            //var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient)
+            //{
+            //    TempData = new Mock<ITempDataDictionary>().Object
+            //};
+
+            _mockHomeController.TempData = new Mock<ITempDataDictionary>().Object;
 
             // Act
-            var result = await controller.GetChatCompletionResponseAsync("test prompt");
+            var result = await _mockHomeController.GetChatCompletionResponseAsync("test prompt");
 
             // Assert
             Assert.IsType<DiseaseInfo>(result);  // Ensure the result is of type DiseaseInfo

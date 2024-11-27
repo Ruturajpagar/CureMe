@@ -1,4 +1,8 @@
-﻿@model CureMe.Models.DiseaseInfo
+﻿@{
+    var isAiResponceEmpty = ViewBag.IsResponceEmptyOrNull ?? false;
+}
+
+@model CureMe.Models.DiseaseInfo
 
 @section Styles
 {
@@ -8,25 +12,164 @@
 <div class="container">
     <div class="form-container">
         <form asp-action="GetChatGptResponse" method="post">
-            <label for="prompt" class="form-label">Enter your issue in detail:</label>
-            <input type="text" id="prompt" name="Prompt" class="form-input" />
+            <input type="text" id="prompt" name="Prompt" class="form-input mt-2" placeholder="Enter your issue here" />
             <button type="submit" class="btn-submit">Send</button>
         </form>
     </div>
 
     @* only show when user entered isuue has got some responce from ai *@
-    @if (Model.Category != null && Model.PossibleDiseaseName != null)
+    @if (isAiResponceEmpty)
     {
-        <div class="info-display">
-            <p><strong>Possible Disease Name:</strong> <div class="text-danger">@(Model.PossibleDiseaseName != null ? string.Join(", ", Model.PossibleDiseaseName) : "No data available.")</div></p>
-            <p><strong>Symptoms:</strong><div class="text-danger">@(Model.Symptoms != null ? string.Join(", ", Model.Symptoms) : "No data available.")</div></p>
-            <p><strong>Home Remedies:</strong><div class="text-danger"> @(Model.HomeRemedies != null ? string.Join(", ", Model.HomeRemedies) : "No data available.")</div></p>
-            <p><strong>Category:</strong><div class="text-danger"> @(Model.Category != null ? string.Join(", ", Model.Category) : "No data available.")</div></p>
+        <div class="container my-5">
+            <div class="card shadow-lg p-4">
+                <h4 class="mb-4 text-center">Health Information</h4>
+                <table class="table table-bordered">
+                    <tbody>
+                        <!-- Possible Disease Name -->
+                        <tr>
+                            <th scope="row">Possible Disease Name:</th>
+                            <td class="text-danger">
+                                @(Model.PossibleDiseaseName != null && Model.PossibleDiseaseName.Any()
+                                    ? string.Join(", ", Model.PossibleDiseaseName)
+                                    : "<i>No data available</i>")
+                            </td>
+                        </tr>
+                        <!-- Symptoms -->
+                        <tr>
+                            <th scope="row">Symptoms:</th>
+                            <td class="text-danger">
+                                @(Model.Symptoms != null && Model.Symptoms.Any()
+                                    ? string.Join(", ", Model.Symptoms)
+                                    : "<i>No data available</i>")
+                            </td>
+                        </tr>
+                        <!-- Home Remedies -->
+                        <tr>
+                            <th scope="row">Home Remedies:</th>
+                            <td class="text-danger">
+                                @(Model.HomeRemedies != null && Model.HomeRemedies.Any()
+                                    ? string.Join(", ", Model.HomeRemedies)
+                                    : "<i>No data available</i>")
+                            </td>
+                        </tr>
+                        <!-- Category -->
+                        <tr>
+                            <th scope="row">Category:</th>
+                            <td class="text-danger">
+                                @(Model.Category != null && Model.Category.Any()
+                                    ? string.Join(", ", Model.Category)
+                                    : "<i>No data available</i>")
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
+
 
         <div class="see-doctors-btn">
             <button class="btn btn-primary" type="button" onclick="showNearestDoctors('@(Model.Category != null ? string.Join(", ", Model.Category) : "")')">See Doctors</button>
         </div>
+
+    }
+    else
+    {
+        <div class="mt-2">
+            <div class="card shadow-lg p-3 border-0">
+                <div class="row row-cols-1 row-cols-md-3 g-3">
+                    <div class="col">
+                        <div class="card shadow-sm h-100 border-info">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-start align-items-center mb-3">
+                                    <span class="me-3" style="font-size: 2rem;">🧠</span>
+                                    <div>
+                                        <h5 class="card-title">Feeling headache and little fever</h5>
+                                        <p class="card-text">Have you been feeling a headache and mild fever? This could be a sign of various conditions.</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-primary w-100" onclick="document.getElementById('prompt').value='Feeling headache and little fever'">Use This Prompt</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card shadow-sm h-100 border-warning">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-start align-items-center mb-3">
+                                    <span class="me-3" style="font-size: 2rem;">🤧</span>
+                                    <div>
+                                        <h5 class="card-title">Feeling cold and little headache</h5>
+                                        <p class="card-text">Cold symptoms along with a mild headache may point to a viral infection or allergies.</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-warning w-100" onclick="document.getElementById('prompt').value='Feeling cold and little headache'">Use This Prompt</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card shadow-sm h-100 border-success">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-start align-items-center mb-3">
+                                    <span class="me-3" style="font-size: 2rem;">⚡</span>
+                                    <div>
+                                        <h5 class="card-title">Feeling less energetic for many days</h5>
+                                        <p class="card-text">Persistent fatigue could be a symptom of various health issues. Let’s look into it.</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-success w-100" onclick="document.getElementById('prompt').value='Feeling less energetic for many days'">Use This Prompt</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card shadow-sm h-100 border-danger">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-start align-items-center mb-3">
+                                    <span class="me-3" style="font-size: 2rem;">🤒</span>
+                                    <div>
+                                        <h5 class="card-title">Feeling feverish with chills</h5>
+                                        <p class="card-text">Fever with chills could indicate an infection or flu. It's important to monitor other symptoms.</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-danger w-100" onclick="document.getElementById('prompt').value='Feeling feverish with chills'">Use This Prompt</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card shadow-sm h-100 border-info">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-start align-items-center mb-3">
+                                    <span class="me-3" style="font-size: 2rem;">😷</span>
+                                    <div>
+                                        <h5 class="card-title">Having a persistent cough</h5>
+                                        <p class="card-text">A persistent cough might be a symptom of respiratory infections or allergies. Let's explore further.</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-info w-100" onclick="document.getElementById('prompt').value='Having a persistent cough'">Use This Prompt</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card shadow-sm h-100 border-primary">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-start align-items-center mb-3">
+                                    <span class="me-3" style="font-size: 2rem;">💪</span>
+                                    <div>
+                                        <h5 class="card-title">Sudden joint pain or muscle aches</h5>
+                                        <p class="card-text">Sudden joint pain or muscle aches may indicate inflammation or an autoimmune response.</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-primary w-100" onclick="document.getElementById('prompt').value='Sudden joint pain or muscle aches'">Use This Prompt</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
     }
 
