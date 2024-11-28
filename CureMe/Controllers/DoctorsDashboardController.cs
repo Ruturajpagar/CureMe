@@ -60,6 +60,7 @@ namespace CureMe.Controllers
 
             string StaffIdWithLeastMeetings = "";
             bool NoStaffAvailable = true;
+
             for (var i = 0; i < StaffMeetings.Count(); i++)
             {
                 StaffIdWithLeastMeetings = StaffMeetings[i].StaffId;
@@ -103,7 +104,6 @@ namespace CureMe.Controllers
 
         public async Task<bool> sendEmailToStaffAndDoctor( DoctorVerificationMeeting meeting, string DoctorName )
         {
-
             // send email to staff about scheduled meeting with doctor
             var htmlMessage = @"
                     <html>
@@ -152,13 +152,10 @@ namespace CureMe.Controllers
                 return View(doctorAndMeetingDetails);
             }
 
-            // start func block input doctorAndMeetingDetails
-            (string, bool) selectedStaffIdAndAvailability = await SelectStaffWithLeastMeetings(doctorAndMeetingDetails);
-
-            //end function block output staffIdWithLeastMeeting
+            (string staffId, bool isStaffAvailable) selectedStaffIdAndAvailability = await SelectStaffWithLeastMeetings(doctorAndMeetingDetails);
 
             //if StaffIdWithLeastMeetings = still 0 then logic to add error message saying that datetime slot is currently unavailable
-            if (selectedStaffIdAndAvailability.Item2)
+            if (selectedStaffIdAndAvailability.isStaffAvailable)
             {
                 TempData["ErrorMessage"] = "Sorry! This Time Slot Is Unavailable";
 
@@ -193,7 +190,7 @@ namespace CureMe.Controllers
 
                         meeting = new DoctorVerificationMeeting
                         {
-                            StaffId = selectedStaffIdAndAvailability.Item1,
+                            StaffId = selectedStaffIdAndAvailability.staffId,
                             DoctorId = doctorId,
                             Time = doctorAndMeetingDetails.DoctorVerificationMeeting.Time,
                             Date = doctorAndMeetingDetails.DoctorVerificationMeeting.Date
