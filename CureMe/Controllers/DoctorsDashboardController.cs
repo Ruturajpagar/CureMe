@@ -15,11 +15,14 @@ namespace CureMe.Controllers
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IEmailSender _emailSender;
-        public DoctorsDashboardController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
+        private readonly ILogger<DoctorsDashboardController> _logger;
+
+        public DoctorsDashboardController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender, ILogger<DoctorsDashboardController> logger)
         {
             _context = context;
             _userManager = userManager;
             _emailSender = emailSender;
+            _logger = logger;
         }
 
         public async Task<IActionResult> DoctorsDashboard()
@@ -78,6 +81,68 @@ namespace CureMe.Controllers
             return (StaffIdWithLeastMeetings, NoStaffAvailable);
         }
 
+        // gets the current doctors email and set it to doctorAndMeetingDetails
+        // and returns doctorAndMeetingDetails with bool representing success of setting doctor email
+        public async Task<(DoctorDetailsAndMeetingDetails, bool)> SetDoctorsEmail (DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
+        {
+            try
+            {
+                IdentityUser doctor = await _userManager.GetUserAsync(User) ?? throw new Exception("Unable to find user details");
+
+                doctorAndMeetingDetails.DoctorsDetails.Email = doctor.Email;
+
+                return (doctorAndMeetingDetails, true);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to find current doctor user");
+
+                return (doctorAndMeetingDetails, false);
+            }
+        }
+
+        public async Task<bool> sendEmailToStaffAndDoctor( DoctorVerificationMeeting meeting, string DoctorName )
+        {
+
+            // send email to staff about scheduled meeting with doctor
+            var htmlMessage = @"
+                    <html>
+                    <body>
+                        <div style='padding: 20px; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9;'>
+                            <h2 style='color: #4A90E2;'>New Doctor Verification Request</h2>
+                            <p style='font-size: 16px;'>
+                                A new verification has been requested by <strong>" + DoctorName + @"</strong>.
+                            </p>
+                            <p style='font-size: 16px;'>
+                                <strong>Date:</strong> " + meeting.Date + @"<br>
+                                <strong>Time:</strong> " + meeting.Time + @"
+                            </p>
+                            <p style='font-size: 16px;'>
+                                Please be ready to contact the doctor at the scheduled time.
+                            </p>
+                            <footer style='margin-top: 20px; font-size: 12px; color: #888;'>
+                                Thank you for your attention!
+                            </footer>
+                        </div>
+                    </body>
+                    </html>";
+
+            try
+            {
+                var staff = await _userManager.FindByIdAsync(meeting.StaffId);
+
+                await _emailSender.SendEmailAsync(staff.Email, "Doctor Verification Requested", htmlMessage);
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed sending email to doctor and staff");
+
+                return false;
+            }
+        }
+
         [HttpPost]
         public async Task<IActionResult> DoctorsDashboard(DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
         {
@@ -100,61 +165,62 @@ namespace CureMe.Controllers
                 return View(doctorAndMeetingDetails);
             }
 
-            var userEmail = _userManager.GetUserAsync(User).Result.Email;
+            (DoctorDetailsAndMeetingDetails, bool) doctorAndMeetingDetailsUpdated = await SetDoctorsEmail(doctorAndMeetingDetails);
 
-            doctorAndMeetingDetails.DoctorsDetails.Email = userEmail;
+            if (doctorAndMeetingDetailsUpdated.Item2)
+            {
+                doctorAndMeetingDetails = doctorAndMeetingDetailsUpdated.Item1;
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Error Submitting, Please Try Again";
+
+                return View(doctorAndMeetingDetails);
+            };
 
             if (doctorAndMeetingDetails.DoctorsDetails.Email != null)
             {
-                _context.DoctorsDetails.Add(doctorAndMeetingDetails.DoctorsDetails);
-                _context.SaveChanges();
+                DoctorVerificationMeeting meeting = new();
 
-                var doctorId = doctorAndMeetingDetails.DoctorsDetails.Id;
-
-                var meeting = new DoctorVerificationMeeting
+                using (var transaction = _context.Database.BeginTransaction())
                 {
-                    StaffId = selectedStaffIdAndAvailability.Item1,
-                    DoctorId = doctorId,
-                    Time = doctorAndMeetingDetails.DoctorVerificationMeeting.Time,
-                    Date = doctorAndMeetingDetails.DoctorVerificationMeeting.Date
-                };
-                _context.DoctorVerificationMeetings.Add(meeting);
-                _context.SaveChanges();
+                    try
+                    {
+                        _context.DoctorsDetails.Add(doctorAndMeetingDetails.DoctorsDetails);
+                        _context.SaveChanges();
 
-                var doctor = await _userManager.FindByEmailAsync(userEmail);
-                var staff = await _userManager.FindByIdAsync(selectedStaffIdAndAvailability.Item1);
+                        var doctorId = doctorAndMeetingDetails.DoctorsDetails.Id;
 
-                // send email to staff about scheduled meeting with doctor
-                var htmlMessage = @"
-                    <html>
-                    <body>
-                        <div style='padding: 20px; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9;'>
-                            <h2 style='color: #4A90E2;'>New Doctor Verification Request</h2>
-                            <p style='font-size: 16px;'>
-                                A new verification has been requested by <strong>" + doctor.UserName + @"</strong>.
-                            </p>
-                            <p style='font-size: 16px;'>
-                                <strong>Date:</strong> " + meeting.Date + @"<br>
-                                <strong>Time:</strong> " + meeting.Time + @"
-                            </p>
-                            <p style='font-size: 16px;'>
-                                Please be ready to contact the doctor at the scheduled time.
-                            </p>
-                            <footer style='margin-top: 20px; font-size: 12px; color: #888;'>
-                                Thank you for your attention!
-                            </footer>
-                        </div>
-                    </body>
-                    </html>";
+                        meeting = new DoctorVerificationMeeting
+                        {
+                            StaffId = selectedStaffIdAndAvailability.Item1,
+                            DoctorId = doctorId,
+                            Time = doctorAndMeetingDetails.DoctorVerificationMeeting.Time,
+                            Date = doctorAndMeetingDetails.DoctorVerificationMeeting.Date
+                        };
 
-                // remove this try catch after unit testing the staff selection logic and seeing why the staff email gets empty
-                try
-                {
-                    await _emailSender.SendEmailAsync(staff.Email, "Doctor Verification Requested", htmlMessage);
-                }
-                catch (Exception ex)
-                {
-                    await _emailSender.SendEmailAsync("staff1@gmail.com", "Doctor Verification Requested", htmlMessage);
+                        _context.DoctorVerificationMeetings.Add(meeting);
+                        _context.SaveChanges();
+
+                        var emailSendSuccess = await sendEmailToStaffAndDoctor(meeting, doctorAndMeetingDetails.DoctorsDetails.Name);
+
+                        if (!emailSendSuccess)
+                        {
+                            throw new Exception("Failed sending email");
+                        }
+
+                        transaction.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Failed saving doctor details and verification meeting to the database");
+
+                        transaction.Rollback();
+
+                        TempData["ErrorMessage"] = "Failed Scheduling Meeting";
+
+                        return View(doctorAndMeetingDetails);
+                    }
                 }
 
                 TempData["SuccessMessage"] = "Meeting Scheduled Successfully";
