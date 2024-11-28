@@ -5,11 +5,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using CureMe.Controllers.Interfaces;
 
 namespace CureMe.Controllers
 {
     [Authorize(Roles = "Patient")]
-    public class MyAppointmentsController: Controller
+    public class MyAppointmentsController: Controller, IMyAppointmentsController
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;

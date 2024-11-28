@@ -4,11 +4,12 @@ using CureMe.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using CureMe.Controllers.Interfaces;
 
 namespace CureMe.Controllers
 {
     [Authorize(Roles = "Patient")]
-    public class DoctorsListController: Controller
+    public class DoctorsListController: Controller, IDoctorsListController
     {
         private readonly ApplicationDbContext _context;
         private readonly CalculateDistance _calculateDistance;
@@ -98,7 +99,8 @@ namespace CureMe.Controllers
             return View(doctors);
         }
 
-        public async Task<IActionResult> DoctorDetails(int id) {
+        public async Task<IActionResult> DoctorDetails(int id)
+        {
             var doctorsDetails = await _context.DoctorsDetails.FirstOrDefaultAsync(d => d.Id == id);
 
             if (doctorsDetails == null)

@@ -5,11 +5,12 @@ using Microsoft.AspNetCore.Mvc;
 using CureMe.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
+using CureMe.Controllers.Interfaces;
 
 namespace CureMe.Controllers
 {
     [Authorize(Roles = "Admin")]
-    public class AdminController: Controller
+    public class AdminController: Controller, IAdminController
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
