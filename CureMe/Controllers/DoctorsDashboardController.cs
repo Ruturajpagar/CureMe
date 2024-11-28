@@ -131,6 +131,11 @@ namespace CureMe.Controllers
             {
                 var staff = await _userManager.FindByIdAsync(meeting.StaffId);
 
+                if (staff == null)
+                {
+                    throw new Exception("Staff member not found.");
+                }
+
                 await _emailSender.SendEmailAsync(staff.Email, "Doctor Verification Requested", htmlMessage);
 
                 return true;
