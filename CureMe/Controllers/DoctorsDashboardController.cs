@@ -157,10 +157,10 @@ namespace CureMe.Controllers
                 return View(doctorAndMeetingDetails);
             }
 
-            (string staffId, bool isStaffAvailable) selectedStaffIdAndAvailability = await SelectStaffWithLeastMeetings(doctorAndMeetingDetails);
+            (string staffId, bool noStaffAvailable) selectedStaffIdAndAvailability = await SelectStaffWithLeastMeetings(doctorAndMeetingDetails);
 
             //if StaffIdWithLeastMeetings = still 0 then logic to add error message saying that datetime slot is currently unavailable
-            if (selectedStaffIdAndAvailability.isStaffAvailable)
+            if (selectedStaffIdAndAvailability.noStaffAvailable)
             {
                 TempData["ErrorMessage"] = "Sorry! This Time Slot Is Unavailable";
 
