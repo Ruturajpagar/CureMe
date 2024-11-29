@@ -6,6 +6,8 @@ using CureMe.Models.ViewModels;
 using CureMe.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System;
 using System.Collections.Generic;
@@ -17,11 +19,12 @@ namespace CureMeTests.ControllerTests
 {
     public class DoctorDashboardControllerTests
     {
-        private readonly Mock<DoctorsDashboardController> _mockController;
-        private readonly Mock<ApplicationDbContext> _mockContext;
+        private readonly DoctorsDashboardController _mockController;
+        private readonly ApplicationDbContext _testContext;
         private readonly Mock<UserManager<IdentityUser>> _mockUserManager;
+        private readonly Mock<IConfiguration> _mockConfiguration;
         private readonly Mock<EmailSender> _mockEmailSender;
-        private readonly Mock<ILogger> _mockLogger;
+        private readonly Mock<ILogger<DoctorsDashboardController>> _mockLogger;
 
         public DoctorDashboardControllerTests()
         {
@@ -29,33 +32,45 @@ namespace CureMeTests.ControllerTests
             .UseInMemoryDatabase("TestDatabase") // Use InMemory Database for testing
             .Options;
 
-            _mockContext = new Mock<ApplicationDbContext>(options);
+            _testContext = new ApplicationDbContext(options);
 
             _mockUserManager = new Mock<UserManager<IdentityUser>>(
                 new Mock<IUserStore<IdentityUser>>().Object,
                 null,null,null,null,null,null,null,null
             );
 
-            _mockEmailSender = new Mock<EmailSender>();
-            
-            _mockLogger = new Mock<ILogger>();
+            _mockConfiguration = new Mock<IConfiguration>();
+            _mockConfiguration.Setup(c => c["emailPassword"]).Returns("fake-email-password");
 
-            _mockController = new Mock<DoctorsDashboardController>(_mockContext, _mockUserManager, _mockEmailSender, _mockLogger);
+            // Pass the mocked IConfiguration to EmailSender
+            _mockEmailSender = new Mock<EmailSender>(_mockConfiguration.Object);
+
+            //_mockEmailSender = new Mock<EmailSender>();
+            
+            _mockLogger = new Mock<ILogger<DoctorsDashboardController>>();
+
+            _mockController = new DoctorsDashboardController(_testContext, _mockUserManager.Object, _mockEmailSender.Object, _mockLogger.Object);
         }
 
         [Theory]
         [MemberData(nameof(DoctorVerificationMeetingsSampleData))]
         public async Task SelectStaffWithLeastMeetings_ForDifferentInputs_ReturnProperStaffId(List<DoctorVerificationMeeting> meetings)
-        { 
+        {
             //Arrange
-            var mockSet = new Mock<DbSet<DoctorVerificationMeeting>>();
+            //var mockSet = new Mock<DbSet<DoctorVerificationMeeting>>();
 
-            mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.Provider).Returns(meetings.AsQueryable().Provider);
-            mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.Expression).Returns(meetings.AsQueryable().Expression);
-            mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.ElementType).Returns(meetings.AsQueryable().ElementType);
-            mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.GetEnumerator()).Returns(meetings.AsQueryable().GetEnumerator());
+            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.Provider).Returns(meetings.AsQueryable().Provider);
+            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.Expression).Returns(meetings.AsQueryable().Expression);
+            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.ElementType).Returns(meetings.AsQueryable().ElementType);
+            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.GetEnumerator()).Returns(meetings.AsQueryable().GetEnumerator());
 
-            _mockContext.Setup(x => x.DoctorVerificationMeetings).Returns(mockSet.Object);
+            //_mockContext.Setup(x => x.DoctorVerificationMeetings).Returns(mockSet.Object);
+
+            _testContext.DoctorVerificationMeetings.RemoveRange(_testContext.DoctorVerificationMeetings);
+            _testContext.SaveChanges();
+
+            _testContext.DoctorVerificationMeetings.AddRange(meetings);
+            await _testContext.SaveChangesAsync();
 
             var doctorAndMeetingDetails = new DoctorDetailsAndMeetingDetails
             {
@@ -76,14 +91,18 @@ namespace CureMeTests.ControllerTests
                     Id = 0,
                     Name = "Harry Prasad",
                     Qualification = "MBBS",
-                    ShortAddress = "Mumbai Naka Nahshik",
+                    ShortAddress = "Mumbai Naka Nashik",
                     Verified = false
                 }
             };
 
-
             //Act
+            (string staffId, bool noStaffAvailable) result = await _mockController.SelectStaffWithLeastMeetings(doctorAndMeetingDetails);
+
             //Assert
+            Assert.False(result.noStaffAvailable);
+            Assert.NotNull(result.staffId);
+            Assert.NotEmpty(result.staffId);
         }
 
         public static IEnumerable<object []> DoctorVerificationMeetingsSampleData ()
@@ -91,9 +110,9 @@ namespace CureMeTests.ControllerTests
             yield return new object[] {
                 new List<DoctorVerificationMeeting>
                 {
-                    new DoctorVerificationMeeting { Id = 1, DoctorId = 0, StaffId = "1", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 2, DoctorId = 0, StaffId = "2", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 3, DoctorId = 0, StaffId = "3", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 1, DoctorId = 0, StaffId = "1", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 2, DoctorId = 0, StaffId = "2", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 3, DoctorId = 0, StaffId = "3", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
                     new DoctorVerificationMeeting { Id = 4, DoctorId = 1, StaffId = "1", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
                     new DoctorVerificationMeeting { Id = 5, DoctorId = 2, StaffId = "2", Date = new DateOnly(2024, 11, 29), Time = new TimeOnly(2, 30, 00)}
                 }
@@ -102,10 +121,21 @@ namespace CureMeTests.ControllerTests
             yield return new object[] {
                 new List<DoctorVerificationMeeting>
                 {
-                    new DoctorVerificationMeeting { Id = 1, DoctorId = 0, StaffId = "1", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 2, DoctorId = 0, StaffId = "2", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 3, DoctorId = 0, StaffId = "3", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 1, DoctorId = 0, StaffId = "1", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 2, DoctorId = 0, StaffId = "2", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 3, DoctorId = 0, StaffId = "3", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
                     new DoctorVerificationMeeting { Id = 4, DoctorId = 1, StaffId = "1", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 5, DoctorId = 2, StaffId = "1", Date = new DateOnly(2024, 11, 29), Time = new TimeOnly(2, 30, 00)}
+                }
+            };
+            
+            yield return new object[] {
+                new List<DoctorVerificationMeeting>
+                {
+                    new DoctorVerificationMeeting { Id = 1, DoctorId = 0, StaffId = "1", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 2, DoctorId = 0, StaffId = "2", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 3, DoctorId = 0, StaffId = "3", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 4, DoctorId = 1, StaffId = "2", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
                     new DoctorVerificationMeeting { Id = 5, DoctorId = 2, StaffId = "2", Date = new DateOnly(2024, 11, 29), Time = new TimeOnly(2, 30, 00)}
                 }
             };
@@ -113,22 +143,11 @@ namespace CureMeTests.ControllerTests
             yield return new object[] {
                 new List<DoctorVerificationMeeting>
                 {
-                    new DoctorVerificationMeeting { Id = 1, DoctorId = 0, StaffId = "1", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 2, DoctorId = 0, StaffId = "2", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 3, DoctorId = 0, StaffId = "3", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 4, DoctorId = 1, StaffId = "1", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 5, DoctorId = 2, StaffId = "2", Date = new DateOnly(2024, 11, 29), Time = new TimeOnly(2, 30, 00)}
-                }
-            };
-            
-            yield return new object[] {
-                new List<DoctorVerificationMeeting>
-                {
-                    new DoctorVerificationMeeting { Id = 1, DoctorId = 0, StaffId = "1", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 2, DoctorId = 0, StaffId = "2", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 3, DoctorId = 0, StaffId = "3", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 4, DoctorId = 1, StaffId = "1", Date = new DateOnly(2024, 11, 28), Time = new TimeOnly(2, 30, 00)},
-                    new DoctorVerificationMeeting { Id = 5, DoctorId = 2, StaffId = "2", Date = new DateOnly(2024, 11, 29), Time = new TimeOnly(2, 30, 00)}
+                    new DoctorVerificationMeeting { Id = 1, DoctorId = 0, StaffId = "1", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 2, DoctorId = 0, StaffId = "2", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 3, DoctorId = 0, StaffId = "3", Date = new DateOnly(2001, 11, 28), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 4, DoctorId = 1, StaffId = "3", Date = new DateOnly(2024, 11, 30), Time = new TimeOnly(2, 30, 00)},
+                    new DoctorVerificationMeeting { Id = 5, DoctorId = 2, StaffId = "3", Date = new DateOnly(2024, 11, 29), Time = new TimeOnly(2, 30, 00)}
                 }
             };
         } 
