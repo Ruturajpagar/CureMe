@@ -162,14 +162,6 @@ namespace CureMeTests.ControllerTests
         }
 
         [Fact]
-        public async Task GetChatGptResponce_ProperDiseaseInfoIsReturned_ReturnViewWithDiseaseInfo()
-        {
-            //Arrange
-            //Act
-            //Assert
-        }
-
-        [Fact]
         public async Task GetChatCompletionResponseAsync_SuccessfulApiCall_ReturnsDiseaseInfo()
         {
             // Arrange
