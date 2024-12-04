@@ -1,0 +1,92 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Models
+  commentId: N:CureMe.Models
+  id: CureMe.Models
+  children:
+  - CureMe.Models.ApplicationUser
+  - CureMe.Models.Appointment
+  - CureMe.Models.DiseaseInfo
+  - CureMe.Models.DoctorVerificationMeeting
+  - CureMe.Models.DoctorsDetails
+  - CureMe.Models.ErrorViewModel
+  - CureMe.Models.StaffRegistration
+  langs:
+  - csharp
+  - vb
+  name: CureMe.Models
+  nameWithType: CureMe.Models
+  fullName: CureMe.Models
+  type: Namespace
+  assemblies:
+  - CureMe
+references:
+- uid: CureMe.Models.ApplicationUser
+  commentId: T:CureMe.Models.ApplicationUser
+  parent: CureMe.Models
+  href: CureMe.Models.ApplicationUser.html
+  name: ApplicationUser
+  nameWithType: ApplicationUser
+  fullName: CureMe.Models.ApplicationUser
+- uid: CureMe.Models.Appointment
+  commentId: T:CureMe.Models.Appointment
+  parent: CureMe.Models
+  href: CureMe.Models.Appointment.html
+  name: Appointment
+  nameWithType: Appointment
+  fullName: CureMe.Models.Appointment
+- uid: CureMe.Models.DiseaseInfo
+  commentId: T:CureMe.Models.DiseaseInfo
+  href: CureMe.Models.DiseaseInfo.html
+  name: DiseaseInfo
+  nameWithType: DiseaseInfo
+  fullName: CureMe.Models.DiseaseInfo
+- uid: CureMe.Models.DoctorsDetails
+  commentId: T:CureMe.Models.DoctorsDetails
+  parent: CureMe.Models
+  href: CureMe.Models.DoctorsDetails.html
+  name: DoctorsDetails
+  nameWithType: DoctorsDetails
+  fullName: CureMe.Models.DoctorsDetails
+- uid: CureMe.Models.DoctorVerificationMeeting
+  commentId: T:CureMe.Models.DoctorVerificationMeeting
+  parent: CureMe.Models
+  href: CureMe.Models.DoctorVerificationMeeting.html
+  name: DoctorVerificationMeeting
+  nameWithType: DoctorVerificationMeeting
+  fullName: CureMe.Models.DoctorVerificationMeeting
+- uid: CureMe.Models.ErrorViewModel
+  commentId: T:CureMe.Models.ErrorViewModel
+  href: CureMe.Models.ErrorViewModel.html
+  name: ErrorViewModel
+  nameWithType: ErrorViewModel
+  fullName: CureMe.Models.ErrorViewModel
+- uid: CureMe.Models.StaffRegistration
+  commentId: T:CureMe.Models.StaffRegistration
+  parent: CureMe.Models
+  href: CureMe.Models.StaffRegistration.html
+  name: StaffRegistration
+  nameWithType: StaffRegistration
+  fullName: CureMe.Models.StaffRegistration
+- uid: CureMe.Models
+  commentId: N:CureMe.Models
+  href: CureMe.html
+  name: CureMe.Models
+  nameWithType: CureMe.Models
+  fullName: CureMe.Models
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html

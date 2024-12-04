@@ -1,0 +1,319 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Areas.Identity.Pages.Account.Manage
+  commentId: N:CureMe.Areas.Identity.Pages.Account.Manage
+  id: CureMe.Areas.Identity.Pages.Account.Manage
+  children:
+  - CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.Disable2faModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.DownloadPersonalDataModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.EmailModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.ExternalLoginsModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.IndexModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.ManageNavPages
+  - CureMe.Areas.Identity.Pages.Account.Manage.PersonalDataModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel
+  - CureMe.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+  langs:
+  - csharp
+  - vb
+  name: CureMe.Areas.Identity.Pages.Account.Manage
+  nameWithType: CureMe.Areas.Identity.Pages.Account.Manage
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage
+  type: Namespace
+  assemblies:
+  - CureMe
+references:
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.html
+  name: ChangePasswordModel
+  nameWithType: ChangePasswordModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel
+  parent: CureMe.Areas.Identity.Pages.Account.Manage
+  href: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.html
+  name: ChangePasswordModel.InputModel
+  nameWithType: ChangePasswordModel.InputModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel
+  spec.csharp:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel
+    name: ChangePasswordModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel.html
+  spec.vb:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel
+    name: ChangePasswordModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel.html
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.html
+  name: DeletePersonalDataModel
+  nameWithType: DeletePersonalDataModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel
+  parent: CureMe.Areas.Identity.Pages.Account.Manage
+  href: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.html
+  name: DeletePersonalDataModel.InputModel
+  nameWithType: DeletePersonalDataModel.InputModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel
+  spec.csharp:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+    name: DeletePersonalDataModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel.html
+  spec.vb:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+    name: DeletePersonalDataModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel.html
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.Disable2faModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.Disable2faModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.Disable2faModel.html
+  name: Disable2faModel
+  nameWithType: Disable2faModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.Disable2faModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.DownloadPersonalDataModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.DownloadPersonalDataModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.DownloadPersonalDataModel.html
+  name: DownloadPersonalDataModel
+  nameWithType: DownloadPersonalDataModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.DownloadPersonalDataModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.EmailModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.html
+  name: EmailModel
+  nameWithType: EmailModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel
+  parent: CureMe.Areas.Identity.Pages.Account.Manage
+  href: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.html
+  name: EmailModel.InputModel
+  nameWithType: EmailModel.InputModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel
+  spec.csharp:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel
+    name: EmailModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel.html
+  spec.vb:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel
+    name: EmailModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel.html
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.html
+  name: EnableAuthenticatorModel
+  nameWithType: EnableAuthenticatorModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel
+  parent: CureMe.Areas.Identity.Pages.Account.Manage
+  href: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.html
+  name: EnableAuthenticatorModel.InputModel
+  nameWithType: EnableAuthenticatorModel.InputModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel
+  spec.csharp:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+    name: EnableAuthenticatorModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel.html
+  spec.vb:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+    name: EnableAuthenticatorModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel.html
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.ExternalLoginsModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.ExternalLoginsModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.ExternalLoginsModel.html
+  name: ExternalLoginsModel
+  nameWithType: ExternalLoginsModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.ExternalLoginsModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel.html
+  name: GenerateRecoveryCodesModel
+  nameWithType: GenerateRecoveryCodesModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.IndexModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.html
+  name: IndexModel
+  nameWithType: IndexModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel
+  parent: CureMe.Areas.Identity.Pages.Account.Manage
+  href: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.html
+  name: IndexModel.InputModel
+  nameWithType: IndexModel.InputModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel
+  spec.csharp:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel
+    name: IndexModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel.html
+  spec.vb:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel
+    name: IndexModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel.html
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.ManageNavPages
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.ManageNavPages
+  href: CureMe.Areas.Identity.Pages.Account.Manage.ManageNavPages.html
+  name: ManageNavPages
+  nameWithType: ManageNavPages
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.ManageNavPages
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.PersonalDataModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.PersonalDataModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.PersonalDataModel.html
+  name: PersonalDataModel
+  nameWithType: PersonalDataModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.PersonalDataModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel.html
+  name: ResetAuthenticatorModel
+  nameWithType: ResetAuthenticatorModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.html
+  name: SetPasswordModel
+  nameWithType: SetPasswordModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel
+  parent: CureMe.Areas.Identity.Pages.Account.Manage
+  href: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.html
+  name: SetPasswordModel.InputModel
+  nameWithType: SetPasswordModel.InputModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel
+  spec.csharp:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel
+    name: SetPasswordModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel.html
+  spec.vb:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel
+    name: SetPasswordModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel
+    name: InputModel
+    href: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel.html
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel.html
+  name: ShowRecoveryCodesModel
+  nameWithType: ShowRecoveryCodesModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+  commentId: T:CureMe.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+  href: CureMe.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel.html
+  name: TwoFactorAuthenticationModel
+  nameWithType: TwoFactorAuthenticationModel
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+- uid: CureMe.Areas.Identity.Pages.Account.Manage
+  commentId: N:CureMe.Areas.Identity.Pages.Account.Manage
+  href: CureMe.html
+  name: CureMe.Areas.Identity.Pages.Account.Manage
+  nameWithType: CureMe.Areas.Identity.Pages.Account.Manage
+  fullName: CureMe.Areas.Identity.Pages.Account.Manage
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Areas
+    name: Areas
+    href: CureMe.Areas.html
+  - name: .
+  - uid: CureMe.Areas.Identity
+    name: Identity
+    href: CureMe.Areas.Identity.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages
+    name: Pages
+    href: CureMe.Areas.Identity.Pages.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account
+    name: Account
+    href: CureMe.Areas.Identity.Pages.Account.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage
+    name: Manage
+    href: CureMe.Areas.Identity.Pages.Account.Manage.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Areas
+    name: Areas
+    href: CureMe.Areas.html
+  - name: .
+  - uid: CureMe.Areas.Identity
+    name: Identity
+    href: CureMe.Areas.Identity.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages
+    name: Pages
+    href: CureMe.Areas.Identity.Pages.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account
+    name: Account
+    href: CureMe.Areas.Identity.Pages.Account.html
+  - name: .
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage
+    name: Manage
+    href: CureMe.Areas.Identity.Pages.Account.Manage.html

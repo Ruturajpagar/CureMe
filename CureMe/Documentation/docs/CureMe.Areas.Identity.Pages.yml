@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Areas.Identity.Pages
+  commentId: N:CureMe.Areas.Identity.Pages
+  id: CureMe.Areas.Identity.Pages
+  children:
+  - CureMe.Areas.Identity.Pages.ErrorModel
+  langs:
+  - csharp
+  - vb
+  name: CureMe.Areas.Identity.Pages
+  nameWithType: CureMe.Areas.Identity.Pages
+  fullName: CureMe.Areas.Identity.Pages
+  type: Namespace
+  assemblies:
+  - CureMe
+references:
+- uid: CureMe.Areas.Identity.Pages.ErrorModel
+  commentId: T:CureMe.Areas.Identity.Pages.ErrorModel
+  href: CureMe.Areas.Identity.Pages.ErrorModel.html
+  name: ErrorModel
+  nameWithType: ErrorModel
+  fullName: CureMe.Areas.Identity.Pages.ErrorModel
