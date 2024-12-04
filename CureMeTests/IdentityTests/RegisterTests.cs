@@ -92,7 +92,7 @@ namespace CureMeTests.IdentityTests
         public async Task OnPostAsync_WithProperInputs_UserRegistersSuccessfully()
         {
             // Arrange
-            var inputEmail = "ruturaj@gmail.com";
+            var inputEmail = "ruturaj@gmail.com"; 
             var inputPassword = "TestPassword123!";
             var inputIsDoctor = false;
 
