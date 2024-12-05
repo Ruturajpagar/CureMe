@@ -18,6 +18,7 @@ namespace CureMe.Controllers
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IEmailSender _emailSender;
+        private readonly ILogger<AdminController> _logger;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AdminController"/> class.
@@ -25,11 +26,12 @@ namespace CureMe.Controllers
         /// <param name="context">The <see cref="ApplicationDbContext"/> to connect with the database.</param>
         /// <param name="userManager">The <see cref="UserManager{IdentityUser}"/> for user management operations.</param>
         /// <param name="emailSender">The <see cref="IEmailSender"/> for sending emails.</param>
-        public AdminController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
+        public AdminController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender, ILogger<AdminController> logger)
         {
             _context = context;
             _userManager = userManager;
             _emailSender = emailSender;
+            _logger = logger;
         }
 
         /// <summary>
@@ -197,6 +199,8 @@ namespace CureMe.Controllers
             }
             catch (Exception ex)
             {
+                _logger.LogError(ex.Message);
+
                 TempData["ErrorMessage"] = "Error Deleting Staff";
 
                 return RedirectToAction("AdminDashboard");

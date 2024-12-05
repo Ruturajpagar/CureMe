@@ -30,8 +30,6 @@ namespace CureMe.Controllers
             _configuration = configuration;
             _httpClient = httpClient;
             _userManager = userManager;
-
-            _logger.LogDebug("Nlogger is integrated to Home Controller");
         }
 
         /// <summary>
@@ -94,7 +92,10 @@ namespace CureMe.Controllers
             }
             catch (Exception ex)
             {
+                _logger.LogError(ex.Message);
+
                 TempData["ErrorMessage"] = "Please type your Issue again";
+
                 return View("Index", diseaseInfo);
             }
 

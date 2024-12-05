@@ -16,16 +16,18 @@ namespace CureMe.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly CalculateDistance _calculateDistance;
+        private readonly ILogger<DoctorsListController> _logger;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DoctorsListController"/> class.
         /// </summary>
         /// <param name="context">The database context for accessing doctor data.</param>
         /// <param name="calculateDistance">The service for calculating the distance between locations.</param>
-        public DoctorsListController(ApplicationDbContext context, CalculateDistance calculateDistance)
+        public DoctorsListController(ApplicationDbContext context, CalculateDistance calculateDistance, ILogger<DoctorsListController> logger)
         {
             _context = context;
             _calculateDistance = calculateDistance;
+            _logger = logger;
         }
 
         /// <summary>
@@ -123,7 +125,10 @@ namespace CureMe.Controllers
 
             if (doctorsDetails == null)
             {
+                _logger.LogError("Failed to get doctor details");
+
                 TempData["ErrorMessage"] = "Failed to get doctor details";
+                
                 return NotFound();
             }
 

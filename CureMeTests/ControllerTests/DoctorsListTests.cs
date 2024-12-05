@@ -11,6 +11,8 @@ using System.Threading.Tasks;
 using CureMe.Controllers;
 using CureMe.Services;
 using Microsoft.AspNetCore.Mvc;
+using Castle.Core.Logging;
+using Microsoft.Extensions.Logging;
 
 namespace CureMeTests.ControllerTests
 {
@@ -19,6 +21,7 @@ namespace CureMeTests.ControllerTests
         private readonly DoctorsListController _controller;
         private readonly ApplicationDbContext _context;
         private readonly CalculateDistance _calculateDistance;
+        private readonly Mock<ILogger<DoctorsListController>> _logger;
 
         public DoctorsListTests()
         {
@@ -36,7 +39,9 @@ namespace CureMeTests.ControllerTests
 
             _calculateDistance = new CalculateDistance();
 
-            _controller = new DoctorsListController(_context, _calculateDistance);
+            _logger = new Mock<ILogger<DoctorsListController>>();
+
+            _controller = new DoctorsListController(_context, _calculateDistance, _logger.Object);
         }
 
         

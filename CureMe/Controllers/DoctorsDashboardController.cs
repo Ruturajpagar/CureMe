@@ -209,6 +209,8 @@ namespace CureMe.Controllers
             }
             else
             {
+                _logger.LogError("Error Submitting Doctor Verification Meeting Form, Please Try Again");
+
                 TempData["ErrorMessage"] = "Error Submitting, Please Try Again";
 
                 return View(doctorAndMeetingDetails);
