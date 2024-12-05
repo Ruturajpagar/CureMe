@@ -7,6 +7,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace CureMe.Controllers
 {
+    /// <summary>
+    /// Controller for managing patient appointments assigned to the doctor.
+    /// Only accessible to users with the "Doctor" role.
+    /// </summary>
     [Authorize(Roles = "Doctor")]
     public class PatientAppointmentsController: Controller
     {
@@ -14,6 +18,12 @@ namespace CureMe.Controllers
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IEmailSender _emailSender;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PatientAppointmentsController"/> class.
+        /// </summary>
+        /// <param name="context">The application database context used to access data.</param>
+        /// <param name="userManager">The user manager to interact with user-related data.</param>
+        /// <param name="emailSender">The email sender service used to send emails.</param>
         public PatientAppointmentsController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
         {
             _context = context;
@@ -21,7 +31,10 @@ namespace CureMe.Controllers
             _emailSender = emailSender;
         }
 
-        // get all patient appointments assigned to current user(doctor)
+        /// <summary>
+        /// Retrieves a list of all patient appointments assigned to the current doctor.
+        /// </summary>
+        /// <returns>A view containing the list of patient appointments for the doctor.</returns>
         public async Task<IActionResult> PatientAppointmentsList()
         {
             var userDoctor = _userManager.GetUserAsync(User).Result.Email;
@@ -33,6 +46,11 @@ namespace CureMe.Controllers
             return View(patientAppointments);
         }
 
+        /// <summary>
+        /// Displays the details of a specific appointment for approval.
+        /// </summary>
+        /// <param name="Id">The ID of the appointment to be approved.</param>
+        /// <returns>A view containing the details of the specified appointment.</returns>
         public async Task<IActionResult> ApproveAppointment(int Id)
         {
             Appointment appointment = await _context.Appointment.FirstOrDefaultAsync(a => a.Id == Id);
@@ -40,7 +58,11 @@ namespace CureMe.Controllers
             return View(appointment);
         }
 
-        // approve the patient appointment and send email to patient about approval
+        /// <summary>
+        /// Approves a patient appointment and sends an email notification to the patient.
+        /// </summary>
+        /// <param name="Id">The ID of the appointment to approve.</param>
+        /// <returns>A redirect to the list of patient appointments after the approval.</returns>
         [HttpPost, ActionName("ApproveAppointment")]
         public async Task<IActionResult> ApproveAppointmentUpdate(int Id)
         {
@@ -81,6 +103,11 @@ namespace CureMe.Controllers
             return RedirectToAction("PatientAppointmentsList");
         }
 
+        /// <summary>
+        /// Displays the details of a specific appointment to be deleted.
+        /// </summary>
+        /// <param name="appointmentId">The ID of the appointment to be deleted.</param>
+        /// <returns>A view containing the details of the specified appointment.</returns>
         public async Task<IActionResult> DeleteAppointment (int appointmentId)
         {
             Appointment appointmentDetails = await _context.Appointment.FirstOrDefaultAsync(appointment => appointment.Id ==  appointmentId);
@@ -88,7 +115,11 @@ namespace CureMe.Controllers
             return View(appointmentDetails);
         }
 
-        // delete patient appointment request and tell patient via email about appointment disapproval
+        /// <summary>
+        /// Deletes a patient appointment and sends an email notification about the appointment's disapproval.
+        /// </summary>
+        /// <param name="appointmentId">The ID of the appointment to delete.</param>
+        /// <returns>A redirect to the list of patient appointments after the deletion.</returns>
         [HttpPost, ActionName("DeleteAppointment")]
         public async Task<IActionResult> DeleteAppointmentConfirmation(int appointmentId)
         {

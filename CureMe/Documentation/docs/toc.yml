@@ -1,0 +1,282 @@
+### YamlMime:TableOfContent
+items:
+- uid: CureMe.Areas.Identity.Pages
+  name: CureMe.Areas.Identity.Pages
+  type: Namespace
+  items:
+  - uid: CureMe.Areas.Identity.Pages.ErrorModel
+    name: ErrorModel
+    type: Class
+- uid: CureMe.Areas.Identity.Pages.Account
+  name: CureMe.Areas.Identity.Pages.Account
+  type: Namespace
+  items:
+  - uid: CureMe.Areas.Identity.Pages.Account.AccessDeniedModel
+    name: AccessDeniedModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ConfirmEmailChangeModel
+    name: ConfirmEmailChangeModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ConfirmEmailModel
+    name: ConfirmEmailModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ExternalLoginModel
+    name: ExternalLoginModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ExternalLoginModel.InputModel
+    name: ExternalLoginModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ForgotPasswordConfirmation
+    name: ForgotPasswordConfirmation
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ForgotPasswordModel
+    name: ForgotPasswordModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ForgotPasswordModel.InputModel
+    name: ForgotPasswordModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.LockoutModel
+    name: LockoutModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.LoginModel
+    name: LoginModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.LoginModel.InputModel
+    name: LoginModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.LoginWith2faModel
+    name: LoginWith2faModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.LoginWith2faModel.InputModel
+    name: LoginWith2faModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.LoginWithRecoveryCodeModel
+    name: LoginWithRecoveryCodeModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.LoginWithRecoveryCodeModel.InputModel
+    name: LoginWithRecoveryCodeModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.LogoutModel
+    name: LogoutModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.RegisterConfirmationModel
+    name: RegisterConfirmationModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.RegisterModel
+    name: RegisterModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.InputModel
+    name: RegisterModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ResendEmailConfirmationModel
+    name: ResendEmailConfirmationModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ResendEmailConfirmationModel.InputModel
+    name: ResendEmailConfirmationModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ResetPasswordConfirmationModel
+    name: ResetPasswordConfirmationModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ResetPasswordModel
+    name: ResetPasswordModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.ResetPasswordModel.InputModel
+    name: ResetPasswordModel.InputModel
+    type: Class
+- uid: CureMe.Areas.Identity.Pages.Account.Manage
+  name: CureMe.Areas.Identity.Pages.Account.Manage
+  type: Namespace
+  items:
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel
+    name: ChangePasswordModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel
+    name: ChangePasswordModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+    name: DeletePersonalDataModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel
+    name: DeletePersonalDataModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.Disable2faModel
+    name: Disable2faModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.DownloadPersonalDataModel
+    name: DownloadPersonalDataModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel
+    name: EmailModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel
+    name: EmailModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+    name: EnableAuthenticatorModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel
+    name: EnableAuthenticatorModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ExternalLoginsModel
+    name: ExternalLoginsModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel
+    name: GenerateRecoveryCodesModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel
+    name: IndexModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel
+    name: IndexModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ManageNavPages
+    name: ManageNavPages
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.PersonalDataModel
+    name: PersonalDataModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel
+    name: ResetAuthenticatorModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel
+    name: SetPasswordModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel
+    name: SetPasswordModel.InputModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel
+    name: ShowRecoveryCodesModel
+    type: Class
+  - uid: CureMe.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+    name: TwoFactorAuthenticationModel
+    type: Class
+- uid: CureMe.Controllers
+  name: CureMe.Controllers
+  type: Namespace
+  items:
+  - uid: CureMe.Controllers.AdminController
+    name: AdminController
+    type: Class
+  - uid: CureMe.Controllers.AppointmentController
+    name: AppointmentController
+    type: Class
+  - uid: CureMe.Controllers.DoctorsDashboardController
+    name: DoctorsDashboardController
+    type: Class
+  - uid: CureMe.Controllers.DoctorsListController
+    name: DoctorsListController
+    type: Class
+  - uid: CureMe.Controllers.HomeController
+    name: HomeController
+    type: Class
+  - uid: CureMe.Controllers.MyAppointmentsController
+    name: MyAppointmentsController
+    type: Class
+  - uid: CureMe.Controllers.PatientAppointmentsController
+    name: PatientAppointmentsController
+    type: Class
+  - uid: CureMe.Controllers.StaffDashboardController
+    name: StaffDashboardController
+    type: Class
+- uid: CureMe.Data
+  name: CureMe.Data
+  type: Namespace
+  items:
+  - uid: CureMe.Data.ApplicationDbContext
+    name: ApplicationDbContext
+    type: Class
+- uid: CureMe.Data.Migrations
+  name: CureMe.Data.Migrations
+  type: Namespace
+  items:
+  - uid: CureMe.Data.Migrations.CreateIdentitySchema
+    name: CreateIdentitySchema
+    type: Class
+  - uid: CureMe.Data.Migrations.addedAppointmentTable
+    name: addedAppointmentTable
+    type: Class
+  - uid: CureMe.Data.Migrations.addedCategoryColumnToDoctorsTable
+    name: addedCategoryColumnToDoctorsTable
+    type: Class
+  - uid: CureMe.Data.Migrations.addedDistanceColumnToDoctorsDetails
+    name: addedDistanceColumnToDoctorsDetails
+    type: Class
+  - uid: CureMe.Data.Migrations.addedDoctorNameToAppointments
+    name: addedDoctorNameToAppointments
+    type: Class
+  - uid: CureMe.Data.Migrations.addedFullNameToApplicationUser
+    name: addedFullNameToApplicationUser
+    type: Class
+  - uid: CureMe.Data.Migrations.addedMeetingsTable
+    name: addedMeetingsTable
+    type: Class
+  - uid: CureMe.Data.Migrations.addedUserNameColumnToAppointments
+    name: addedUserNameColumnToAppointments
+    type: Class
+  - uid: CureMe.Data.Migrations.addedVerifiedColumnToDoctorsDetails
+    name: addedVerifiedColumnToDoctorsDetails
+    type: Class
+  - uid: CureMe.Data.Migrations.changedAppointmentTableColumn
+    name: changedAppointmentTableColumn
+    type: Class
+  - uid: CureMe.Data.Migrations.changedIdentityUserToApplicationUser
+    name: changedIdentityUserToApplicationUser
+    type: Class
+  - uid: CureMe.Data.Migrations.createDoctorsTable
+    name: createDoctorsTable
+    type: Class
+  - uid: CureMe.Data.Migrations.discriminatorAdded
+    name: discriminatorAdded
+    type: Class
+  - uid: CureMe.Data.Migrations.doctorVerificationMeetingStaffIdIntToString
+    name: doctorVerificationMeetingStaffIdIntToString
+    type: Class
+- uid: CureMe.Models
+  name: CureMe.Models
+  type: Namespace
+  items:
+  - uid: CureMe.Models.ApplicationUser
+    name: ApplicationUser
+    type: Class
+  - uid: CureMe.Models.Appointment
+    name: Appointment
+    type: Class
+  - uid: CureMe.Models.DiseaseInfo
+    name: DiseaseInfo
+    type: Class
+  - uid: CureMe.Models.DoctorVerificationMeeting
+    name: DoctorVerificationMeeting
+    type: Class
+  - uid: CureMe.Models.DoctorsDetails
+    name: DoctorsDetails
+    type: Class
+  - uid: CureMe.Models.ErrorViewModel
+    name: ErrorViewModel
+    type: Class
+  - uid: CureMe.Models.StaffRegistration
+    name: StaffRegistration
+    type: Class
+- uid: CureMe.Models.ViewModels
+  name: CureMe.Models.ViewModels
+  type: Namespace
+  items:
+  - uid: CureMe.Models.ViewModels.DoctorAndAppointment
+    name: DoctorAndAppointment
+    type: Class
+  - uid: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails
+    name: DoctorDetailsAndMeetingDetails
+    type: Class
+  - uid: CureMe.Models.ViewModels.DoctorsListAndCategory
+    name: DoctorsListAndCategory
+    type: Class
+- uid: CureMe.Services
+  name: CureMe.Services
+  type: Namespace
+  items:
+  - uid: CureMe.Services.CalculateDistance
+    name: CalculateDistance
+    type: Class
+  - uid: CureMe.Services.EmailSender
+    name: EmailSender
+    type: Class
+memberLayout: SamePage

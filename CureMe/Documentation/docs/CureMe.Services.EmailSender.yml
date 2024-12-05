@@ -1,0 +1,673 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Services.EmailSender
+  commentId: T:CureMe.Services.EmailSender
+  id: EmailSender
+  parent: CureMe.Services
+  children:
+  - CureMe.Services.EmailSender.#ctor(Microsoft.Extensions.Configuration.IConfiguration)
+  - CureMe.Services.EmailSender.Configuration
+  - CureMe.Services.EmailSender.SendEmailAsync(System.String,System.String,System.String)
+  langs:
+  - csharp
+  - vb
+  name: EmailSender
+  nameWithType: EmailSender
+  fullName: CureMe.Services.EmailSender
+  type: Class
+  source:
+    remote:
+      path: CureMe/Services/EmailSender.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: EmailSender
+    path: ../Services/EmailSender.cs
+    startLine: 9
+  assemblies:
+  - CureMe
+  namespace: CureMe.Services
+  summary: Provides email sending functionality using SMTP through Gmail and MailKit.
+  example: []
+  syntax:
+    content: 'public class EmailSender : IEmailSender'
+    content.vb: Public Class EmailSender Implements IEmailSender
+  inheritance:
+  - System.Object
+  implements:
+  - Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CureMe.Services.EmailSender.Configuration
+  commentId: P:CureMe.Services.EmailSender.Configuration
+  id: Configuration
+  parent: CureMe.Services.EmailSender
+  langs:
+  - csharp
+  - vb
+  name: Configuration
+  nameWithType: EmailSender.Configuration
+  fullName: CureMe.Services.EmailSender.Configuration
+  type: Property
+  source:
+    remote:
+      path: CureMe/Services/EmailSender.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Configuration
+    path: ../Services/EmailSender.cs
+    startLine: 14
+  assemblies:
+  - CureMe
+  namespace: CureMe.Services
+  summary: Gets the configuration used to retrieve email credentials.
+  example: []
+  syntax:
+    content: public IConfiguration Configuration { get; }
+    parameters: []
+    return:
+      type: Microsoft.Extensions.Configuration.IConfiguration
+    content.vb: Public ReadOnly Property Configuration As IConfiguration
+  overload: CureMe.Services.EmailSender.Configuration*
+- uid: CureMe.Services.EmailSender.#ctor(Microsoft.Extensions.Configuration.IConfiguration)
+  commentId: M:CureMe.Services.EmailSender.#ctor(Microsoft.Extensions.Configuration.IConfiguration)
+  id: '#ctor(Microsoft.Extensions.Configuration.IConfiguration)'
+  parent: CureMe.Services.EmailSender
+  langs:
+  - csharp
+  - vb
+  name: EmailSender(IConfiguration)
+  nameWithType: EmailSender.EmailSender(IConfiguration)
+  fullName: CureMe.Services.EmailSender.EmailSender(Microsoft.Extensions.Configuration.IConfiguration)
+  type: Constructor
+  source:
+    remote:
+      path: CureMe/Services/EmailSender.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: .ctor
+    path: ../Services/EmailSender.cs
+    startLine: 20
+  assemblies:
+  - CureMe
+  namespace: CureMe.Services
+  summary: Initializes a new instance of the <xref href="CureMe.Services.EmailSender" data-throw-if-not-resolved="false"></xref> class with the specified configuration.
+  example: []
+  syntax:
+    content: public EmailSender(IConfiguration configuration)
+    parameters:
+    - id: configuration
+      type: Microsoft.Extensions.Configuration.IConfiguration
+      description: The configuration containing email credentials.
+    content.vb: Public Sub New(configuration As IConfiguration)
+  overload: CureMe.Services.EmailSender.#ctor*
+  nameWithType.vb: EmailSender.New(IConfiguration)
+  fullName.vb: CureMe.Services.EmailSender.New(Microsoft.Extensions.Configuration.IConfiguration)
+  name.vb: New(IConfiguration)
+- uid: CureMe.Services.EmailSender.SendEmailAsync(System.String,System.String,System.String)
+  commentId: M:CureMe.Services.EmailSender.SendEmailAsync(System.String,System.String,System.String)
+  id: SendEmailAsync(System.String,System.String,System.String)
+  parent: CureMe.Services.EmailSender
+  langs:
+  - csharp
+  - vb
+  name: SendEmailAsync(string, string, string)
+  nameWithType: EmailSender.SendEmailAsync(string, string, string)
+  fullName: CureMe.Services.EmailSender.SendEmailAsync(string, string, string)
+  type: Method
+  source:
+    remote:
+      path: CureMe/Services/EmailSender.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: SendEmailAsync
+    path: ../Services/EmailSender.cs
+    startLine: 37
+  assemblies:
+  - CureMe
+  namespace: CureMe.Services
+  summary: Sends an email asynchronously using SMTP.
+  remarks: >-
+    The method connects to Gmail's SMTP server, authenticates using credentials from the configuration, 
+
+    and sends the email. The server certificate validation is bypassed for security reasons during 
+
+    the connection. This is not recommended for production environments.
+  example: []
+  syntax:
+    content: public Task SendEmailAsync(string email, string subject, string htmlMessage)
+    parameters:
+    - id: email
+      type: System.String
+      description: The recipient's email address.
+    - id: subject
+      type: System.String
+      description: The subject of the email.
+    - id: htmlMessage
+      type: System.String
+      description: The HTML content of the email body.
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task representing the asynchronous email sending operation.
+    content.vb: Public Function SendEmailAsync(email As String, subject As String, htmlMessage As String) As Task
+  overload: CureMe.Services.EmailSender.SendEmailAsync*
+  implements:
+  - Microsoft.AspNetCore.Identity.UI.Services.IEmailSender.SendEmailAsync(System.String,System.String,System.String)
+  nameWithType.vb: EmailSender.SendEmailAsync(String, String, String)
+  fullName.vb: CureMe.Services.EmailSender.SendEmailAsync(String, String, String)
+  name.vb: SendEmailAsync(String, String, String)
+references:
+- uid: CureMe.Services
+  commentId: N:CureMe.Services
+  href: CureMe.html
+  name: CureMe.Services
+  nameWithType: CureMe.Services
+  fullName: CureMe.Services
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Services
+    name: Services
+    href: CureMe.Services.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Services
+    name: Services
+    href: CureMe.Services.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+  commentId: T:Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+  parent: Microsoft.AspNetCore.Identity.UI.Services
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender
+  name: IEmailSender
+  nameWithType: IEmailSender
+  fullName: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Microsoft.AspNetCore.Identity.UI.Services
+  commentId: N:Microsoft.AspNetCore.Identity.UI.Services
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.AspNetCore.Identity.UI.Services
+  nameWithType: Microsoft.AspNetCore.Identity.UI.Services
+  fullName: Microsoft.AspNetCore.Identity.UI.Services
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Identity
+    name: Identity
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity
+  - name: .
+  - uid: Microsoft.AspNetCore.Identity.UI
+    name: UI
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui
+  - name: .
+  - uid: Microsoft.AspNetCore.Identity.UI.Services
+    name: Services
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Identity
+    name: Identity
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity
+  - name: .
+  - uid: Microsoft.AspNetCore.Identity.UI
+    name: UI
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui
+  - name: .
+  - uid: Microsoft.AspNetCore.Identity.UI.Services
+    name: Services
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services
+- uid: CureMe.Services.EmailSender.Configuration*
+  commentId: Overload:CureMe.Services.EmailSender.Configuration
+  href: CureMe.Services.EmailSender.html#CureMe_Services_EmailSender_Configuration
+  name: Configuration
+  nameWithType: EmailSender.Configuration
+  fullName: CureMe.Services.EmailSender.Configuration
+- uid: Microsoft.Extensions.Configuration.IConfiguration
+  commentId: T:Microsoft.Extensions.Configuration.IConfiguration
+  parent: Microsoft.Extensions.Configuration
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration
+  name: IConfiguration
+  nameWithType: IConfiguration
+  fullName: Microsoft.Extensions.Configuration.IConfiguration
+- uid: Microsoft.Extensions.Configuration
+  commentId: N:Microsoft.Extensions.Configuration
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.Extensions.Configuration
+  nameWithType: Microsoft.Extensions.Configuration
+  fullName: Microsoft.Extensions.Configuration
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Configuration
+    name: Configuration
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Configuration
+    name: Configuration
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration
+- uid: CureMe.Services.EmailSender
+  commentId: T:CureMe.Services.EmailSender
+  href: CureMe.Services.EmailSender.html
+  name: EmailSender
+  nameWithType: EmailSender
+  fullName: CureMe.Services.EmailSender
+- uid: CureMe.Services.EmailSender.#ctor*
+  commentId: Overload:CureMe.Services.EmailSender.#ctor
+  href: CureMe.Services.EmailSender.html#CureMe_Services_EmailSender__ctor_Microsoft_Extensions_Configuration_IConfiguration_
+  name: EmailSender
+  nameWithType: EmailSender.EmailSender
+  fullName: CureMe.Services.EmailSender.EmailSender
+  nameWithType.vb: EmailSender.New
+  fullName.vb: CureMe.Services.EmailSender.New
+  name.vb: New
+- uid: CureMe.Services.EmailSender.SendEmailAsync*
+  commentId: Overload:CureMe.Services.EmailSender.SendEmailAsync
+  href: CureMe.Services.EmailSender.html#CureMe_Services_EmailSender_SendEmailAsync_System_String_System_String_System_String_
+  name: SendEmailAsync
+  nameWithType: EmailSender.SendEmailAsync
+  fullName: CureMe.Services.EmailSender.SendEmailAsync
+- uid: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender.SendEmailAsync(System.String,System.String,System.String)
+  commentId: M:Microsoft.AspNetCore.Identity.UI.Services.IEmailSender.SendEmailAsync(System.String,System.String,System.String)
+  parent: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender.sendemailasync
+  name: SendEmailAsync(string, string, string)
+  nameWithType: IEmailSender.SendEmailAsync(string, string, string)
+  fullName: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender.SendEmailAsync(string, string, string)
+  nameWithType.vb: IEmailSender.SendEmailAsync(String, String, String)
+  fullName.vb: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender.SendEmailAsync(String, String, String)
+  name.vb: SendEmailAsync(String, String, String)
+  spec.csharp:
+  - uid: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender.SendEmailAsync(System.String,System.String,System.String)
+    name: SendEmailAsync
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender.sendemailasync
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender.SendEmailAsync(System.String,System.String,System.String)
+    name: SendEmailAsync
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender.sendemailasync
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks

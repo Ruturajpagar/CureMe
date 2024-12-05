@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Welcome to the CureMe Doctor Appointment System | CureMe Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Welcome to the CureMe Doctor Appointment System | CureMe Documentation ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Documentation/introduction.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="CureMe Documentation">
+            CureMe Documentation
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="welcome-to-the-cureme-doctor-appointment-system">Welcome to the CureMe Doctor Appointment System</h1>
+
+<p>This is a comprehensive Doctor Appointment System designed to facilitate easy access to medical consultations through online appointments. Our platform connects patients with verified doctors across various specialties, making it simple to find the right care when needed.</p>
+<h2 id="key-features">Key Features</h2>
+<h3 id="1-patient-role">1. <strong>Patient Role</strong></h3>
+<ul>
+<li><strong>Register &amp; Login</strong>: Patients can easily create an account and log in to access the system.</li>
+<li><strong>Submit Health Concerns</strong>: After logging in, patients can submit a description of their health issues (e.g., &quot;high fever and headache&quot;).</li>
+<li><strong>AI-Powered Diagnosis</strong>: The description is processed through the ChatGPT API, which predicts potential diseases, symptoms, disease categories and suggests possible home remedies.</li>
+<li><strong>Doctor Categories</strong>: Based on the AI's category prediction, patients are shown a list of doctor with same categories, such as:
+<ul>
+<li>General Practitioner</li>
+<li>Neurologist</li>
+<li>Oncologist</li>
+<li>And more...</li>
+</ul>
+</li>
+<li><strong>Book Appointments</strong>: Patients can choose from the doctor list by specialty and book an appointment directly with a doctor.</li>
+<li><strong>Appointment Confirmation</strong>: Once booked, the doctor is notified via email and will approve or reject the appointment. The patient receives a notification of the doctor's decision.</li>
+</ul>
+<h3 id="2-doctor-role">2. <strong>Doctor Role</strong></h3>
+<ul>
+<li><strong>Verified Doctors</strong>: Doctors need to be verified before they can accept appointments. The verification process includes filling out a form and scheduling a meeting with the staff.</li>
+<li><strong>Approval Process</strong>: After the verification meeting, staff will approve or disapprove the doctor's profile. Only verified doctors are listed in the system for patients to book appointments with.</li>
+</ul>
+<h3 id="3-staff-role">3. <strong>Staff Role</strong></h3>
+<ul>
+<li><strong>Verification of Doctors</strong>: Staff members are responsible for verifying new doctor registrations. They schedule and manage verification meetings.</li>
+<li><strong>Approve or Reject</strong>: Once the meeting occurs, staff will review and approve or reject the doctor's profile.</li>
+<li><strong>Notifications</strong>: Staff members are notified when a new doctor registers and when meetings occur.</li>
+</ul>
+<h3 id="4-admin-role">4. <strong>Admin Role</strong></h3>
+<ul>
+<li><strong>Manage Staff</strong>: Admins have the ability to create or delete staff members and admin members.</li>
+</ul>
+<h2 id="how-it-works">How It Works</h2>
+<ol>
+<li><p><strong>Patient Registers and Logs In</strong><br>
+Once logged in, the patient describes their health issue.</p>
+</li>
+<li><p><strong>AI Diagnosis</strong><br>
+The description is sent to the ChatGPT API for disease prediction, symptom matching, and home remedy suggestions.</p>
+</li>
+<li><p><strong>Doctor Search</strong><br>
+Patients view doctor categories and search by specialties that match their predicted categories.</p>
+</li>
+<li><p><strong>Book an Appointment</strong><br>
+After selecting a doctor, the patient can book an appointment.</p>
+</li>
+<li><p><strong>Doctor Approves or Rejects</strong><br>
+The doctor receives an email notification and can approve or reject the appointment request.</p>
+</li>
+<li><p><strong>Doctor Verification Process</strong><br>
+When a new doctor registers, staff members schedule a verification meeting to ensure the doctor's legitimacy.</p>
+</li>
+<li><p><strong>Admin Controls</strong><br>
+Admins can manage the system by adding or removing staff members and overseeing the doctor verification process.</p>
+</li>
+</ol>
+<hr>
+<p>For more details, feel free to explore the documentation and start using the app!</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Documentation/introduction.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

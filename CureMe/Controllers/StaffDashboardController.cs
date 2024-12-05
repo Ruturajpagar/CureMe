@@ -8,6 +8,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
+    /// <summary>
+    /// Controller for managing the staff dashboard, doctor verifications, and communication with doctors.
+    /// Only accessible to users with the "Staff" role.
+    /// </summary>
     [Authorize(Roles = "Staff")]
     public class StaffDashboardController: Controller
     {
@@ -16,6 +20,13 @@ namespace CureMe.Controllers
         private readonly IEmailSender _emailSender;
         private readonly ILogger<StaffDashboardController> _logger;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StaffDashboardController"/> class.
+        /// </summary>
+        /// <param name="context">The application database context used to access data.</param>
+        /// <param name="emailSender">The email sender service used to send emails.</param>
+        /// <param name="userManager">The user manager to interact with user-related data.</param>
+        /// <param name="logger">The logger service to log errors or information.</param>
         public StaffDashboardController(ApplicationDbContext context, IEmailSender emailSender, UserManager<IdentityUser> userManager, ILogger<StaffDashboardController> logger)
         {
             _context = context;
@@ -24,6 +35,10 @@ namespace CureMe.Controllers
             _logger = logger;
         }
 
+        /// <summary>
+        /// Displays the staff dashboard with a list of all doctors ordered by their verification status.
+        /// </summary>
+        /// <returns>A view containing the list of doctors.</returns>
         public async Task<ActionResult> StaffDashBoard()
         {
             List<DoctorsDetails> doctorsList = await _context.DoctorsDetails.OrderBy(d => d.Verified).ToListAsync();
@@ -31,7 +46,10 @@ namespace CureMe.Controllers
             return View(doctorsList);
         }
 
-        // get list of doctor verification meetings assigned to current staff user
+        /// <summary>
+        /// Retrieves a list of doctor verification meetings assigned to the current staff user.
+        /// </summary>
+        /// <returns>A view containing the list of doctors that the staff member is assigned to.</returns>
         public async Task<IActionResult> MyAssignedDoctors()
         {
             IdentityUser? currentStaffUser = await _userManager.GetUserAsync(User);
@@ -67,6 +85,12 @@ namespace CureMe.Controllers
             }
         }
 
+        /// <summary>
+        /// Displays the details of a specific doctor for verification.
+        /// </summary>
+        /// <param name="doctorId">The ID of the doctor to verify.</param>
+        /// <param name="origin">The origin page that initiated the request for verification.</param>
+        /// <returns>A view containing the details of the doctor to verify.</returns>
         public async Task<IActionResult> VerifyDoctor(int doctorId, string origin)
         {
             DoctorsDetails doctorDetails = await _context.DoctorsDetails.FirstOrDefaultAsync(doctor => doctor.Id == doctorId);
@@ -76,11 +100,21 @@ namespace CureMe.Controllers
             return View(doctorDetails);
         }
 
+        /// <summary>
+        /// Retrieves a doctor by their ID.
+        /// </summary>
+        /// <param name="doctorId">The ID of the doctor to retrieve.</param>
+        /// <returns>A task that represents the asynchronous operation, containing the doctor details.</returns>
         public async Task<DoctorsDetails?> GetDoctorById(int doctorId)
         { 
             return await _context.DoctorsDetails.FirstOrDefaultAsync(doctor => doctor.Id == doctorId);
         }
 
+        /// <summary>
+        /// Updates the details of a doctor in the database.
+        /// </summary>
+        /// <param name="doctor">The doctor details to update.</param>
+        /// <returns>A task that represents the asynchronous operation, containing the result of the update.</returns>
         public async Task<bool> UpdateDoctor(DoctorsDetails doctor)
         {
             _context.DoctorsDetails.Update(doctor);
@@ -89,6 +123,11 @@ namespace CureMe.Controllers
             return Result > 0;
         }
 
+        /// <summary>
+        /// Sends a congratulatory email to a doctor after verification.
+        /// </summary>
+        /// <param name="doctor">The doctor to whom the email will be sent.</param>
+        /// <returns>A task representing the asynchronous operation of sending the email.</returns>
         public async Task SendEmailToDoctor(DoctorsDetails doctor)
         {
             string emailSubject = "Congrats! Your Are Now A Verified Doctor On Cure Me";
@@ -119,7 +158,11 @@ namespace CureMe.Controllers
             await _emailSender.SendEmailAsync(doctor.Email, emailSubject, emailBody);
         }
 
-        // verify the doctor account and notify him through email
+        /// <summary>
+        /// Verifies a doctor's account and notifies them via email.
+        /// </summary>
+        /// <param name="id">The ID of the doctor to verify.</param>
+        /// <returns>A redirect to the origin page after the verification process is completed.</returns>
         [HttpPost, ActionName("VerifyDoctor")]
         public async Task<IActionResult> VerifyDoctorPost(int id)
         {
@@ -153,6 +196,12 @@ namespace CureMe.Controllers
             return RedirectToAction(origin);
         }
 
+        /// <summary>
+        /// Displays the details of a doctor to be removed.
+        /// </summary>
+        /// <param name="doctorId">The ID of the doctor to remove.</param>
+        /// <param name="origin">The origin page that initiated the request for removal.</param>
+        /// <returns>A view containing the details of the doctor to remove.</returns>
         public async Task<IActionResult> RemoveDoctor(int doctorId, string origin)
         {
             DoctorsDetails doctorDetails = await _context.DoctorsDetails.FirstOrDefaultAsync(doctor => doctor.Id == doctorId);
@@ -162,6 +211,11 @@ namespace CureMe.Controllers
             return View(doctorDetails);
         }
 
+        /// <summary>
+        /// Removes a doctor from the system and redirects to the origin page.
+        /// </summary>
+        /// <param name="doctorId">The ID of the doctor to remove.</param>
+        /// <returns>A redirect to the origin page after the doctor is removed.</returns>
         [HttpPost, ActionName("RemoveDoctor")]
         public async Task<IActionResult> RemoveDoctorPost(int doctorId)
         {

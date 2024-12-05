@@ -1,0 +1,72 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Controllers
+  commentId: N:CureMe.Controllers
+  id: CureMe.Controllers
+  children:
+  - CureMe.Controllers.AdminController
+  - CureMe.Controllers.AppointmentController
+  - CureMe.Controllers.DoctorsDashboardController
+  - CureMe.Controllers.DoctorsListController
+  - CureMe.Controllers.HomeController
+  - CureMe.Controllers.MyAppointmentsController
+  - CureMe.Controllers.PatientAppointmentsController
+  - CureMe.Controllers.StaffDashboardController
+  langs:
+  - csharp
+  - vb
+  name: CureMe.Controllers
+  nameWithType: CureMe.Controllers
+  fullName: CureMe.Controllers
+  type: Namespace
+  assemblies:
+  - CureMe
+references:
+- uid: CureMe.Controllers.AdminController
+  commentId: T:CureMe.Controllers.AdminController
+  href: CureMe.Controllers.AdminController.html
+  name: AdminController
+  nameWithType: AdminController
+  fullName: CureMe.Controllers.AdminController
+- uid: CureMe.Controllers.AppointmentController
+  commentId: T:CureMe.Controllers.AppointmentController
+  href: CureMe.Controllers.AppointmentController.html
+  name: AppointmentController
+  nameWithType: AppointmentController
+  fullName: CureMe.Controllers.AppointmentController
+- uid: CureMe.Controllers.DoctorsDashboardController
+  commentId: T:CureMe.Controllers.DoctorsDashboardController
+  href: CureMe.Controllers.DoctorsDashboardController.html
+  name: DoctorsDashboardController
+  nameWithType: DoctorsDashboardController
+  fullName: CureMe.Controllers.DoctorsDashboardController
+- uid: CureMe.Controllers.DoctorsListController
+  commentId: T:CureMe.Controllers.DoctorsListController
+  href: CureMe.Controllers.DoctorsListController.html
+  name: DoctorsListController
+  nameWithType: DoctorsListController
+  fullName: CureMe.Controllers.DoctorsListController
+- uid: CureMe.Controllers.HomeController
+  commentId: T:CureMe.Controllers.HomeController
+  href: CureMe.Controllers.HomeController.html
+  name: HomeController
+  nameWithType: HomeController
+  fullName: CureMe.Controllers.HomeController
+- uid: CureMe.Controllers.MyAppointmentsController
+  commentId: T:CureMe.Controllers.MyAppointmentsController
+  href: CureMe.Controllers.MyAppointmentsController.html
+  name: MyAppointmentsController
+  nameWithType: MyAppointmentsController
+  fullName: CureMe.Controllers.MyAppointmentsController
+- uid: CureMe.Controllers.PatientAppointmentsController
+  commentId: T:CureMe.Controllers.PatientAppointmentsController
+  href: CureMe.Controllers.PatientAppointmentsController.html
+  name: PatientAppointmentsController
+  nameWithType: PatientAppointmentsController
+  fullName: CureMe.Controllers.PatientAppointmentsController
+- uid: CureMe.Controllers.StaffDashboardController
+  commentId: T:CureMe.Controllers.StaffDashboardController
+  href: CureMe.Controllers.StaffDashboardController.html
+  name: StaffDashboardController
+  nameWithType: StaffDashboardController
+  fullName: CureMe.Controllers.StaffDashboardController

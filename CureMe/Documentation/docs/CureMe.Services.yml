@@ -1,0 +1,53 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Services
+  commentId: N:CureMe.Services
+  id: CureMe.Services
+  children:
+  - CureMe.Services.CalculateDistance
+  - CureMe.Services.EmailSender
+  langs:
+  - csharp
+  - vb
+  name: CureMe.Services
+  nameWithType: CureMe.Services
+  fullName: CureMe.Services
+  type: Namespace
+  assemblies:
+  - CureMe
+references:
+- uid: CureMe.Services.CalculateDistance
+  commentId: T:CureMe.Services.CalculateDistance
+  parent: CureMe.Services
+  href: CureMe.Services.CalculateDistance.html
+  name: CalculateDistance
+  nameWithType: CalculateDistance
+  fullName: CureMe.Services.CalculateDistance
+- uid: CureMe.Services.EmailSender
+  commentId: T:CureMe.Services.EmailSender
+  href: CureMe.Services.EmailSender.html
+  name: EmailSender
+  nameWithType: EmailSender
+  fullName: CureMe.Services.EmailSender
+- uid: CureMe.Services
+  commentId: N:CureMe.Services
+  href: CureMe.html
+  name: CureMe.Services
+  nameWithType: CureMe.Services
+  fullName: CureMe.Services
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Services
+    name: Services
+    href: CureMe.Services.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Services
+    name: Services
+    href: CureMe.Services.html

@@ -1,0 +1,825 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Models.DoctorsDetails
+  commentId: T:CureMe.Models.DoctorsDetails
+  id: DoctorsDetails
+  parent: CureMe.Models
+  children:
+  - CureMe.Models.DoctorsDetails.Category
+  - CureMe.Models.DoctorsDetails.Distance
+  - CureMe.Models.DoctorsDetails.Email
+  - CureMe.Models.DoctorsDetails.GeoLocation
+  - CureMe.Models.DoctorsDetails.Id
+  - CureMe.Models.DoctorsDetails.Name
+  - CureMe.Models.DoctorsDetails.Qualification
+  - CureMe.Models.DoctorsDetails.ShortAddress
+  - CureMe.Models.DoctorsDetails.Verified
+  langs:
+  - csharp
+  - vb
+  name: DoctorsDetails
+  nameWithType: DoctorsDetails
+  fullName: CureMe.Models.DoctorsDetails
+  type: Class
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: DoctorsDetails
+    path: ../Models/DoctorsDetails.cs
+    startLine: 9
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Represents the details of a doctor, including personal information, qualifications, location, specialization, and verification status.
+  example: []
+  syntax:
+    content: public class DoctorsDetails
+    content.vb: Public Class DoctorsDetails
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CureMe.Models.DoctorsDetails.Id
+  commentId: P:CureMe.Models.DoctorsDetails.Id
+  id: Id
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: DoctorsDetails.Id
+  fullName: CureMe.Models.DoctorsDetails.Id
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Id
+    path: ../Models/DoctorsDetails.cs
+    startLine: 15
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets the unique identifier of the doctor.
+  example: []
+  syntax:
+    content: public int Id { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: The unique identifier for the doctor.
+    content.vb: Public Property Id As Integer
+  overload: CureMe.Models.DoctorsDetails.Id*
+- uid: CureMe.Models.DoctorsDetails.Name
+  commentId: P:CureMe.Models.DoctorsDetails.Name
+  id: Name
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: DoctorsDetails.Name
+  fullName: CureMe.Models.DoctorsDetails.Name
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Name
+    path: ../Models/DoctorsDetails.cs
+    startLine: 22
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets the name of the doctor.
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "Name is required.")]
+
+      [StringLength(150, ErrorMessage = "Name cannot be longer than 150 characters.")]
+
+      public string Name { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: The name of the doctor. The name cannot exceed 150 characters.
+    content.vb: >-
+      <Required(ErrorMessage:="Name is required.")>
+
+      <StringLength(150, ErrorMessage:="Name cannot be longer than 150 characters.")>
+
+      Public Property Name As String
+  overload: CureMe.Models.DoctorsDetails.Name*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: Thrown when the name exceeds 150 characters.
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Name is required.
+  - type: System.ComponentModel.DataAnnotations.StringLengthAttribute
+    ctor: System.ComponentModel.DataAnnotations.StringLengthAttribute.#ctor(System.Int32)
+    arguments:
+    - type: System.Int32
+      value: 150
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Name cannot be longer than 150 characters.
+- uid: CureMe.Models.DoctorsDetails.Email
+  commentId: P:CureMe.Models.DoctorsDetails.Email
+  id: Email
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: Email
+  nameWithType: DoctorsDetails.Email
+  fullName: CureMe.Models.DoctorsDetails.Email
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Email
+    path: ../Models/DoctorsDetails.cs
+    startLine: 30
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets the email address of the doctor.
+  example: []
+  syntax:
+    content: >-
+      [ValidateNever]
+
+      public string Email { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: The email address of the doctor.
+    content.vb: >-
+      <ValidateNever>
+
+      Public Property Email As String
+  overload: CureMe.Models.DoctorsDetails.Email*
+  attributes:
+  - type: Microsoft.AspNetCore.Mvc.ModelBinding.Validation.ValidateNeverAttribute
+    ctor: Microsoft.AspNetCore.Mvc.ModelBinding.Validation.ValidateNeverAttribute.#ctor
+    arguments: []
+- uid: CureMe.Models.DoctorsDetails.Qualification
+  commentId: P:CureMe.Models.DoctorsDetails.Qualification
+  id: Qualification
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: Qualification
+  nameWithType: DoctorsDetails.Qualification
+  fullName: CureMe.Models.DoctorsDetails.Qualification
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Qualification
+    path: ../Models/DoctorsDetails.cs
+    startLine: 37
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets the qualifications of the doctor.
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "Qualification is required.")]
+
+      [StringLength(100, ErrorMessage = "Qualification cannot be longer than 100 characters.")]
+
+      public string Qualification { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: The qualifications of the doctor. The qualification cannot exceed 100 characters.
+    content.vb: >-
+      <Required(ErrorMessage:="Qualification is required.")>
+
+      <StringLength(100, ErrorMessage:="Qualification cannot be longer than 100 characters.")>
+
+      Public Property Qualification As String
+  overload: CureMe.Models.DoctorsDetails.Qualification*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Qualification is required.
+  - type: System.ComponentModel.DataAnnotations.StringLengthAttribute
+    ctor: System.ComponentModel.DataAnnotations.StringLengthAttribute.#ctor(System.Int32)
+    arguments:
+    - type: System.Int32
+      value: 100
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Qualification cannot be longer than 100 characters.
+- uid: CureMe.Models.DoctorsDetails.ShortAddress
+  commentId: P:CureMe.Models.DoctorsDetails.ShortAddress
+  id: ShortAddress
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: ShortAddress
+  nameWithType: DoctorsDetails.ShortAddress
+  fullName: CureMe.Models.DoctorsDetails.ShortAddress
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: ShortAddress
+    path: ../Models/DoctorsDetails.cs
+    startLine: 45
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets the short address of the doctor's location.
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "Address is required.")]
+
+      [StringLength(250, ErrorMessage = "Address cannot be longer than 250 characters.")]
+
+      public string ShortAddress { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: The short address of the doctor's location. The address cannot exceed 250 characters.
+    content.vb: >-
+      <Required(ErrorMessage:="Address is required.")>
+
+      <StringLength(250, ErrorMessage:="Address cannot be longer than 250 characters.")>
+
+      Public Property ShortAddress As String
+  overload: CureMe.Models.DoctorsDetails.ShortAddress*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Address is required.
+  - type: System.ComponentModel.DataAnnotations.StringLengthAttribute
+    ctor: System.ComponentModel.DataAnnotations.StringLengthAttribute.#ctor(System.Int32)
+    arguments:
+    - type: System.Int32
+      value: 250
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Address cannot be longer than 250 characters.
+- uid: CureMe.Models.DoctorsDetails.GeoLocation
+  commentId: P:CureMe.Models.DoctorsDetails.GeoLocation
+  id: GeoLocation
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: GeoLocation
+  nameWithType: DoctorsDetails.GeoLocation
+  fullName: CureMe.Models.DoctorsDetails.GeoLocation
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: GeoLocation
+    path: ../Models/DoctorsDetails.cs
+    startLine: 53
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets the geolocation of the doctor.
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "GeoLocation is required.")]
+
+      public string GeoLocation { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: The geolocation of the doctor in the format of latitude and longitude coordinates.
+    content.vb: >-
+      <Required(ErrorMessage:="GeoLocation is required.")>
+
+      Public Property GeoLocation As String
+  overload: CureMe.Models.DoctorsDetails.GeoLocation*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: GeoLocation is required.
+- uid: CureMe.Models.DoctorsDetails.Category
+  commentId: P:CureMe.Models.DoctorsDetails.Category
+  id: Category
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: Category
+  nameWithType: DoctorsDetails.Category
+  fullName: CureMe.Models.DoctorsDetails.Category
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Category
+    path: ../Models/DoctorsDetails.cs
+    startLine: 60
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets the specialization category of the doctor.
+  example: []
+  syntax:
+    content: >-
+      [Required(ErrorMessage = "Specialization category is required.")]
+
+      public string Category { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: The category or specialization of the doctor, such as cardiology, dermatology, etc.
+    content.vb: >-
+      <Required(ErrorMessage:="Specialization category is required.")>
+
+      Public Property Category As String
+  overload: CureMe.Models.DoctorsDetails.Category*
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.RequiredAttribute
+    ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: ErrorMessage
+      type: System.String
+      value: Specialization category is required.
+- uid: CureMe.Models.DoctorsDetails.Verified
+  commentId: P:CureMe.Models.DoctorsDetails.Verified
+  id: Verified
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: Verified
+  nameWithType: DoctorsDetails.Verified
+  fullName: CureMe.Models.DoctorsDetails.Verified
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Verified
+    path: ../Models/DoctorsDetails.cs
+    startLine: 67
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets a value indicating whether the doctor is verified.
+  example: []
+  syntax:
+    content: public bool Verified { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+      description: True if the doctor is verified; otherwise, false.
+    content.vb: Public Property Verified As Boolean
+  overload: CureMe.Models.DoctorsDetails.Verified*
+- uid: CureMe.Models.DoctorsDetails.Distance
+  commentId: P:CureMe.Models.DoctorsDetails.Distance
+  id: Distance
+  parent: CureMe.Models.DoctorsDetails
+  langs:
+  - csharp
+  - vb
+  name: Distance
+  nameWithType: DoctorsDetails.Distance
+  fullName: CureMe.Models.DoctorsDetails.Distance
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/DoctorsDetails.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Distance
+    path: ../Models/DoctorsDetails.cs
+    startLine: 74
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models
+  summary: Gets or sets the distance between the user and the doctor.
+  example: []
+  syntax:
+    content: public double Distance { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+      description: The distance in kilometers between the user and the doctor. The default value is 0.
+    content.vb: Public Property Distance As Double
+  overload: CureMe.Models.DoctorsDetails.Distance*
+references:
+- uid: CureMe.Models
+  commentId: N:CureMe.Models
+  href: CureMe.html
+  name: CureMe.Models
+  nameWithType: CureMe.Models
+  fullName: CureMe.Models
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CureMe.Models.DoctorsDetails.Id*
+  commentId: Overload:CureMe.Models.DoctorsDetails.Id
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_Id
+  name: Id
+  nameWithType: DoctorsDetails.Id
+  fullName: CureMe.Models.DoctorsDetails.Id
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: CureMe.Models.DoctorsDetails.Name*
+  commentId: Overload:CureMe.Models.DoctorsDetails.Name
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_Name
+  name: Name
+  nameWithType: DoctorsDetails.Name
+  fullName: CureMe.Models.DoctorsDetails.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CureMe.Models.DoctorsDetails.Email*
+  commentId: Overload:CureMe.Models.DoctorsDetails.Email
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_Email
+  name: Email
+  nameWithType: DoctorsDetails.Email
+  fullName: CureMe.Models.DoctorsDetails.Email
+- uid: CureMe.Models.DoctorsDetails.Qualification*
+  commentId: Overload:CureMe.Models.DoctorsDetails.Qualification
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_Qualification
+  name: Qualification
+  nameWithType: DoctorsDetails.Qualification
+  fullName: CureMe.Models.DoctorsDetails.Qualification
+- uid: CureMe.Models.DoctorsDetails.ShortAddress*
+  commentId: Overload:CureMe.Models.DoctorsDetails.ShortAddress
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_ShortAddress
+  name: ShortAddress
+  nameWithType: DoctorsDetails.ShortAddress
+  fullName: CureMe.Models.DoctorsDetails.ShortAddress
+- uid: CureMe.Models.DoctorsDetails.GeoLocation*
+  commentId: Overload:CureMe.Models.DoctorsDetails.GeoLocation
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_GeoLocation
+  name: GeoLocation
+  nameWithType: DoctorsDetails.GeoLocation
+  fullName: CureMe.Models.DoctorsDetails.GeoLocation
+- uid: CureMe.Models.DoctorsDetails.Category*
+  commentId: Overload:CureMe.Models.DoctorsDetails.Category
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_Category
+  name: Category
+  nameWithType: DoctorsDetails.Category
+  fullName: CureMe.Models.DoctorsDetails.Category
+- uid: CureMe.Models.DoctorsDetails.Verified*
+  commentId: Overload:CureMe.Models.DoctorsDetails.Verified
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_Verified
+  name: Verified
+  nameWithType: DoctorsDetails.Verified
+  fullName: CureMe.Models.DoctorsDetails.Verified
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: CureMe.Models.DoctorsDetails.Distance*
+  commentId: Overload:CureMe.Models.DoctorsDetails.Distance
+  href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_Distance
+  name: Distance
+  nameWithType: DoctorsDetails.Distance
+  fullName: CureMe.Models.DoctorsDetails.Distance
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double

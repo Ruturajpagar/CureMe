@@ -1,0 +1,46 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Data
+  commentId: N:CureMe.Data
+  id: CureMe.Data
+  children:
+  - CureMe.Data.ApplicationDbContext
+  langs:
+  - csharp
+  - vb
+  name: CureMe.Data
+  nameWithType: CureMe.Data
+  fullName: CureMe.Data
+  type: Namespace
+  assemblies:
+  - CureMe
+references:
+- uid: CureMe.Data.ApplicationDbContext
+  commentId: T:CureMe.Data.ApplicationDbContext
+  parent: CureMe.Data
+  href: CureMe.Data.ApplicationDbContext.html
+  name: ApplicationDbContext
+  nameWithType: ApplicationDbContext
+  fullName: CureMe.Data.ApplicationDbContext
+- uid: CureMe.Data
+  commentId: N:CureMe.Data
+  href: CureMe.html
+  name: CureMe.Data
+  nameWithType: CureMe.Data
+  fullName: CureMe.Data
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Data
+    name: Data
+    href: CureMe.Data.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Data
+    name: Data
+    href: CureMe.Data.html

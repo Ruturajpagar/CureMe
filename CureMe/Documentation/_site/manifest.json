@@ -1,0 +1,957 @@
+{
+  "source_base_path": "C:/Users/ruturaj.pagar/source/repos/CureMe/CureMe/Documentation",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.AccessDeniedModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.AccessDeniedModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ConfirmEmailChangeModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ConfirmEmailChangeModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ConfirmEmailModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ConfirmEmailModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ExternalLoginModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ExternalLoginModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ExternalLoginModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ExternalLoginModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ForgotPasswordConfirmation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ForgotPasswordConfirmation.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ForgotPasswordModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ForgotPasswordModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ForgotPasswordModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ForgotPasswordModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LockoutModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LockoutModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginWith2faModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginWith2faModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginWith2faModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginWith2faModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginWithRecoveryCodeModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginWithRecoveryCodeModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginWithRecoveryCodeModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LoginWithRecoveryCodeModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LogoutModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.LogoutModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ChangePasswordModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.Disable2faModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.Disable2faModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.DownloadPersonalDataModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.DownloadPersonalDataModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.EmailModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ExternalLoginsModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ExternalLoginsModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.IndexModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ManageNavPages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ManageNavPages.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.PersonalDataModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.PersonalDataModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.SetPasswordModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.Manage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.RegisterConfirmationModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.RegisterConfirmationModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResendEmailConfirmationModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResendEmailConfirmationModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResendEmailConfirmationModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResendEmailConfirmationModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResetPasswordConfirmationModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResetPasswordConfirmationModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResetPasswordModel.InputModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResetPasswordModel.InputModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResetPasswordModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.ResetPasswordModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.Account.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.Account.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.ErrorModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.ErrorModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Areas.Identity.Pages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Areas.Identity.Pages.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.AdminController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.AdminController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.AppointmentController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.AppointmentController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.DoctorsDashboardController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.DoctorsDashboardController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.DoctorsListController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.DoctorsListController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.HomeController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.HomeController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.MyAppointmentsController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.MyAppointmentsController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.PatientAppointmentsController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.PatientAppointmentsController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.StaffDashboardController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.StaffDashboardController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Controllers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Controllers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.ApplicationDbContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.ApplicationDbContext.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.CreateIdentitySchema.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.CreateIdentitySchema.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.addedAppointmentTable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.addedAppointmentTable.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.addedCategoryColumnToDoctorsTable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.addedCategoryColumnToDoctorsTable.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.addedDistanceColumnToDoctorsDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.addedDistanceColumnToDoctorsDetails.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.addedDoctorNameToAppointments.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.addedDoctorNameToAppointments.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.addedFullNameToApplicationUser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.addedFullNameToApplicationUser.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.addedMeetingsTable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.addedMeetingsTable.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.addedUserNameColumnToAppointments.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.addedUserNameColumnToAppointments.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.addedVerifiedColumnToDoctorsDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.addedVerifiedColumnToDoctorsDetails.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.changedAppointmentTableColumn.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.changedAppointmentTableColumn.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.changedIdentityUserToApplicationUser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.changedIdentityUserToApplicationUser.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.createDoctorsTable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.createDoctorsTable.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.discriminatorAdded.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.discriminatorAdded.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.doctorVerificationMeetingStaffIdIntToString.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.doctorVerificationMeetingStaffIdIntToString.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.Migrations.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.Migrations.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Data.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Data.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.ApplicationUser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.ApplicationUser.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.Appointment.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.Appointment.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.DiseaseInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.DiseaseInfo.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.DoctorVerificationMeeting.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.DoctorVerificationMeeting.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.DoctorsDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.DoctorsDetails.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.ErrorViewModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.ErrorViewModel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.StaffRegistration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.StaffRegistration.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.ViewModels.DoctorAndAppointment.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.ViewModels.DoctorAndAppointment.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.ViewModels.DoctorsListAndCategory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.ViewModels.DoctorsListAndCategory.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.ViewModels.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.ViewModels.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Models.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Models.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Services.CalculateDistance.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Services.CalculateDistance.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Services.EmailSender.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Services.EmailSender.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "docs/CureMe.Services.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/CureMe.Services.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "docs/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "introduction.md",
+      "output": {
+        ".html": {
+          "relative_path": "introduction.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

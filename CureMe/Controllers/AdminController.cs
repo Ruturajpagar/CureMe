@@ -8,6 +8,10 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace CureMe.Controllers
 {
+    /// <summary>
+    /// Admin Controller is only accessible to Admin role users.
+    /// It handles AdminDashboard, CreateStaff and DeleteStaff Actions
+    /// </summary>
     [Authorize(Roles = "Admin")]
     public class AdminController: Controller
     {
@@ -15,6 +19,12 @@ namespace CureMe.Controllers
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IEmailSender _emailSender;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AdminController"/> class.
+        /// </summary>
+        /// <param name="context">The <see cref="ApplicationDbContext"/> to connect with the database.</param>
+        /// <param name="userManager">The <see cref="UserManager{IdentityUser}"/> for user management operations.</param>
+        /// <param name="emailSender">The <see cref="IEmailSender"/> for sending emails.</param>
         public AdminController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
         {
             _context = context;
@@ -22,6 +32,12 @@ namespace CureMe.Controllers
             _emailSender = emailSender;
         }
 
+        /// <summary>
+        /// Gets all staff and admin users, excluding the current logged-in user, and returns them to the Admin Dashboard.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="Task{IActionResult}"/> representing the asynchronous operation. The result contains the Admin Dashboard view with the list of all staff and admin users, excluding the current user.
+        /// </returns>
         public async Task<IActionResult> AdminDashboard()
         {
             var staffUsers = await _userManager.GetUsersInRoleAsync("Staff");
@@ -38,11 +54,24 @@ namespace CureMe.Controllers
             return View(applicationUsers);
         }
 
+        /// <summary>
+        /// Displays the "Create Staff" page where new staff members can be created.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="IActionResult"/> representing the "CreateStaff" view.
+        /// </returns>
         public IActionResult CreateStaff()
         {
             return View();
         }
 
+        /// <summary>
+        /// Creates a new staff member based on the provided details.
+        /// </summary>
+        /// <param name="staffDetails">The <see cref="StaffRegistration"/> object containing the details for the new staff member, including email, password, and role.</param>
+        /// <returns>
+        /// A <see cref="Task{IActionResult}"/> representing the asynchronous operation. The result can either redirect to the Admin Dashboard if successful or return to the view with validation errors if failed.
+        /// </returns>
         [HttpPost]
         public async Task<IActionResult> CreateStaff(StaffRegistration staffDetails)
         {
@@ -123,6 +152,13 @@ namespace CureMe.Controllers
             return View(staffDetails);
         }
 
+        /// <summary>
+        /// Displays the "Delete Staff" page for confirming the deletion of a staff member.
+        /// </summary>
+        /// <param name="id">The ID of the staff member to delete.</param>
+        /// <returns>
+        /// A <see cref="Task{IActionResult}"/> representing the asynchronous operation. The result contains the DeleteStaff view.
+        /// </returns>
         public async Task<IActionResult> DeleteStaff(string id)
         {
             IdentityUser user = await _userManager.FindByIdAsync(id);
@@ -130,6 +166,13 @@ namespace CureMe.Controllers
             return View(user);
         }
 
+        /// <summary>
+        /// Confirms the deletion of a staff member and removes them from the system.
+        /// </summary>
+        /// <param name="id">The ID of the staff member to delete.</param>
+        /// <returns>
+        /// A <see cref="Task{IActionResult}"/> representing the asynchronous operation. The result can either redirect to the Admin Dashboard or display an error message if the deletion fails.
+        /// </returns>
         [HttpPost, ActionName("DeleteStaff")]
         public async Task<IActionResult> ConfirmDeleteStaff(string id)
         {

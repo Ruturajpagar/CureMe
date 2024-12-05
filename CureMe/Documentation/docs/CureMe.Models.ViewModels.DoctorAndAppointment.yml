@@ -1,0 +1,518 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment
+  commentId: T:CureMe.Models.ViewModels.DoctorAndAppointment
+  id: DoctorAndAppointment
+  parent: CureMe.Models.ViewModels
+  children:
+  - CureMe.Models.ViewModels.DoctorAndAppointment.Appointment
+  - CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail
+  - CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId
+  - CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName
+  langs:
+  - csharp
+  - vb
+  name: DoctorAndAppointment
+  nameWithType: DoctorAndAppointment
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment
+  type: Class
+  source:
+    remote:
+      path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: DoctorAndAppointment
+    path: ../Models/ViewModels/DoctorAndAppointment.cs
+    startLine: 6
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models.ViewModels
+  summary: >-
+    Represents a view model containing information about a doctor and their associated appointment.
+
+    This model is used to display the details of a doctor and the appointment associated with them.
+  example: []
+  syntax:
+    content: public class DoctorAndAppointment
+    content.vb: Public Class DoctorAndAppointment
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId
+  commentId: P:CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId
+  id: DoctorId
+  parent: CureMe.Models.ViewModels.DoctorAndAppointment
+  langs:
+  - csharp
+  - vb
+  name: DoctorId
+  nameWithType: DoctorAndAppointment.DoctorId
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: DoctorId
+    path: ../Models/ViewModels/DoctorAndAppointment.cs
+    startLine: 12
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the unique identifier for the doctor.
+  example: []
+  syntax:
+    content: public int DoctorId { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+      description: The unique identifier for the doctor.
+    content.vb: Public Property DoctorId As Integer
+  overload: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId*
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName
+  commentId: P:CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName
+  id: DoctorName
+  parent: CureMe.Models.ViewModels.DoctorAndAppointment
+  langs:
+  - csharp
+  - vb
+  name: DoctorName
+  nameWithType: DoctorAndAppointment.DoctorName
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: DoctorName
+    path: ../Models/ViewModels/DoctorAndAppointment.cs
+    startLine: 18
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the full name of the doctor.
+  example: []
+  syntax:
+    content: public string DoctorName { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: The full name of the doctor.
+    content.vb: Public Property DoctorName As String
+  overload: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName*
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail
+  commentId: P:CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail
+  id: DoctorEmail
+  parent: CureMe.Models.ViewModels.DoctorAndAppointment
+  langs:
+  - csharp
+  - vb
+  name: DoctorEmail
+  nameWithType: DoctorAndAppointment.DoctorEmail
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: DoctorEmail
+    path: ../Models/ViewModels/DoctorAndAppointment.cs
+    startLine: 24
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the email address of the doctor.
+  example: []
+  syntax:
+    content: public string DoctorEmail { get; set; }
+    parameters: []
+    return:
+      type: System.String
+      description: The email address of the doctor.
+    content.vb: Public Property DoctorEmail As String
+  overload: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail*
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment.Appointment
+  commentId: P:CureMe.Models.ViewModels.DoctorAndAppointment.Appointment
+  id: Appointment
+  parent: CureMe.Models.ViewModels.DoctorAndAppointment
+  langs:
+  - csharp
+  - vb
+  name: Appointment
+  nameWithType: DoctorAndAppointment.Appointment
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment.Appointment
+  type: Property
+  source:
+    remote:
+      path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
+      branch: documentation
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: Appointment
+    path: ../Models/ViewModels/DoctorAndAppointment.cs
+    startLine: 30
+  assemblies:
+  - CureMe
+  namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the appointment details associated with the doctor.
+  example: []
+  syntax:
+    content: public Appointment Appointment { get; set; }
+    parameters: []
+    return:
+      type: CureMe.Models.Appointment
+      description: The appointment associated with the doctor.
+    content.vb: Public Property Appointment As Appointment
+  overload: CureMe.Models.ViewModels.DoctorAndAppointment.Appointment*
+references:
+- uid: CureMe.Models.ViewModels
+  commentId: N:CureMe.Models.ViewModels
+  href: CureMe.html
+  name: CureMe.Models.ViewModels
+  nameWithType: CureMe.Models.ViewModels
+  fullName: CureMe.Models.ViewModels
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html
+  - name: .
+  - uid: CureMe.Models.ViewModels
+    name: ViewModels
+    href: CureMe.Models.ViewModels.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html
+  - name: .
+  - uid: CureMe.Models.ViewModels
+    name: ViewModels
+    href: CureMe.Models.ViewModels.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId*
+  commentId: Overload:CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId
+  href: CureMe.Models.ViewModels.DoctorAndAppointment.html#CureMe_Models_ViewModels_DoctorAndAppointment_DoctorId
+  name: DoctorId
+  nameWithType: DoctorAndAppointment.DoctorId
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName*
+  commentId: Overload:CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName
+  href: CureMe.Models.ViewModels.DoctorAndAppointment.html#CureMe_Models_ViewModels_DoctorAndAppointment_DoctorName
+  name: DoctorName
+  nameWithType: DoctorAndAppointment.DoctorName
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail*
+  commentId: Overload:CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail
+  href: CureMe.Models.ViewModels.DoctorAndAppointment.html#CureMe_Models_ViewModels_DoctorAndAppointment_DoctorEmail
+  name: DoctorEmail
+  nameWithType: DoctorAndAppointment.DoctorEmail
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment.Appointment*
+  commentId: Overload:CureMe.Models.ViewModels.DoctorAndAppointment.Appointment
+  href: CureMe.Models.ViewModels.DoctorAndAppointment.html#CureMe_Models_ViewModels_DoctorAndAppointment_Appointment
+  name: Appointment
+  nameWithType: DoctorAndAppointment.Appointment
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment.Appointment
+- uid: CureMe.Models.Appointment
+  commentId: T:CureMe.Models.Appointment
+  parent: CureMe.Models
+  href: CureMe.Models.Appointment.html
+  name: Appointment
+  nameWithType: Appointment
+  fullName: CureMe.Models.Appointment
+- uid: CureMe.Models
+  commentId: N:CureMe.Models
+  href: CureMe.html
+  name: CureMe.Models
+  nameWithType: CureMe.Models
+  fullName: CureMe.Models
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html

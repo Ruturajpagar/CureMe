@@ -1,0 +1,69 @@
+### YamlMime:ManagedReference
+items:
+- uid: CureMe.Models.ViewModels
+  commentId: N:CureMe.Models.ViewModels
+  id: CureMe.Models.ViewModels
+  children:
+  - CureMe.Models.ViewModels.DoctorAndAppointment
+  - CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails
+  - CureMe.Models.ViewModels.DoctorsListAndCategory
+  langs:
+  - csharp
+  - vb
+  name: CureMe.Models.ViewModels
+  nameWithType: CureMe.Models.ViewModels
+  fullName: CureMe.Models.ViewModels
+  type: Namespace
+  assemblies:
+  - CureMe
+references:
+- uid: CureMe.Models.ViewModels.DoctorAndAppointment
+  commentId: T:CureMe.Models.ViewModels.DoctorAndAppointment
+  parent: CureMe.Models.ViewModels
+  href: CureMe.Models.ViewModels.DoctorAndAppointment.html
+  name: DoctorAndAppointment
+  nameWithType: DoctorAndAppointment
+  fullName: CureMe.Models.ViewModels.DoctorAndAppointment
+- uid: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails
+  commentId: T:CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails
+  parent: CureMe.Models.ViewModels
+  href: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails.html
+  name: DoctorDetailsAndMeetingDetails
+  nameWithType: DoctorDetailsAndMeetingDetails
+  fullName: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails
+- uid: CureMe.Models.ViewModels.DoctorsListAndCategory
+  commentId: T:CureMe.Models.ViewModels.DoctorsListAndCategory
+  href: CureMe.Models.ViewModels.DoctorsListAndCategory.html
+  name: DoctorsListAndCategory
+  nameWithType: DoctorsListAndCategory
+  fullName: CureMe.Models.ViewModels.DoctorsListAndCategory
+- uid: CureMe.Models.ViewModels
+  commentId: N:CureMe.Models.ViewModels
+  href: CureMe.html
+  name: CureMe.Models.ViewModels
+  nameWithType: CureMe.Models.ViewModels
+  fullName: CureMe.Models.ViewModels
+  spec.csharp:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html
+  - name: .
+  - uid: CureMe.Models.ViewModels
+    name: ViewModels
+    href: CureMe.Models.ViewModels.html
+  spec.vb:
+  - uid: CureMe
+    name: CureMe
+    href: CureMe.html
+  - name: .
+  - uid: CureMe.Models
+    name: Models
+    href: CureMe.Models.html
+  - name: .
+  - uid: CureMe.Models.ViewModels
+    name: ViewModels
+    href: CureMe.Models.ViewModels.html
