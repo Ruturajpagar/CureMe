@@ -93,7 +93,7 @@ namespace CureMeTests.IdentityTests
         {
             // Arrange
             var inputEmail = "ruturaj@gmail.com"; 
-            var inputPassword = "TestPassword123!";
+            var inputPassword = "TestPassword123#";
             var inputIsDoctor = false;
 
             _registerModel.Input = new RegisterModel.InputModel
