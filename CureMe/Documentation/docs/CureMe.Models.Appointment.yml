@@ -23,14 +23,16 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Appointment
     path: ../Models/Appointment.cs
-    startLine: 2
+    startLine: 5
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Represents an appointment between a user (patient) and a doctor.
+  example: []
   syntax:
     content: public class Appointment
     content.vb: Public Class Appointment
@@ -58,19 +60,22 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Id
     path: ../Models/Appointment.cs
-    startLine: 4
+    startLine: 11
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the unique identifier for the appointment.
+  example: []
   syntax:
     content: public int Id { get; set; }
     parameters: []
     return:
       type: System.Int32
+      description: The unique identifier for the appointment.
     content.vb: Public Property Id As Integer
   overload: CureMe.Models.Appointment.Id*
 - uid: CureMe.Models.Appointment.UserId
@@ -87,19 +92,22 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: UserId
     path: ../Models/Appointment.cs
-    startLine: 6
+    startLine: 17
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the user (patient) identifier associated with the appointment.
+  example: []
   syntax:
     content: public string UserId { get; set; }
     parameters: []
     return:
       type: System.String
+      description: The unique identifier of the user (patient).
     content.vb: Public Property UserId As String
   overload: CureMe.Models.Appointment.UserId*
 - uid: CureMe.Models.Appointment.UserName
@@ -116,19 +124,22 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: UserName
     path: ../Models/Appointment.cs
-    startLine: 8
+    startLine: 23
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the user (patient) name associated with the appointment.
+  example: []
   syntax:
     content: public string UserName { get; set; }
     parameters: []
     return:
       type: System.String
+      description: The name of the user (patient).
     content.vb: Public Property UserName As String
   overload: CureMe.Models.Appointment.UserName*
 - uid: CureMe.Models.Appointment.DoctorId
@@ -145,19 +156,22 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorId
     path: ../Models/Appointment.cs
-    startLine: 10
+    startLine: 29
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the doctor identifier associated with the appointment.
+  example: []
   syntax:
     content: public int DoctorId { get; set; }
     parameters: []
     return:
       type: System.Int32
+      description: The unique identifier of the doctor.
     content.vb: Public Property DoctorId As Integer
   overload: CureMe.Models.Appointment.DoctorId*
 - uid: CureMe.Models.Appointment.DoctorName
@@ -174,19 +188,22 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorName
     path: ../Models/Appointment.cs
-    startLine: 12
+    startLine: 35
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the doctor’s name associated with the appointment.
+  example: []
   syntax:
     content: public string DoctorName { get; set; }
     parameters: []
     return:
       type: System.String
+      description: The name of the doctor.
     content.vb: Public Property DoctorName As String
   overload: CureMe.Models.Appointment.DoctorName*
 - uid: CureMe.Models.Appointment.Date
@@ -203,19 +220,22 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Date
     path: ../Models/Appointment.cs
-    startLine: 14
+    startLine: 41
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the date of the appointment.
+  example: []
   syntax:
     content: public DateOnly Date { get; set; }
     parameters: []
     return:
       type: System.DateOnly
+      description: The date of the appointment.
     content.vb: Public Property [Date] As DateOnly
   overload: CureMe.Models.Appointment.Date*
 - uid: CureMe.Models.Appointment.Time
@@ -232,19 +252,22 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Time
     path: ../Models/Appointment.cs
-    startLine: 16
+    startLine: 47
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the time of the appointment.
+  example: []
   syntax:
     content: public TimeOnly Time { get; set; }
     parameters: []
     return:
       type: System.TimeOnly
+      description: The time of the appointment.
     content.vb: Public Property Time As TimeOnly
   overload: CureMe.Models.Appointment.Time*
 - uid: CureMe.Models.Appointment.Status
@@ -261,19 +284,22 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Status
     path: ../Models/Appointment.cs
-    startLine: 18
+    startLine: 53
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the status of the appointment.
+  example: []
   syntax:
     content: public string Status { get; set; }
     parameters: []
     return:
       type: System.String
+      description: The status of the appointment, e.g., 'Pending', 'Approved', 'Cancelled'.
     content.vb: Public Property Status As String
   overload: CureMe.Models.Appointment.Status*
 references:

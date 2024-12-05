@@ -17,14 +17,16 @@ items:
   source:
     remote:
       path: CureMe/Models/ApplicationUser.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApplicationUser
     path: ../Models/ApplicationUser.cs
-    startLine: 4
+    startLine: 7
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Represents the application user in the system, extending IdentityUser with additional properties.
+  example: []
   syntax:
     content: 'public class ApplicationUser : IdentityUser'
     content.vb: Public Class ApplicationUser Inherits IdentityUser
@@ -69,19 +71,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ApplicationUser.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: IsDoctor
     path: ../Models/ApplicationUser.cs
-    startLine: 6
+    startLine: 15
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets a value indicating whether the user is a doctor.
+  example: []
   syntax:
     content: public bool IsDoctor { get; set; }
     parameters: []
     return:
       type: System.Boolean
+      description: <code>true</code> if the user is a doctor; otherwise, <code>false</code>.
     content.vb: Public Property IsDoctor As Boolean
   overload: CureMe.Models.ApplicationUser.IsDoctor*
 - uid: CureMe.Models.ApplicationUser.FullName
@@ -98,14 +103,17 @@ items:
   source:
     remote:
       path: CureMe/Models/ApplicationUser.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: FullName
     path: ../Models/ApplicationUser.cs
-    startLine: 8
+    startLine: 21
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the full name of the user.
+  example:
+  - Dr. John Doe
   syntax:
     content: public string FullName { get; set; }
     parameters: []

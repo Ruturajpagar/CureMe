@@ -21,14 +21,19 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: AdminController
     path: ../Controllers/AdminController.cs
-    startLine: 10
+    startLine: 14
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: >-
+    Admin Controller is only accessible to Admin role users.
+
+    It handles AdminDashboard, CreateStaff and DeleteStaff Actions
+  example: []
   syntax:
     content: >-
       [Authorize(Roles = "Admin")]
@@ -272,23 +277,28 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/AdminController.cs
-    startLine: 17
+    startLine: 27
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Initializes a new instance of the <xref href="CureMe.Controllers.AdminController" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public AdminController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
     parameters:
     - id: context
       type: CureMe.Data.ApplicationDbContext
+      description: The <xref href="CureMe.Data.ApplicationDbContext" data-throw-if-not-resolved="false"></xref> to connect with the database.
     - id: userManager
       type: Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
+      description: The <xref href="Microsoft.AspNetCore.Identity.UserManager%601" data-throw-if-not-resolved="false"></xref> for user management operations.
     - id: emailSender
       type: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+      description: The <xref href="Microsoft.AspNetCore.Identity.UI.Services.IEmailSender" data-throw-if-not-resolved="false"></xref> for sending emails.
     content.vb: Public Sub New(context As ApplicationDbContext, userManager As UserManager(Of IdentityUser), emailSender As IEmailSender)
   overload: CureMe.Controllers.AdminController.#ctor*
   nameWithType.vb: AdminController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender)
@@ -308,18 +318,21 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: AdminDashboard
     path: ../Controllers/AdminController.cs
-    startLine: 24
+    startLine: 40
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Gets all staff and admin users, excluding the current logged-in user, and returns them to the Admin Dashboard.
+  example: []
   syntax:
     content: public Task<IActionResult> AdminDashboard()
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A <xref href="System.Threading.Tasks.Task%601" data-throw-if-not-resolved="false"></xref> representing the asynchronous operation. The result contains the Admin Dashboard view with the list of all staff and admin users, excluding the current user.
     content.vb: Public Function AdminDashboard() As Task(Of IActionResult)
   overload: CureMe.Controllers.AdminController.AdminDashboard*
 - uid: CureMe.Controllers.AdminController.CreateStaff
@@ -336,18 +349,21 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: CreateStaff
     path: ../Controllers/AdminController.cs
-    startLine: 40
+    startLine: 62
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the "Create Staff" page where new staff members can be created.
+  example: []
   syntax:
     content: public IActionResult CreateStaff()
     return:
       type: Microsoft.AspNetCore.Mvc.IActionResult
+      description: A <xref href="Microsoft.AspNetCore.Mvc.IActionResult" data-throw-if-not-resolved="false"></xref> representing the "CreateStaff" view.
     content.vb: Public Function CreateStaff() As IActionResult
   overload: CureMe.Controllers.AdminController.CreateStaff*
 - uid: CureMe.Controllers.AdminController.CreateStaff(CureMe.Models.StaffRegistration)
@@ -364,14 +380,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: CreateStaff
     path: ../Controllers/AdminController.cs
-    startLine: 45
+    startLine: 74
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Creates a new staff member based on the provided details.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -380,8 +398,10 @@ items:
     parameters:
     - id: staffDetails
       type: CureMe.Models.StaffRegistration
+      description: The <xref href="CureMe.Models.StaffRegistration" data-throw-if-not-resolved="false"></xref> object containing the details for the new staff member, including email, password, and role.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A <xref href="System.Threading.Tasks.Task%601" data-throw-if-not-resolved="false"></xref> representing the asynchronous operation. The result can either redirect to the Admin Dashboard if successful or return to the view with validation errors if failed.
     content.vb: >-
       <HttpPost>
 
@@ -405,21 +425,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DeleteStaff
     path: ../Controllers/AdminController.cs
-    startLine: 125
+    startLine: 161
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the "Delete Staff" page for confirming the deletion of a staff member.
+  example: []
   syntax:
     content: public Task<IActionResult> DeleteStaff(string id)
     parameters:
     - id: id
       type: System.String
+      description: The ID of the staff member to delete.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A <xref href="System.Threading.Tasks.Task%601" data-throw-if-not-resolved="false"></xref> representing the asynchronous operation. The result contains the DeleteStaff view.
     content.vb: Public Function DeleteStaff(id As String) As Task(Of IActionResult)
   overload: CureMe.Controllers.AdminController.DeleteStaff*
   nameWithType.vb: AdminController.DeleteStaff(String)
@@ -439,14 +463,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ConfirmDeleteStaff
     path: ../Controllers/AdminController.cs
-    startLine: 132
+    startLine: 175
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Confirms the deletion of a staff member and removes them from the system.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -457,8 +483,10 @@ items:
     parameters:
     - id: id
       type: System.String
+      description: The ID of the staff member to delete.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A <xref href="System.Threading.Tasks.Task%601" data-throw-if-not-resolved="false"></xref> representing the asynchronous operation. The result can either redirect to the Admin Dashboard or display an error message if the deletion fails.
     content.vb: >-
       <HttpPost>
 
@@ -10231,6 +10259,55 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   - name: )
+- uid: CureMe.Controllers.AdminController
+  commentId: T:CureMe.Controllers.AdminController
+  href: CureMe.Controllers.AdminController.html
+  name: AdminController
+  nameWithType: AdminController
+  fullName: CureMe.Controllers.AdminController
+- uid: CureMe.Data.ApplicationDbContext
+  commentId: T:CureMe.Data.ApplicationDbContext
+  parent: CureMe.Data
+  href: CureMe.Data.ApplicationDbContext.html
+  name: ApplicationDbContext
+  nameWithType: ApplicationDbContext
+  fullName: CureMe.Data.ApplicationDbContext
+- uid: Microsoft.AspNetCore.Identity.UserManager`1
+  commentId: T:Microsoft.AspNetCore.Identity.UserManager`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1
+  name: UserManager<TUser>
+  nameWithType: UserManager<TUser>
+  fullName: Microsoft.AspNetCore.Identity.UserManager<TUser>
+  nameWithType.vb: UserManager(Of TUser)
+  fullName.vb: Microsoft.AspNetCore.Identity.UserManager(Of TUser)
+  name.vb: UserManager(Of TUser)
+  spec.csharp:
+  - uid: Microsoft.AspNetCore.Identity.UserManager`1
+    name: UserManager
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1
+  - name: <
+  - name: TUser
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.AspNetCore.Identity.UserManager`1
+    name: UserManager
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TUser
+  - name: )
+- uid: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+  commentId: T:Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+  parent: Microsoft.AspNetCore.Identity.UI.Services
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender
+  name: IEmailSender
+  nameWithType: IEmailSender
+  fullName: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
 - uid: CureMe.Controllers.AdminController.#ctor*
   commentId: Overload:CureMe.Controllers.AdminController.#ctor
   href: CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_
@@ -10240,13 +10317,6 @@ references:
   nameWithType.vb: AdminController.New
   fullName.vb: CureMe.Controllers.AdminController.New
   name.vb: New
-- uid: CureMe.Data.ApplicationDbContext
-  commentId: T:CureMe.Data.ApplicationDbContext
-  parent: CureMe.Data
-  href: CureMe.Data.ApplicationDbContext.html
-  name: ApplicationDbContext
-  nameWithType: ApplicationDbContext
-  fullName: CureMe.Data.ApplicationDbContext
 - uid: Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
   commentId: T:Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
   parent: Microsoft.AspNetCore.Identity
@@ -10282,14 +10352,6 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser
   - name: )
-- uid: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
-  commentId: T:Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
-  parent: Microsoft.AspNetCore.Identity.UI.Services
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender
-  name: IEmailSender
-  nameWithType: IEmailSender
-  fullName: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
 - uid: CureMe.Data
   commentId: N:CureMe.Data
   href: CureMe.html
@@ -10312,71 +10374,6 @@ references:
   - uid: CureMe.Data
     name: Data
     href: CureMe.Data.html
-- uid: Microsoft.AspNetCore.Identity.UserManager`1
-  commentId: T:Microsoft.AspNetCore.Identity.UserManager`1
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1
-  name: UserManager<TUser>
-  nameWithType: UserManager<TUser>
-  fullName: Microsoft.AspNetCore.Identity.UserManager<TUser>
-  nameWithType.vb: UserManager(Of TUser)
-  fullName.vb: Microsoft.AspNetCore.Identity.UserManager(Of TUser)
-  name.vb: UserManager(Of TUser)
-  spec.csharp:
-  - uid: Microsoft.AspNetCore.Identity.UserManager`1
-    name: UserManager
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1
-  - name: <
-  - name: TUser
-  - name: '>'
-  spec.vb:
-  - uid: Microsoft.AspNetCore.Identity.UserManager`1
-    name: UserManager
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1
-  - name: (
-  - name: Of
-  - name: " "
-  - name: TUser
-  - name: )
-- uid: Microsoft.AspNetCore.Identity
-  commentId: N:Microsoft.AspNetCore.Identity
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft
-  name: Microsoft.AspNetCore.Identity
-  nameWithType: Microsoft.AspNetCore.Identity
-  fullName: Microsoft.AspNetCore.Identity
-  spec.csharp:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.AspNetCore
-    name: AspNetCore
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
-  - name: .
-  - uid: Microsoft.AspNetCore.Identity
-    name: Identity
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity
-  spec.vb:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.AspNetCore
-    name: AspNetCore
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
-  - name: .
-  - uid: Microsoft.AspNetCore.Identity
-    name: Identity
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity
 - uid: Microsoft.AspNetCore.Identity.UI.Services
   commentId: N:Microsoft.AspNetCore.Identity.UI.Services
   isExternal: true
@@ -10434,6 +10431,71 @@ references:
     name: Services
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services
+- uid: Microsoft.AspNetCore.Identity
+  commentId: N:Microsoft.AspNetCore.Identity
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.AspNetCore.Identity
+  nameWithType: Microsoft.AspNetCore.Identity
+  fullName: Microsoft.AspNetCore.Identity
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Identity
+    name: Identity
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Identity
+    name: Identity
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
 - uid: CureMe.Controllers.AdminController.AdminDashboard*
   commentId: Overload:CureMe.Controllers.AdminController.AdminDashboard
   href: CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController_AdminDashboard
@@ -10475,34 +10537,6 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult
   - name: )
-- uid: System.Threading.Tasks.Task`1
-  commentId: T:System.Threading.Tasks.Task`1
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
-  name: Task<TResult>
-  nameWithType: Task<TResult>
-  fullName: System.Threading.Tasks.Task<TResult>
-  nameWithType.vb: Task(Of TResult)
-  fullName.vb: System.Threading.Tasks.Task(Of TResult)
-  name.vb: Task(Of TResult)
-  spec.csharp:
-  - uid: System.Threading.Tasks.Task`1
-    name: Task
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
-  - name: <
-  - name: TResult
-  - name: '>'
-  spec.vb:
-  - uid: System.Threading.Tasks.Task`1
-    name: Task
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
-  - name: (
-  - name: Of
-  - name: " "
-  - name: TResult
-  - name: )
 - uid: System.Threading.Tasks
   commentId: N:System.Threading.Tasks
   isExternal: true
@@ -10540,12 +10574,6 @@ references:
     name: Tasks
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
-- uid: CureMe.Controllers.AdminController.CreateStaff*
-  commentId: Overload:CureMe.Controllers.AdminController.CreateStaff
-  href: CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController_CreateStaff
-  name: CreateStaff
-  nameWithType: AdminController.CreateStaff
-  fullName: CureMe.Controllers.AdminController.CreateStaff
 - uid: Microsoft.AspNetCore.Mvc.IActionResult
   commentId: T:Microsoft.AspNetCore.Mvc.IActionResult
   parent: Microsoft.AspNetCore.Mvc
@@ -10554,6 +10582,12 @@ references:
   name: IActionResult
   nameWithType: IActionResult
   fullName: Microsoft.AspNetCore.Mvc.IActionResult
+- uid: CureMe.Controllers.AdminController.CreateStaff*
+  commentId: Overload:CureMe.Controllers.AdminController.CreateStaff
+  href: CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController_CreateStaff
+  name: CreateStaff
+  nameWithType: AdminController.CreateStaff
+  fullName: CureMe.Controllers.AdminController.CreateStaff
 - uid: CureMe.Models.StaffRegistration
   commentId: T:CureMe.Models.StaffRegistration
   parent: CureMe.Models

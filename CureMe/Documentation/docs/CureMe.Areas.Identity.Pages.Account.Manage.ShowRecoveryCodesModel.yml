@@ -18,7 +18,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ShowRecoveryCodesModel
     path: ../Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml.cs
@@ -180,7 +180,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RecoveryCodes
     path: ../Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml.cs
@@ -224,7 +224,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StatusMessage
     path: ../Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml.cs
@@ -268,7 +268,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGet
     path: ../Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml.cs

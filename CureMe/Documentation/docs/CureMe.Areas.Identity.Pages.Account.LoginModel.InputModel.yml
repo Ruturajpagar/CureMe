@@ -18,7 +18,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Login.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: InputModel
     path: ../Areas/Identity/Pages/Account/Login.cshtml.cs
@@ -58,7 +58,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Login.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Email
     path: ../Areas/Identity/Pages/Account/Login.cshtml.cs
@@ -109,7 +109,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Login.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Password
     path: ../Areas/Identity/Pages/Account/Login.cshtml.cs
@@ -162,7 +162,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Login.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RememberMe
     path: ../Areas/Identity/Pages/Account/Login.cshtml.cs

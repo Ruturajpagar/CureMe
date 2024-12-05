@@ -19,14 +19,19 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorAndAppointment
     path: ../Models/ViewModels/DoctorAndAppointment.cs
-    startLine: 2
+    startLine: 6
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: >-
+    Represents a view model containing information about a doctor and their associated appointment.
+
+    This model is used to display the details of a doctor and the appointment associated with them.
+  example: []
   syntax:
     content: public class DoctorAndAppointment
     content.vb: Public Class DoctorAndAppointment
@@ -54,19 +59,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorId
     path: ../Models/ViewModels/DoctorAndAppointment.cs
-    startLine: 4
+    startLine: 12
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the unique identifier for the doctor.
+  example: []
   syntax:
     content: public int DoctorId { get; set; }
     parameters: []
     return:
       type: System.Int32
+      description: The unique identifier for the doctor.
     content.vb: Public Property DoctorId As Integer
   overload: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorId*
 - uid: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName
@@ -83,19 +91,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorName
     path: ../Models/ViewModels/DoctorAndAppointment.cs
-    startLine: 6
+    startLine: 18
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the full name of the doctor.
+  example: []
   syntax:
     content: public string DoctorName { get; set; }
     parameters: []
     return:
       type: System.String
+      description: The full name of the doctor.
     content.vb: Public Property DoctorName As String
   overload: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorName*
 - uid: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail
@@ -112,19 +123,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorEmail
     path: ../Models/ViewModels/DoctorAndAppointment.cs
-    startLine: 8
+    startLine: 24
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the email address of the doctor.
+  example: []
   syntax:
     content: public string DoctorEmail { get; set; }
     parameters: []
     return:
       type: System.String
+      description: The email address of the doctor.
     content.vb: Public Property DoctorEmail As String
   overload: CureMe.Models.ViewModels.DoctorAndAppointment.DoctorEmail*
 - uid: CureMe.Models.ViewModels.DoctorAndAppointment.Appointment
@@ -141,19 +155,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Appointment
     path: ../Models/ViewModels/DoctorAndAppointment.cs
-    startLine: 10
+    startLine: 30
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the appointment details associated with the doctor.
+  example: []
   syntax:
     content: public Appointment Appointment { get; set; }
     parameters: []
     return:
       type: CureMe.Models.Appointment
+      description: The appointment associated with the doctor.
     content.vb: Public Property Appointment As Appointment
   overload: CureMe.Models.ViewModels.DoctorAndAppointment.Appointment*
 references:

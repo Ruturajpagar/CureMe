@@ -18,7 +18,7 @@ items:
   source:
     remote:
       path: CureMe/Data/Migrations/20241025112531_addedAppointmentTable.Designer.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: addedAppointmentTable
     path: ../Data/Migrations/20241025112531_addedAppointmentTable.Designer.cs
@@ -83,7 +83,7 @@ items:
   source:
     remote:
       path: CureMe/Data/Migrations/20241025112531_addedAppointmentTable.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Up
     path: ../Data/Migrations/20241025112531_addedAppointmentTable.cs
@@ -127,7 +127,7 @@ items:
   source:
     remote:
       path: CureMe/Data/Migrations/20241025112531_addedAppointmentTable.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Down
     path: ../Data/Migrations/20241025112531_addedAppointmentTable.cs
@@ -173,7 +173,7 @@ items:
   source:
     remote:
       path: CureMe/Data/Migrations/20241025112531_addedAppointmentTable.Designer.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: BuildTargetModel
     path: ../Data/Migrations/20241025112531_addedAppointmentTable.Designer.cs

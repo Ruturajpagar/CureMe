@@ -17,14 +17,19 @@ items:
   source:
     remote:
       path: CureMe/Controllers/MyAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: MyAppointmentsController
     path: ../Controllers/MyAppointmentsController.cs
-    startLine: 9
+    startLine: 13
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: >-
+    Controller only accessible to users with the "Patient" role.
+
+    It is for managing user appointments with doctors.
+  example: []
   syntax:
     content: >-
       [Authorize(Roles = "Patient")]
@@ -268,21 +273,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/MyAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/MyAppointmentsController.cs
-    startLine: 15
+    startLine: 24
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Initializes a new instance of the <xref href="CureMe.Controllers.MyAppointmentsController" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public MyAppointmentsController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
     parameters:
     - id: context
       type: CureMe.Data.ApplicationDbContext
+      description: The application database context used to access data.
     - id: userManager
       type: Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
+      description: The user manager to interact with user-related data.
     content.vb: Public Sub New(context As ApplicationDbContext, userManager As UserManager(Of IdentityUser))
   overload: CureMe.Controllers.MyAppointmentsController.#ctor*
   nameWithType.vb: MyAppointmentsController.New(ApplicationDbContext, UserManager(Of IdentityUser))
@@ -302,18 +311,21 @@ items:
   source:
     remote:
       path: CureMe/Controllers/MyAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: UserAppointments
     path: ../Controllers/MyAppointmentsController.cs
-    startLine: 22
+    startLine: 34
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Retrieves the appointments of the currently authenticated user.
+  example: []
   syntax:
     content: public Task<IActionResult> UserAppointments()
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view containing the list of appointments for the user.
     content.vb: Public Function UserAppointments() As Task(Of IActionResult)
   overload: CureMe.Controllers.MyAppointmentsController.UserAppointments*
 references:
@@ -10069,6 +10081,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   - name: )
+- uid: CureMe.Controllers.MyAppointmentsController
+  commentId: T:CureMe.Controllers.MyAppointmentsController
+  href: CureMe.Controllers.MyAppointmentsController.html
+  name: MyAppointmentsController
+  nameWithType: MyAppointmentsController
+  fullName: CureMe.Controllers.MyAppointmentsController
 - uid: CureMe.Controllers.MyAppointmentsController.#ctor*
   commentId: Overload:CureMe.Controllers.MyAppointmentsController.#ctor
   href: CureMe.Controllers.MyAppointmentsController.html#CureMe_Controllers_MyAppointmentsController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__

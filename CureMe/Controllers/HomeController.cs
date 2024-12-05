@@ -8,6 +8,9 @@ using System.Text;
 
 namespace CureMe.Controllers
 {
+    /// <summary>
+    /// Controller for handling the home page and interaction with ChatGPT for disease-related queries.
+    /// </summary>
     public class HomeController : Controller
     {
         private IConfiguration _configuration { get; }
@@ -15,6 +18,13 @@ namespace CureMe.Controllers
         private readonly HttpClient _httpClient;
         private readonly UserManager<IdentityUser> _userManager;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HomeController"/> class.
+        /// </summary>
+        /// <param name="logger">The logger to be used in the controller.</param>
+        /// <param name="configuration">The configuration for application settings.</param>
+        /// <param name="userManager">The user manager for handling user-related tasks.</param>
+        /// <param name="httpClient">The HTTP client for making external API requests.</param>
         public HomeController(ILogger<HomeController> logger, IConfiguration configuration, UserManager<IdentityUser> userManager, HttpClient httpClient)
         {
             _logger = logger;
@@ -25,6 +35,11 @@ namespace CureMe.Controllers
             _logger.LogDebug("Nlogger is integrated to Home Controller");
         }
 
+        /// <summary>
+        /// The default action that returns the home page with disease information if the user is authenticated.
+        /// Redirects to the appropriate dashboard based on the user's role.
+        /// </summary>
+        /// <returns>A view displaying the home page or redirects to a dashboard based on user role.</returns>
         public async Task<IActionResult> Index()
         {
             if (User != null && User.Identity.IsAuthenticated)
@@ -55,6 +70,11 @@ namespace CureMe.Controllers
             return Redirect($"~/Identity/Account/Login");
         }
 
+        /// <summary>
+        /// Handles the submission of a chat prompt to get a response from ChatGPT.
+        /// </summary>
+        /// <param name="prompt">The query or issue the user wants to ask about.</param>
+        /// <returns>A view displaying the response from ChatGPT or an error message if the request fails.</returns>
         [HttpPost]
         public async Task<IActionResult> GetChatGptResponse(string prompt)
         {
@@ -84,7 +104,11 @@ namespace CureMe.Controllers
         
         private static readonly string apiUrl = "https://api.groq.com/openai/v1/chat/completions";
 
-        // get disease info from chat gpt regarding the patient issue
+        /// <summary>
+        /// Makes a request to the ChatGPT API to get possible disease names, symptoms, home remedies, and the relevant medical category.
+        /// </summary>
+        /// <param name="userMessage">The user's input message about their health issue.</param>
+        /// <returns>A <see cref="DiseaseInfo"/> object containing the information returned from the API.</returns>
         public async Task<DiseaseInfo> GetChatCompletionResponseAsync(string userMessage)
         {
             var apiKey = _configuration["chatgptapiKey"].ToString();

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class MyAppointmentsController | CureMe Documentation ">
       
-      
+      <meta name="description" content="Controller only accessible to users with the &amp;quot;Patient&amp;quot; role. It is for managing user appointments with doctors.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/testing/apiSpec/new?filename=CureMe_Controllers_MyAppointmentsController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.MyAppointmentsController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/documentation/apiSpec/new?filename=CureMe_Controllers_MyAppointmentsController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.MyAppointmentsController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -85,7 +85,7 @@
 
 
   <h1 id="CureMe_Controllers_MyAppointmentsController" data-uid="CureMe.Controllers.MyAppointmentsController" class="text-break">
-Class MyAppointmentsController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/MyAppointmentsController.cs/#L10"><i class="bi bi-code-slash"></i></a>
+Class MyAppointmentsController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/MyAppointmentsController.cs/#L14"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +93,9 @@ Class MyAppointmentsController  <a class="header-action link-secondary" title="V
   <dl><dt>Assembly</dt><dd>CureMe.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Controller only accessible to users with the &quot;Patient&quot; role.
+It is for managing user appointments with doctors.</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -749,10 +751,11 @@ public class MyAppointmentsController : Controller, IActionFilter, IAsyncActionF
 
   <h3 id="CureMe_Controllers_MyAppointmentsController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__" data-uid="CureMe.Controllers.MyAppointmentsController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser})">
   MyAppointmentsController(ApplicationDbContext, UserManager&lt;IdentityUser&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/MyAppointmentsController.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/MyAppointmentsController.cs/#L25"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="CureMe.Controllers.MyAppointmentsController.html">MyAppointmentsController</a> class.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -762,9 +765,11 @@ public class MyAppointmentsController : Controller, IActionFilter, IAsyncActionF
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>context</code> <a class="xref" href="CureMe.Data.ApplicationDbContext.html">ApplicationDbContext</a></dt>
-    <dd></dd>
+    <dd><p>The application database context used to access data.</p>
+</dd>
     <dt><code>userManager</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1">UserManager</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser">IdentityUser</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>The user manager to interact with user-related data.</p>
+</dd>
   </dl>
 
 
@@ -786,10 +791,11 @@ public class MyAppointmentsController : Controller, IActionFilter, IAsyncActionF
 
   <h3 id="CureMe_Controllers_MyAppointmentsController_UserAppointments" data-uid="CureMe.Controllers.MyAppointmentsController.UserAppointments">
   UserAppointments()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/MyAppointmentsController.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/MyAppointmentsController.cs/#L35"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Retrieves the appointments of the currently authenticated user.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -800,7 +806,8 @@ public class MyAppointmentsController : Controller, IActionFilter, IAsyncActionF
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view containing the list of appointments for the user.</p>
+</dd>
   </dl>
 
 
@@ -817,7 +824,7 @@ public class MyAppointmentsController : Controller, IActionFilter, IAsyncActionF
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/MyAppointmentsController.cs/#L10" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/MyAppointmentsController.cs/#L14" class="edit-link">Edit this page</a>
         </div>
 
 

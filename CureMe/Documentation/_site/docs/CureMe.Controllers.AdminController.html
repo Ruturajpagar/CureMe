@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class AdminController | CureMe Documentation ">
       
-      
+      <meta name="description" content="Admin Controller is only accessible to Admin role users. It handles AdminDashboard, CreateStaff and DeleteStaff Actions">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/testing/apiSpec/new?filename=CureMe_Controllers_AdminController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.AdminController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/documentation/apiSpec/new?filename=CureMe_Controllers_AdminController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.AdminController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -85,7 +85,7 @@
 
 
   <h1 id="CureMe_Controllers_AdminController" data-uid="CureMe.Controllers.AdminController" class="text-break">
-Class AdminController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/AdminController.cs/#L11"><i class="bi bi-code-slash"></i></a>
+Class AdminController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/AdminController.cs/#L15"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +93,9 @@ Class AdminController  <a class="header-action link-secondary" title="View sourc
   <dl><dt>Assembly</dt><dd>CureMe.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Admin Controller is only accessible to Admin role users.
+It handles AdminDashboard, CreateStaff and DeleteStaff Actions</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -749,10 +751,11 @@ public class AdminController : Controller, IActionFilter, IAsyncActionFilter, IF
 
   <h3 id="CureMe_Controllers_AdminController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_" data-uid="CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)">
   AdminController(ApplicationDbContext, UserManager&lt;IdentityUser&gt;, IEmailSender)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/AdminController.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/AdminController.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="CureMe.Controllers.AdminController.html">AdminController</a> class.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -762,11 +765,14 @@ public class AdminController : Controller, IActionFilter, IAsyncActionFilter, IF
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>context</code> <a class="xref" href="CureMe.Data.ApplicationDbContext.html">ApplicationDbContext</a></dt>
-    <dd></dd>
+    <dd><p>The <a class="xref" href="CureMe.Data.ApplicationDbContext.html">ApplicationDbContext</a> to connect with the database.</p>
+</dd>
     <dt><code>userManager</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1">UserManager</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser">IdentityUser</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1">UserManager&lt;TUser&gt;</a> for user management operations.</p>
+</dd>
     <dt><code>emailSender</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender">IEmailSender</a></dt>
-    <dd></dd>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender">IEmailSender</a> for sending emails.</p>
+</dd>
   </dl>
 
 
@@ -788,10 +794,11 @@ public class AdminController : Controller, IActionFilter, IAsyncActionFilter, IF
 
   <h3 id="CureMe_Controllers_AdminController_AdminDashboard" data-uid="CureMe.Controllers.AdminController.AdminDashboard">
   AdminDashboard()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/AdminController.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/AdminController.cs/#L41"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Gets all staff and admin users, excluding the current logged-in user, and returns them to the Admin Dashboard.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -802,7 +809,8 @@ public class AdminController : Controller, IActionFilter, IAsyncActionFilter, IF
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task&lt;TResult&gt;</a> representing the asynchronous operation. The result contains the Admin Dashboard view with the list of all staff and admin users, excluding the current user.</p>
+</dd>
   </dl>
 
 
@@ -819,10 +827,11 @@ public class AdminController : Controller, IActionFilter, IAsyncActionFilter, IF
 
   <h3 id="CureMe_Controllers_AdminController_ConfirmDeleteStaff_System_String_" data-uid="CureMe.Controllers.AdminController.ConfirmDeleteStaff(System.String)">
   ConfirmDeleteStaff(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/AdminController.cs/#L133"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/AdminController.cs/#L176"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Confirms the deletion of a staff member and removes them from the system.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -834,13 +843,15 @@ public Task&lt;IActionResult&gt; ConfirmDeleteStaff(string id)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the staff member to delete.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task&lt;TResult&gt;</a> representing the asynchronous operation. The result can either redirect to the Admin Dashboard or display an error message if the deletion fails.</p>
+</dd>
   </dl>
 
 
@@ -857,10 +868,11 @@ public Task&lt;IActionResult&gt; ConfirmDeleteStaff(string id)</code></pre>
 
   <h3 id="CureMe_Controllers_AdminController_CreateStaff" data-uid="CureMe.Controllers.AdminController.CreateStaff">
   CreateStaff()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/AdminController.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/AdminController.cs/#L63"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays the &quot;Create Staff&quot; page where new staff members can be created.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -871,7 +883,8 @@ public Task&lt;IActionResult&gt; ConfirmDeleteStaff(string id)</code></pre>
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a></dt>
-    <dd></dd>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a> representing the &quot;CreateStaff&quot; view.</p>
+</dd>
   </dl>
 
 
@@ -888,10 +901,11 @@ public Task&lt;IActionResult&gt; ConfirmDeleteStaff(string id)</code></pre>
 
   <h3 id="CureMe_Controllers_AdminController_CreateStaff_CureMe_Models_StaffRegistration_" data-uid="CureMe.Controllers.AdminController.CreateStaff(CureMe.Models.StaffRegistration)">
   CreateStaff(StaffRegistration)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/AdminController.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/AdminController.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Creates a new staff member based on the provided details.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -902,13 +916,15 @@ public Task&lt;IActionResult&gt; CreateStaff(StaffRegistration staffDetails)</co
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>staffDetails</code> <a class="xref" href="CureMe.Models.StaffRegistration.html">StaffRegistration</a></dt>
-    <dd></dd>
+    <dd><p>The <a class="xref" href="CureMe.Models.StaffRegistration.html">StaffRegistration</a> object containing the details for the new staff member, including email, password, and role.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task&lt;TResult&gt;</a> representing the asynchronous operation. The result can either redirect to the Admin Dashboard if successful or return to the view with validation errors if failed.</p>
+</dd>
   </dl>
 
 
@@ -925,10 +941,11 @@ public Task&lt;IActionResult&gt; CreateStaff(StaffRegistration staffDetails)</co
 
   <h3 id="CureMe_Controllers_AdminController_DeleteStaff_System_String_" data-uid="CureMe.Controllers.AdminController.DeleteStaff(System.String)">
   DeleteStaff(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/AdminController.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/AdminController.cs/#L162"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays the &quot;Delete Staff&quot; page for confirming the deletion of a staff member.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -938,13 +955,15 @@ public Task&lt;IActionResult&gt; CreateStaff(StaffRegistration staffDetails)</co
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the staff member to delete.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task&lt;TResult&gt;</a> representing the asynchronous operation. The result contains the DeleteStaff view.</p>
+</dd>
   </dl>
 
 
@@ -961,7 +980,7 @@ public Task&lt;IActionResult&gt; CreateStaff(StaffRegistration staffDetails)</co
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/AdminController.cs/#L11" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/AdminController.cs/#L15" class="edit-link">Edit this page</a>
         </div>
 
 

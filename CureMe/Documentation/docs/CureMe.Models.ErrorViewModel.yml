@@ -17,14 +17,19 @@ items:
   source:
     remote:
       path: CureMe/Models/ErrorViewModel.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ErrorViewModel
     path: ../Models/ErrorViewModel.cs
-    startLine: 2
+    startLine: 6
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: >-
+    Represents the model for error details in the application.
+
+    This model is used to display error information to the user, including an optional request identifier.
+  example: []
   syntax:
     content: public class ErrorViewModel
     content.vb: Public Class ErrorViewModel
@@ -52,19 +57,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ErrorViewModel.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RequestId
     path: ../Models/ErrorViewModel.cs
-    startLine: 4
+    startLine: 12
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the unique request identifier associated with the error.
+  example: []
   syntax:
     content: public string? RequestId { get; set; }
     parameters: []
     return:
       type: System.String
+      description: The request identifier for the error, or <code>null</code> if not available.
     content.vb: Public Property RequestId As String
   overload: CureMe.Models.ErrorViewModel.RequestId*
 - uid: CureMe.Models.ErrorViewModel.ShowRequestId
@@ -81,19 +89,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ErrorViewModel.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ShowRequestId
     path: ../Models/ErrorViewModel.cs
-    startLine: 6
+    startLine: 18
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets a value indicating whether the request identifier should be shown.
+  example: []
   syntax:
     content: public bool ShowRequestId { get; }
     parameters: []
     return:
       type: System.Boolean
+      description: <code>true</code> if the request identifier is not <code>null</code> or empty; otherwise, <code>false</code>.
     content.vb: Public ReadOnly Property ShowRequestId As Boolean
   overload: CureMe.Models.ErrorViewModel.ShowRequestId*
 references:

@@ -21,14 +21,19 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PatientAppointmentsController
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 10
+    startLine: 14
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: >-
+    Controller for managing patient appointments assigned to the doctor.
+
+    Only accessible to users with the "Doctor" role.
+  example: []
   syntax:
     content: >-
       [Authorize(Roles = "Doctor")]
@@ -272,23 +277,28 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 17
+    startLine: 27
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Initializes a new instance of the <xref href="CureMe.Controllers.PatientAppointmentsController" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public PatientAppointmentsController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
     parameters:
     - id: context
       type: CureMe.Data.ApplicationDbContext
+      description: The application database context used to access data.
     - id: userManager
       type: Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
+      description: The user manager to interact with user-related data.
     - id: emailSender
       type: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+      description: The email sender service used to send emails.
     content.vb: Public Sub New(context As ApplicationDbContext, userManager As UserManager(Of IdentityUser), emailSender As IEmailSender)
   overload: CureMe.Controllers.PatientAppointmentsController.#ctor*
   nameWithType.vb: PatientAppointmentsController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender)
@@ -308,18 +318,21 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PatientAppointmentsList
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 25
+    startLine: 38
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Retrieves a list of all patient appointments assigned to the current doctor.
+  example: []
   syntax:
     content: public Task<IActionResult> PatientAppointmentsList()
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view containing the list of patient appointments for the doctor.
     content.vb: Public Function PatientAppointmentsList() As Task(Of IActionResult)
   overload: CureMe.Controllers.PatientAppointmentsController.PatientAppointmentsList*
 - uid: CureMe.Controllers.PatientAppointmentsController.ApproveAppointment(System.Int32)
@@ -336,21 +349,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApproveAppointment
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 36
+    startLine: 54
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the details of a specific appointment for approval.
+  example: []
   syntax:
     content: public Task<IActionResult> ApproveAppointment(int Id)
     parameters:
     - id: Id
       type: System.Int32
+      description: The ID of the appointment to be approved.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view containing the details of the specified appointment.
     content.vb: Public Function ApproveAppointment(Id As Integer) As Task(Of IActionResult)
   overload: CureMe.Controllers.PatientAppointmentsController.ApproveAppointment*
   nameWithType.vb: PatientAppointmentsController.ApproveAppointment(Integer)
@@ -370,14 +387,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApproveAppointmentUpdate
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 44
+    startLine: 66
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Approves a patient appointment and sends an email notification to the patient.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -388,8 +407,10 @@ items:
     parameters:
     - id: Id
       type: System.Int32
+      description: The ID of the appointment to approve.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A redirect to the list of patient appointments after the approval.
     content.vb: >-
       <HttpPost>
 
@@ -423,21 +444,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DeleteAppointment
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 84
+    startLine: 111
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the details of a specific appointment to be deleted.
+  example: []
   syntax:
     content: public Task<IActionResult> DeleteAppointment(int appointmentId)
     parameters:
     - id: appointmentId
       type: System.Int32
+      description: The ID of the appointment to be deleted.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view containing the details of the specified appointment.
     content.vb: Public Function DeleteAppointment(appointmentId As Integer) As Task(Of IActionResult)
   overload: CureMe.Controllers.PatientAppointmentsController.DeleteAppointment*
   nameWithType.vb: PatientAppointmentsController.DeleteAppointment(Integer)
@@ -457,14 +482,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DeleteAppointmentConfirmation
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 92
+    startLine: 123
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Deletes a patient appointment and sends an email notification about the appointment's disapproval.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -475,8 +502,10 @@ items:
     parameters:
     - id: appointmentId
       type: System.Int32
+      description: The ID of the appointment to delete.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A redirect to the list of patient appointments after the deletion.
     content.vb: >-
       <HttpPost>
 
@@ -10249,6 +10278,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   - name: )
+- uid: CureMe.Controllers.PatientAppointmentsController
+  commentId: T:CureMe.Controllers.PatientAppointmentsController
+  href: CureMe.Controllers.PatientAppointmentsController.html
+  name: PatientAppointmentsController
+  nameWithType: PatientAppointmentsController
+  fullName: CureMe.Controllers.PatientAppointmentsController
 - uid: CureMe.Controllers.PatientAppointmentsController.#ctor*
   commentId: Overload:CureMe.Controllers.PatientAppointmentsController.#ctor
   href: CureMe.Controllers.PatientAppointmentsController.html#CureMe_Controllers_PatientAppointmentsController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_

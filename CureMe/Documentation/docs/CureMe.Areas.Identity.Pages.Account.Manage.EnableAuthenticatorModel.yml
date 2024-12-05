@@ -23,7 +23,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: EnableAuthenticatorModel
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
@@ -180,7 +180,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
@@ -216,7 +216,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: SharedKey
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
@@ -250,7 +250,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: AuthenticatorUri
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
@@ -284,7 +284,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RecoveryCodes
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
@@ -328,7 +328,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StatusMessage
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
@@ -372,7 +372,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Input
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
@@ -416,7 +416,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetAsync
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
@@ -444,7 +444,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostAsync
     path: ../Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml.cs

@@ -10,6 +10,7 @@ namespace CureMe.Controllers
 {
     /// <summary>
     /// Admin Controller is only accessible to Admin role users.
+    /// It handles AdminDashboard, CreateStaff and DeleteStaff Actions
     /// </summary>
     [Authorize(Roles = "Admin")]
     public class AdminController: Controller

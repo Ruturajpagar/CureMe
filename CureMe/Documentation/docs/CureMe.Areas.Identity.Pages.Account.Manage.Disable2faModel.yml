@@ -19,7 +19,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Disable2faModel
     path: ../Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
@@ -176,7 +176,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
@@ -210,7 +210,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StatusMessage
     path: ../Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
@@ -254,7 +254,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGet
     path: ../Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
@@ -282,7 +282,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostAsync
     path: ../Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml.cs

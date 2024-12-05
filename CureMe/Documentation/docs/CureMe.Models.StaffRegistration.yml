@@ -20,14 +20,19 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StaffRegistration
     path: ../Models/StaffRegistration.cs
-    startLine: 4
+    startLine: 8
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: >-
+    Represents the registration model for a staff member.
+
+    This model is used to capture the required information for registering a new staff member, including their name, email, password, and role.
+  example: []
   syntax:
     content: public class StaffRegistration
     content.vb: Public Class StaffRegistration
@@ -55,14 +60,19 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Name
     path: ../Models/StaffRegistration.cs
-    startLine: 6
+    startLine: 15
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: >-
+    Gets or sets the full name of the staff member.
+
+    The name is required and cannot be longer than 150 characters.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "Name is required.")]
@@ -73,6 +83,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The full name of the staff member.
     content.vb: >-
       <Required(ErrorMessage:="Name is required.")>
 
@@ -111,14 +122,19 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Email
     path: ../Models/StaffRegistration.cs
-    startLine: 10
+    startLine: 24
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: >-
+    Gets or sets the email address of the staff member.
+
+    The email is required, must be in a valid email format, and cannot exceed 150 characters.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "Email is required.")]
@@ -131,6 +147,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The email address of the staff member.
     content.vb: >-
       <Required(ErrorMessage:="Email is required.")>
 
@@ -178,14 +195,19 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Password
     path: ../Models/StaffRegistration.cs
-    startLine: 15
+    startLine: 34
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: >-
+    Gets or sets the password for the staff member.
+
+    The password is required, must be at least 6 characters long, and cannot exceed 100 characters.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "Password is required.")]
@@ -198,6 +220,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The password for the staff member.
     content.vb: >-
       <Required(ErrorMessage:="Password is required.")>
 
@@ -246,14 +269,19 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ConfirmPassword
     path: ../Models/StaffRegistration.cs
-    startLine: 20
+    startLine: 44
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: >-
+    Gets or sets the confirmation password for the staff member.
+
+    The confirmation password is required and must match the entered password.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "Please confirm your password.")]
@@ -266,6 +294,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The confirmation password for the staff member.
     content.vb: >-
       <Required(ErrorMessage:="Please confirm your password.")>
 
@@ -311,19 +340,25 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: IsAdmin
     path: ../Models/StaffRegistration.cs
-    startLine: 25
+    startLine: 54
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: >-
+    Gets or sets a value indicating whether the staff member has administrative privileges.
+
+    This property is optional and is set to <code>false</code> by default.
+  example: []
   syntax:
     content: public bool IsAdmin { get; set; }
     parameters: []
     return:
       type: System.Boolean
+      description: <code>true</code> if the staff member is an admin; otherwise, <code>false</code>.
     content.vb: Public Property IsAdmin As Boolean
   overload: CureMe.Models.StaffRegistration.IsAdmin*
 references:

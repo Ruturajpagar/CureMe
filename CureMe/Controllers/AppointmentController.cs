@@ -9,18 +9,34 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
+    /// <summary>
+    /// Controller for managing appointment requests between users and doctors.
+    /// It handles the doctors appointment booking by the users
+    /// </summary>
     public class AppointmentController: Controller
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IEmailSender _emailSender;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AppointmentController"/> class.
+        /// </summary>
+        /// <param name="context">The database context for accessing application data.</param>
+        /// <param name="userManager">The user manager for accessing user-related data.</param>
+        /// <param name="emailSender">The email sender for sending email notifications.</param>
         public AppointmentController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
         {
             _context = context;
             _userManager = userManager;
             _emailSender = emailSender;
         }
+
+        /// <summary>
+        /// Displays the appointment booking page for a specific doctor.
+        /// </summary>
+        /// <param name="doctorId">The ID of the doctor the user is trying to book an appointment with.</param>
+        /// <returns>A view displaying the doctor details and an appointment form.</returns>
         public async Task<IActionResult> Appointment(int doctorId)
         {
             var doctor = await _context.DoctorsDetails.FirstOrDefaultAsync(d => d.Id == doctorId);
@@ -45,6 +61,11 @@ namespace CureMe.Controllers
             return View(doctorAndAppointmentView);
         }
 
+        /// <summary>
+        /// Handles the appointment booking submission from the user.
+        /// </summary>
+        /// <param name="obj">An object containing doctor and appointment information.</param>
+        /// <returns>A redirect to the user appointments page if the appointment was successfully created, or the same view with validation errors.</returns>
         [HttpPost]
         public async Task<IActionResult> Appointment( DoctorAndAppointment obj )
         {   

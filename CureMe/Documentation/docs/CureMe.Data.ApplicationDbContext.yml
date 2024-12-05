@@ -20,14 +20,19 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApplicationDbContext
     path: ../Data/ApplicationDbContext.cs
-    startLine: 7
+    startLine: 11
   assemblies:
   - CureMe
   namespace: CureMe.Data
+  summary: >-
+    Represents the application's database context, inheriting from IdentityDbContext to handle user authentication.
+
+    Provides DbSet properties for interacting with application data related to doctors, appointments, and users.
+  example: []
   syntax:
     content: 'public class ApplicationDbContext : IdentityDbContext<IdentityUser>, IInfrastructure<IServiceProvider>, IDbContextDependencies, IDbSetCache, IDbContextPoolable, IResettableService, IDisposable, IAsyncDisposable'
     content.vb: Public Class ApplicationDbContext Inherits IdentityDbContext(Of IdentityUser) Implements IInfrastructure(Of IServiceProvider), IDbContextDependencies, IDbSetCache, IDbContextPoolable, IResettableService, IDisposable, IAsyncDisposable
@@ -125,19 +130,22 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Data/ApplicationDbContext.cs
-    startLine: 9
+    startLine: 17
   assemblies:
   - CureMe
   namespace: CureMe.Data
+  summary: Initializes a new instance of the <xref href="CureMe.Data.ApplicationDbContext" data-throw-if-not-resolved="false"></xref> class with the specified options.
+  example: []
   syntax:
     content: public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
     parameters:
     - id: options
       type: Microsoft.EntityFrameworkCore.DbContextOptions{CureMe.Data.ApplicationDbContext}
+      description: The options for configuring the database context.
     content.vb: Public Sub New(options As DbContextOptions(Of ApplicationDbContext))
   overload: CureMe.Data.ApplicationDbContext.#ctor*
   nameWithType.vb: ApplicationDbContext.New(DbContextOptions(Of ApplicationDbContext))
@@ -157,14 +165,16 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDetails
     path: ../Data/ApplicationDbContext.cs
-    startLine: 11
+    startLine: 22
   assemblies:
   - CureMe
   namespace: CureMe.Data
+  summary: Gets or sets the DbSet of doctor details.
+  example: []
   syntax:
     content: public DbSet<DoctorsDetails> DoctorsDetails { get; set; }
     parameters: []
@@ -186,14 +196,16 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Appointment
     path: ../Data/ApplicationDbContext.cs
-    startLine: 13
+    startLine: 27
   assemblies:
   - CureMe
   namespace: CureMe.Data
+  summary: Gets or sets the DbSet of appointments.
+  example: []
   syntax:
     content: public DbSet<Appointment> Appointment { get; set; }
     parameters: []
@@ -215,14 +227,16 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApplicationUsers
     path: ../Data/ApplicationDbContext.cs
-    startLine: 15
+    startLine: 32
   assemblies:
   - CureMe
   namespace: CureMe.Data
+  summary: Gets or sets the DbSet of application users.
+  example: []
   syntax:
     content: public DbSet<ApplicationUser> ApplicationUsers { get; set; }
     parameters: []
@@ -244,14 +258,16 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorVerificationMeetings
     path: ../Data/ApplicationDbContext.cs
-    startLine: 17
+    startLine: 37
   assemblies:
   - CureMe
   namespace: CureMe.Data
+  summary: Gets or sets the DbSet of doctor verification meetings.
+  example: []
   syntax:
     content: public DbSet<DoctorVerificationMeeting> DoctorVerificationMeetings { get; set; }
     parameters: []
@@ -3631,6 +3647,13 @@ references:
   - name: )
   - name: )
   - name: )
+- uid: CureMe.Data.ApplicationDbContext
+  commentId: T:CureMe.Data.ApplicationDbContext
+  parent: CureMe.Data
+  href: CureMe.Data.ApplicationDbContext.html
+  name: ApplicationDbContext
+  nameWithType: ApplicationDbContext
+  fullName: CureMe.Data.ApplicationDbContext
 - uid: CureMe.Data.ApplicationDbContext.#ctor*
   commentId: Overload:CureMe.Data.ApplicationDbContext.#ctor
   href: CureMe.Data.ApplicationDbContext.html#CureMe_Data_ApplicationDbContext__ctor_Microsoft_EntityFrameworkCore_DbContextOptions_CureMe_Data_ApplicationDbContext__

@@ -19,14 +19,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: HomeController
     path: ../Controllers/HomeController.cs
-    startLine: 10
+    startLine: 13
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Controller for handling the home page and interaction with ChatGPT for disease-related queries.
+  example: []
   syntax:
     content: 'public class HomeController : Controller, IActionFilter, IAsyncActionFilter, IFilterMetadata, IDisposable'
     content.vb: Public Class HomeController Inherits Controller Implements IActionFilter, IAsyncActionFilter, IFilterMetadata, IDisposable
@@ -256,25 +258,31 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/HomeController.cs
-    startLine: 17
+    startLine: 27
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Initializes a new instance of the <xref href="CureMe.Controllers.HomeController" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public HomeController(ILogger<HomeController> logger, IConfiguration configuration, UserManager<IdentityUser> userManager, HttpClient httpClient)
     parameters:
     - id: logger
       type: Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.HomeController}
+      description: The logger to be used in the controller.
     - id: configuration
       type: Microsoft.Extensions.Configuration.IConfiguration
+      description: The configuration for application settings.
     - id: userManager
       type: Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
+      description: The user manager for handling user-related tasks.
     - id: httpClient
       type: System.Net.Http.HttpClient
+      description: The HTTP client for making external API requests.
     content.vb: Public Sub New(logger As ILogger(Of HomeController), configuration As IConfiguration, userManager As UserManager(Of IdentityUser), httpClient As HttpClient)
   overload: CureMe.Controllers.HomeController.#ctor*
   nameWithType.vb: HomeController.New(ILogger(Of HomeController), IConfiguration, UserManager(Of IdentityUser), HttpClient)
@@ -294,18 +302,24 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Index
     path: ../Controllers/HomeController.cs
-    startLine: 27
+    startLine: 42
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: >-
+    The default action that returns the home page with disease information if the user is authenticated.
+
+    Redirects to the appropriate dashboard based on the user's role.
+  example: []
   syntax:
     content: public Task<IActionResult> Index()
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view displaying the home page or redirects to a dashboard based on user role.
     content.vb: Public Function Index() As Task(Of IActionResult)
   overload: CureMe.Controllers.HomeController.Index*
 - uid: CureMe.Controllers.HomeController.GetChatGptResponse(System.String)
@@ -322,14 +336,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: GetChatGptResponse
     path: ../Controllers/HomeController.cs
-    startLine: 57
+    startLine: 77
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Handles the submission of a chat prompt to get a response from ChatGPT.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -338,8 +354,10 @@ items:
     parameters:
     - id: prompt
       type: System.String
+      description: The query or issue the user wants to ask about.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view displaying the response from ChatGPT or an error message if the request fails.
     content.vb: >-
       <HttpPost>
 
@@ -366,21 +384,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: GetChatCompletionResponseAsync
     path: ../Controllers/HomeController.cs
-    startLine: 87
+    startLine: 111
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Makes a request to the ChatGPT API to get possible disease names, symptoms, home remedies, and the relevant medical category.
+  example: []
   syntax:
     content: public Task<DiseaseInfo> GetChatCompletionResponseAsync(string userMessage)
     parameters:
     - id: userMessage
       type: System.String
+      description: The user's input message about their health issue.
     return:
       type: System.Threading.Tasks.Task{CureMe.Models.DiseaseInfo}
+      description: A <xref href="CureMe.Models.DiseaseInfo" data-throw-if-not-resolved="false"></xref> object containing the information returned from the API.
     content.vb: Public Function GetChatCompletionResponseAsync(userMessage As String) As Task(Of DiseaseInfo)
   overload: CureMe.Controllers.HomeController.GetChatCompletionResponseAsync*
   nameWithType.vb: HomeController.GetChatCompletionResponseAsync(String)
@@ -10139,6 +10161,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   - name: )
+- uid: CureMe.Controllers.HomeController
+  commentId: T:CureMe.Controllers.HomeController
+  href: CureMe.Controllers.HomeController.html
+  name: HomeController
+  nameWithType: HomeController
+  fullName: CureMe.Controllers.HomeController
 - uid: CureMe.Controllers.HomeController.#ctor*
   commentId: Overload:CureMe.Controllers.HomeController.#ctor
   href: CureMe.Controllers.HomeController.html#CureMe_Controllers_HomeController__ctor_Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_HomeController__Microsoft_Extensions_Configuration_IConfiguration_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__System_Net_Http_HttpClient_
@@ -10559,6 +10587,12 @@ references:
   nameWithType.vb: String
   fullName.vb: String
   name.vb: String
+- uid: CureMe.Models.DiseaseInfo
+  commentId: T:CureMe.Models.DiseaseInfo
+  href: CureMe.Models.DiseaseInfo.html
+  name: DiseaseInfo
+  nameWithType: DiseaseInfo
+  fullName: CureMe.Models.DiseaseInfo
 - uid: CureMe.Controllers.HomeController.GetChatCompletionResponseAsync*
   commentId: Overload:CureMe.Controllers.HomeController.GetChatCompletionResponseAsync
   href: CureMe.Controllers.HomeController.html#CureMe_Controllers_HomeController_GetChatCompletionResponseAsync_System_String_

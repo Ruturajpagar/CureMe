@@ -24,14 +24,16 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDetails
     path: ../Models/DoctorsDetails.cs
-    startLine: 6
+    startLine: 9
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Represents the details of a doctor, including personal information, qualifications, location, specialization, and verification status.
+  example: []
   syntax:
     content: public class DoctorsDetails
     content.vb: Public Class DoctorsDetails
@@ -59,19 +61,22 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Id
     path: ../Models/DoctorsDetails.cs
-    startLine: 8
+    startLine: 15
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the unique identifier of the doctor.
+  example: []
   syntax:
     content: public int Id { get; set; }
     parameters: []
     return:
       type: System.Int32
+      description: The unique identifier for the doctor.
     content.vb: Public Property Id As Integer
   overload: CureMe.Models.DoctorsDetails.Id*
 - uid: CureMe.Models.DoctorsDetails.Name
@@ -88,14 +93,16 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Name
     path: ../Models/DoctorsDetails.cs
-    startLine: 10
+    startLine: 22
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the name of the doctor.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "Name is required.")]
@@ -106,6 +113,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The name of the doctor. The name cannot exceed 150 characters.
     content.vb: >-
       <Required(ErrorMessage:="Name is required.")>
 
@@ -113,6 +121,10 @@ items:
 
       Public Property Name As String
   overload: CureMe.Models.DoctorsDetails.Name*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: Thrown when the name exceeds 150 characters.
   attributes:
   - type: System.ComponentModel.DataAnnotations.RequiredAttribute
     ctor: System.ComponentModel.DataAnnotations.RequiredAttribute.#ctor
@@ -144,14 +156,16 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Email
     path: ../Models/DoctorsDetails.cs
-    startLine: 14
+    startLine: 30
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the email address of the doctor.
+  example: []
   syntax:
     content: >-
       [ValidateNever]
@@ -160,6 +174,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The email address of the doctor.
     content.vb: >-
       <ValidateNever>
 
@@ -183,14 +198,16 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Qualification
     path: ../Models/DoctorsDetails.cs
-    startLine: 17
+    startLine: 37
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the qualifications of the doctor.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "Qualification is required.")]
@@ -201,6 +218,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The qualifications of the doctor. The qualification cannot exceed 100 characters.
     content.vb: >-
       <Required(ErrorMessage:="Qualification is required.")>
 
@@ -239,14 +257,16 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ShortAddress
     path: ../Models/DoctorsDetails.cs
-    startLine: 21
+    startLine: 45
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the short address of the doctor's location.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "Address is required.")]
@@ -257,6 +277,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The short address of the doctor's location. The address cannot exceed 250 characters.
     content.vb: >-
       <Required(ErrorMessage:="Address is required.")>
 
@@ -295,14 +316,16 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: GeoLocation
     path: ../Models/DoctorsDetails.cs
-    startLine: 25
+    startLine: 53
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the geolocation of the doctor.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "GeoLocation is required.")]
@@ -311,6 +334,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The geolocation of the doctor in the format of latitude and longitude coordinates.
     content.vb: >-
       <Required(ErrorMessage:="GeoLocation is required.")>
 
@@ -338,14 +362,16 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Category
     path: ../Models/DoctorsDetails.cs
-    startLine: 28
+    startLine: 60
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the specialization category of the doctor.
+  example: []
   syntax:
     content: >-
       [Required(ErrorMessage = "Specialization category is required.")]
@@ -354,6 +380,7 @@ items:
     parameters: []
     return:
       type: System.String
+      description: The category or specialization of the doctor, such as cardiology, dermatology, etc.
     content.vb: >-
       <Required(ErrorMessage:="Specialization category is required.")>
 
@@ -381,19 +408,22 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Verified
     path: ../Models/DoctorsDetails.cs
-    startLine: 31
+    startLine: 67
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets a value indicating whether the doctor is verified.
+  example: []
   syntax:
     content: public bool Verified { get; set; }
     parameters: []
     return:
       type: System.Boolean
+      description: True if the doctor is verified; otherwise, false.
     content.vb: Public Property Verified As Boolean
   overload: CureMe.Models.DoctorsDetails.Verified*
 - uid: CureMe.Models.DoctorsDetails.Distance
@@ -410,19 +440,22 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Distance
     path: ../Models/DoctorsDetails.cs
-    startLine: 34
+    startLine: 74
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the distance between the user and the doctor.
+  example: []
   syntax:
     content: public double Distance { get; set; }
     parameters: []
     return:
       type: System.Double
+      description: The distance in kilometers between the user and the doctor. The default value is 0.
     content.vb: Public Property Distance As Double
   overload: CureMe.Models.DoctorsDetails.Distance*
 references:
@@ -702,6 +735,13 @@ references:
   nameWithType.vb: Integer
   fullName.vb: Integer
   name.vb: Integer
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
 - uid: CureMe.Models.DoctorsDetails.Name*
   commentId: Overload:CureMe.Models.DoctorsDetails.Name
   href: CureMe.Models.DoctorsDetails.html#CureMe_Models_DoctorsDetails_Name

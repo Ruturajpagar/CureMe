@@ -16,7 +16,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Lockout.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: LockoutModel
     path: ../Areas/Identity/Pages/Account/Lockout.cshtml.cs
@@ -188,7 +188,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Lockout.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGet
     path: ../Areas/Identity/Pages/Account/Lockout.cshtml.cs

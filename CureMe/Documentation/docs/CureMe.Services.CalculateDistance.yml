@@ -17,14 +17,16 @@ items:
   source:
     remote:
       path: CureMe/Services/CalculateDistance.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: CalculateDistance
     path: ../Services/CalculateDistance.cs
-    startLine: 2
+    startLine: 5
   assemblies:
   - CureMe
   namespace: CureMe.Services
+  summary: Provides methods for calculating geographical distance between two points using the Haversine formula.
+  example: []
   syntax:
     content: public class CalculateDistance
     content.vb: Public Class CalculateDistance
@@ -52,21 +54,25 @@ items:
   source:
     remote:
       path: CureMe/Services/CalculateDistance.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ToRadians
     path: ../Services/CalculateDistance.cs
-    startLine: 6
+    startLine: 17
   assemblies:
   - CureMe
   namespace: CureMe.Services
+  summary: Converts an angle in degrees to radians.
+  example: []
   syntax:
     content: public double ToRadians(double degrees)
     parameters:
     - id: degrees
       type: System.Double
+      description: The angle in degrees.
     return:
       type: System.Double
+      description: The angle in radians.
     content.vb: Public Function ToRadians(degrees As Double) As Double
   overload: CureMe.Services.CalculateDistance.ToRadians*
   nameWithType.vb: CalculateDistance.ToRadians(Double)
@@ -86,25 +92,34 @@ items:
   source:
     remote:
       path: CureMe/Services/CalculateDistance.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: CalculateGeoDistance
     path: ../Services/CalculateDistance.cs
-    startLine: 12
+    startLine: 30
   assemblies:
   - CureMe
   namespace: CureMe.Services
+  summary: >-
+    Calculates the geographical distance between the user's location and a doctor's location.
+
+    The distance is computed using the Haversine formula.
+  example: []
   syntax:
     content: public double CalculateGeoDistance(double userLat, double userLong, string doctorGeolocation)
     parameters:
     - id: userLat
       type: System.Double
+      description: The latitude of the user's location.
     - id: userLong
       type: System.Double
+      description: The longitude of the user's location.
     - id: doctorGeolocation
       type: System.String
+      description: A string representing the doctor's geolocation in the format "latitude,longitude".
     return:
       type: System.Double
+      description: The distance in kilometers between the user and the doctor, or <xref href="System.Double.MaxValue" data-throw-if-not-resolved="false"></xref> if the geolocation is invalid or missing.
     content.vb: Public Function CalculateGeoDistance(userLat As Double, userLong As Double, doctorGeolocation As String) As Double
   overload: CureMe.Services.CalculateDistance.CalculateGeoDistance*
   nameWithType.vb: CalculateDistance.CalculateGeoDistance(Double, Double, String)
@@ -387,6 +402,15 @@ references:
   nameWithType.vb: Double
   fullName.vb: Double
   name.vb: Double
+- uid: System.Double.MaxValue
+  commentId: F:System.Double.MaxValue
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double.maxvalue
+  name: MaxValue
+  nameWithType: double.MaxValue
+  fullName: double.MaxValue
+  nameWithType.vb: Double.MaxValue
+  fullName.vb: Double.MaxValue
 - uid: CureMe.Services.CalculateDistance.CalculateGeoDistance*
   commentId: Overload:CureMe.Services.CalculateDistance.CalculateGeoDistance
   href: CureMe.Services.CalculateDistance.html#CureMe_Services_CalculateDistance_CalculateGeoDistance_System_Double_System_Double_System_String_

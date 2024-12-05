@@ -9,6 +9,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
+    /// <summary>
+    /// Controller for managing the doctor's dashboard, including verification meeting scheduling.
+    /// It handles the doctor verification form and assigning of staff to the verification meeting
+    /// </summary>
     [Authorize(Roles = "Doctor")]
     public class DoctorsDashboardController: Controller
     {
@@ -17,6 +21,13 @@ namespace CureMe.Controllers
         private readonly IEmailSender _emailSender;
         private readonly ILogger<DoctorsDashboardController> _logger;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DoctorsDashboardController"/> class.
+        /// </summary>
+        /// <param name="context">The database context for accessing application data.</param>
+        /// <param name="userManager">The user manager for accessing user-related data.</param>
+        /// <param name="emailSender">The email sender for sending email notifications.</param>
+        /// <param name="logger">The logger for logging errors and actions.</param>
         public DoctorsDashboardController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender, ILogger<DoctorsDashboardController> logger)
         {
             _context = context;
@@ -25,6 +36,10 @@ namespace CureMe.Controllers
             _logger = logger;
         }
 
+        /// <summary>
+        /// Displays the doctor's dashboard, including the status of their verification request.
+        /// </summary>
+        /// <returns>A view displaying the doctor's dashboard with the verification status.</returns>
         public async Task<IActionResult> DoctorsDashboard()
         { 
             //get current doctor details and check if he is already verified or not to render respective view
@@ -46,6 +61,11 @@ namespace CureMe.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Selects the staff member with the least number of meetings for the doctor's verification meeting.
+        /// </summary>
+        /// <param name="doctorAndMeetingDetails">The doctor and meeting details for scheduling the meeting.</param>
+        /// <returns>A tuple containing the staff ID with the least meetings and a boolean indicating availability.</returns>
         public async Task<(string, bool)> SelectStaffWithLeastMeetings(DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
         {
             // get staff with least meetings and available time slot for doctor verification meeting
@@ -82,8 +102,11 @@ namespace CureMe.Controllers
             return (StaffIdWithLeastMeetings, NoStaffAvailable);
         }
 
-        // gets the current doctors email and set it to doctorAndMeetingDetails
-        // and returns doctorAndMeetingDetails with bool representing success of setting doctor email
+        /// <summary>
+        /// Sets the doctor's email in the provided doctor and meeting details.
+        /// </summary>
+        /// <param name="doctorAndMeetingDetails">The doctor and meeting details to be updated with the doctor's email.</param>
+        /// <returns>A tuple containing the updated doctor and meeting details and a boolean indicating success.</returns>
         public async Task<(DoctorDetailsAndMeetingDetails, bool)> SetDoctorsEmail (DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
         {
             try
@@ -102,6 +125,12 @@ namespace CureMe.Controllers
             }
         }
 
+        /// <summary>
+        /// Sends an email to the staff and doctor about a scheduled verification meeting.
+        /// </summary>
+        /// <param name="meeting">The verification meeting details.</param>
+        /// <param name="DoctorName">The name of the doctor requesting the verification meeting.</param>
+        /// <returns>A boolean indicating whether the email was successfully sent.</returns>
         public async Task<bool> sendEmailToStaffAndDoctor( DoctorVerificationMeeting meeting, string DoctorName )
         {
             // send email to staff about scheduled meeting with doctor
@@ -148,6 +177,11 @@ namespace CureMe.Controllers
             }
         }
 
+        /// <summary>
+        /// Handles the POST request for the doctor's dashboard, including scheduling a verification meeting.
+        /// </summary>
+        /// <param name="doctorAndMeetingDetails">The details of the doctor and verification meeting to be scheduled.</param>
+        /// <returns>A redirect to the doctor's dashboard or a view with error messages.</returns>
         [HttpPost]
         public async Task<IActionResult> DoctorsDashboard(DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
         {

@@ -18,14 +18,16 @@ items:
   source:
     remote:
       path: CureMe/Services/EmailSender.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: EmailSender
     path: ../Services/EmailSender.cs
-    startLine: 6
+    startLine: 9
   assemblies:
   - CureMe
   namespace: CureMe.Services
+  summary: Provides email sending functionality using SMTP through Gmail and MailKit.
+  example: []
   syntax:
     content: 'public class EmailSender : IEmailSender'
     content.vb: Public Class EmailSender Implements IEmailSender
@@ -55,14 +57,16 @@ items:
   source:
     remote:
       path: CureMe/Services/EmailSender.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Configuration
     path: ../Services/EmailSender.cs
-    startLine: 8
+    startLine: 14
   assemblies:
   - CureMe
   namespace: CureMe.Services
+  summary: Gets the configuration used to retrieve email credentials.
+  example: []
   syntax:
     content: public IConfiguration Configuration { get; }
     parameters: []
@@ -84,19 +88,22 @@ items:
   source:
     remote:
       path: CureMe/Services/EmailSender.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Services/EmailSender.cs
-    startLine: 10
+    startLine: 20
   assemblies:
   - CureMe
   namespace: CureMe.Services
+  summary: Initializes a new instance of the <xref href="CureMe.Services.EmailSender" data-throw-if-not-resolved="false"></xref> class with the specified configuration.
+  example: []
   syntax:
     content: public EmailSender(IConfiguration configuration)
     parameters:
     - id: configuration
       type: Microsoft.Extensions.Configuration.IConfiguration
+      description: The configuration containing email credentials.
     content.vb: Public Sub New(configuration As IConfiguration)
   overload: CureMe.Services.EmailSender.#ctor*
   nameWithType.vb: EmailSender.New(IConfiguration)
@@ -116,18 +123,21 @@ items:
   source:
     remote:
       path: CureMe/Services/EmailSender.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: SendEmailAsync
     path: ../Services/EmailSender.cs
-    startLine: 15
+    startLine: 37
   assemblies:
   - CureMe
   namespace: CureMe.Services
-  summary: >-
-    This API supports the ASP.NET Core Identity infrastructure and is not intended to be used as a general purpose
+  summary: Sends an email asynchronously using SMTP.
+  remarks: >-
+    The method connects to Gmail's SMTP server, authenticates using credentials from the configuration, 
 
-    email abstraction. It should be implemented by the application so the Identity infrastructure can send confirmation and apassword reset emails.
+    and sends the email. The server certificate validation is bypassed for security reasons during 
+
+    the connection. This is not recommended for production environments.
   example: []
   syntax:
     content: public Task SendEmailAsync(string email, string subject, string htmlMessage)
@@ -140,10 +150,10 @@ items:
       description: The subject of the email.
     - id: htmlMessage
       type: System.String
-      description: The body of the email which may contain HTML tags. Do not double encode this.
+      description: The HTML content of the email body.
     return:
       type: System.Threading.Tasks.Task
-      description: ''
+      description: A task representing the asynchronous email sending operation.
     content.vb: Public Function SendEmailAsync(email As String, subject As String, htmlMessage As String) As Task
   overload: CureMe.Services.EmailSender.SendEmailAsync*
   implements:
@@ -527,6 +537,12 @@ references:
     name: Configuration
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration
+- uid: CureMe.Services.EmailSender
+  commentId: T:CureMe.Services.EmailSender
+  href: CureMe.Services.EmailSender.html
+  name: EmailSender
+  nameWithType: EmailSender
+  fullName: CureMe.Services.EmailSender
 - uid: CureMe.Services.EmailSender.#ctor*
   commentId: Overload:CureMe.Services.EmailSender.#ctor
   href: CureMe.Services.EmailSender.html#CureMe_Services_EmailSender__ctor_Microsoft_Extensions_Configuration_IConfiguration_

@@ -17,14 +17,19 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorsListAndCategory.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsListAndCategory
     path: ../Models/ViewModels/DoctorsListAndCategory.cs
-    startLine: 2
+    startLine: 6
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: >-
+    Represents a view model containing a list of doctors and their associated categories.
+
+    This model is used to display the list of doctors along with the available specialization categories.
+  example: []
   syntax:
     content: public class DoctorsListAndCategory
     content.vb: Public Class DoctorsListAndCategory
@@ -52,19 +57,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorsListAndCategory.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDetails
     path: ../Models/ViewModels/DoctorsListAndCategory.cs
-    startLine: 4
+    startLine: 12
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the list of doctor details.
+  example: []
   syntax:
     content: public List<DoctorsDetails> DoctorsDetails { get; set; }
     parameters: []
     return:
       type: System.Collections.Generic.List{CureMe.Models.DoctorsDetails}
+      description: A list of <xref href="CureMe.Models.ViewModels.DoctorsListAndCategory.DoctorsDetails" data-throw-if-not-resolved="false"></xref> objects representing the details of each doctor.
     content.vb: Public Property DoctorsDetails As List(Of DoctorsDetails)
   overload: CureMe.Models.ViewModels.DoctorsListAndCategory.DoctorsDetails*
 - uid: CureMe.Models.ViewModels.DoctorsListAndCategory.Category
@@ -81,19 +89,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorsListAndCategory.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Category
     path: ../Models/ViewModels/DoctorsListAndCategory.cs
-    startLine: 6
+    startLine: 18
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the list of categories.
+  example: []
   syntax:
     content: public List<string> Category { get; set; }
     parameters: []
     return:
       type: System.Collections.Generic.List{System.String}
+      description: A list of strings representing different specialization categories available for doctors.
     content.vb: Public Property Category As List(Of String)
   overload: CureMe.Models.ViewModels.DoctorsListAndCategory.Category*
 references:
@@ -364,6 +375,12 @@ references:
   name: System
   nameWithType: System
   fullName: System
+- uid: CureMe.Models.ViewModels.DoctorsListAndCategory.DoctorsDetails
+  commentId: P:CureMe.Models.ViewModels.DoctorsListAndCategory.DoctorsDetails
+  href: CureMe.Models.ViewModels.DoctorsListAndCategory.html#CureMe_Models_ViewModels_DoctorsListAndCategory_DoctorsDetails
+  name: DoctorsDetails
+  nameWithType: DoctorsListAndCategory.DoctorsDetails
+  fullName: CureMe.Models.ViewModels.DoctorsListAndCategory.DoctorsDetails
 - uid: CureMe.Models.ViewModels.DoctorsListAndCategory.DoctorsDetails*
   commentId: Overload:CureMe.Models.ViewModels.DoctorsListAndCategory.DoctorsDetails
   href: CureMe.Models.ViewModels.DoctorsListAndCategory.html#CureMe_Models_ViewModels_DoctorsListAndCategory_DoctorsDetails

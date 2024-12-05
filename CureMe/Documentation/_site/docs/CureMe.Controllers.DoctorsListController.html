@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class DoctorsListController | CureMe Documentation ">
       
-      
+      <meta name="description" content="Controller for managing the doctor&#39;s list, including filtering doctors by category and location. It handles the display of doctors list to users with proper sortings base on categories and nearest locations">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/testing/apiSpec/new?filename=CureMe_Controllers_DoctorsListController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.DoctorsListController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/documentation/apiSpec/new?filename=CureMe_Controllers_DoctorsListController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.DoctorsListController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -85,7 +85,7 @@
 
 
   <h1 id="CureMe_Controllers_DoctorsListController" data-uid="CureMe.Controllers.DoctorsListController" class="text-break">
-Class DoctorsListController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/DoctorsListController.cs/#L10"><i class="bi bi-code-slash"></i></a>
+Class DoctorsListController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/DoctorsListController.cs/#L14"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +93,9 @@ Class DoctorsListController  <a class="header-action link-secondary" title="View
   <dl><dt>Assembly</dt><dd>CureMe.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Controller for managing the doctor's list, including filtering doctors by category and location.
+It handles the display of doctors list to users with proper sortings base on categories and nearest locations</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -749,10 +751,11 @@ public class DoctorsListController : Controller, IActionFilter, IAsyncActionFilt
 
   <h3 id="CureMe_Controllers_DoctorsListController__ctor_CureMe_Data_ApplicationDbContext_CureMe_Services_CalculateDistance_" data-uid="CureMe.Controllers.DoctorsListController.#ctor(CureMe.Data.ApplicationDbContext,CureMe.Services.CalculateDistance)">
   DoctorsListController(ApplicationDbContext, CalculateDistance)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/DoctorsListController.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/DoctorsListController.cs/#L25"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="CureMe.Controllers.DoctorsListController.html">DoctorsListController</a> class.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -762,9 +765,11 @@ public class DoctorsListController : Controller, IActionFilter, IAsyncActionFilt
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>context</code> <a class="xref" href="CureMe.Data.ApplicationDbContext.html">ApplicationDbContext</a></dt>
-    <dd></dd>
+    <dd><p>The database context for accessing doctor data.</p>
+</dd>
     <dt><code>calculateDistance</code> <a class="xref" href="CureMe.Services.CalculateDistance.html">CalculateDistance</a></dt>
-    <dd></dd>
+    <dd><p>The service for calculating the distance between locations.</p>
+</dd>
   </dl>
 
 
@@ -786,10 +791,11 @@ public class DoctorsListController : Controller, IActionFilter, IAsyncActionFilt
 
   <h3 id="CureMe_Controllers_DoctorsListController_DoctorDetails_System_Int32_" data-uid="CureMe.Controllers.DoctorsListController.DoctorDetails(System.Int32)">
   DoctorDetails(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/DoctorsListController.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/DoctorsListController.cs/#L121"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays the details of a specific doctor.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -799,13 +805,15 @@ public class DoctorsListController : Controller, IActionFilter, IAsyncActionFilt
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the doctor whose details are to be displayed.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view displaying the doctor's details.</p>
+</dd>
   </dl>
 
 
@@ -822,10 +830,11 @@ public class DoctorsListController : Controller, IActionFilter, IAsyncActionFilt
 
   <h3 id="CureMe_Controllers_DoctorsListController_DoctorsList_System_String_System_String_System_String_" data-uid="CureMe.Controllers.DoctorsListController.DoctorsList(System.String,System.String,System.String)">
   DoctorsList(string, string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/DoctorsListController.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/DoctorsListController.cs/#L38"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays a list of doctors based on selected categories or sorted by proximity to the provided location.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -835,17 +844,21 @@ public class DoctorsListController : Controller, IActionFilter, IAsyncActionFilt
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>categories</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>A comma-separated list of doctor categories to filter the results.</p>
+</dd>
     <dt><code>latitude</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The latitude of the patient's location to sort doctors by proximity.</p>
+</dd>
     <dt><code>longitude</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The longitude of the patient's location to sort doctors by proximity.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view displaying the filtered list of doctors.</p>
+</dd>
   </dl>
 
 
@@ -862,7 +875,7 @@ public class DoctorsListController : Controller, IActionFilter, IAsyncActionFilt
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/DoctorsListController.cs/#L10" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/DoctorsListController.cs/#L14" class="edit-link">Edit this page</a>
         </div>
 
 

@@ -18,14 +18,19 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AppointmentController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: AppointmentController
     path: ../Controllers/AppointmentController.cs
-    startLine: 11
+    startLine: 15
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: >-
+    Controller for managing appointment requests between users and doctors.
+
+    It handles the doctors appointment booking by the users
+  example: []
   syntax:
     content: 'public class AppointmentController : Controller, IActionFilter, IAsyncActionFilter, IFilterMetadata, IDisposable'
     content.vb: Public Class AppointmentController Inherits Controller Implements IActionFilter, IAsyncActionFilter, IFilterMetadata, IDisposable
@@ -255,23 +260,28 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AppointmentController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/AppointmentController.cs
-    startLine: 17
+    startLine: 27
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Initializes a new instance of the <xref href="CureMe.Controllers.AppointmentController" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public AppointmentController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
     parameters:
     - id: context
       type: CureMe.Data.ApplicationDbContext
+      description: The database context for accessing application data.
     - id: userManager
       type: Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
+      description: The user manager for accessing user-related data.
     - id: emailSender
       type: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+      description: The email sender for sending email notifications.
     content.vb: Public Sub New(context As ApplicationDbContext, userManager As UserManager(Of IdentityUser), emailSender As IEmailSender)
   overload: CureMe.Controllers.AppointmentController.#ctor*
   nameWithType.vb: AppointmentController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender)
@@ -291,21 +301,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AppointmentController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Appointment
     path: ../Controllers/AppointmentController.cs
-    startLine: 23
+    startLine: 39
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the appointment booking page for a specific doctor.
+  example: []
   syntax:
     content: public Task<IActionResult> Appointment(int doctorId)
     parameters:
     - id: doctorId
       type: System.Int32
+      description: The ID of the doctor the user is trying to book an appointment with.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view displaying the doctor details and an appointment form.
     content.vb: Public Function Appointment(doctorId As Integer) As Task(Of IActionResult)
   overload: CureMe.Controllers.AppointmentController.Appointment*
   nameWithType.vb: AppointmentController.Appointment(Integer)
@@ -325,14 +339,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AppointmentController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Appointment
     path: ../Controllers/AppointmentController.cs
-    startLine: 47
+    startLine: 68
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Handles the appointment booking submission from the user.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -341,8 +357,10 @@ items:
     parameters:
     - id: obj
       type: CureMe.Models.ViewModels.DoctorAndAppointment
+      description: An object containing doctor and appointment information.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A redirect to the user appointments page if the appointment was successfully created, or the same view with validation errors.
     content.vb: >-
       <HttpPost>
 
@@ -10105,6 +10123,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   - name: )
+- uid: CureMe.Controllers.AppointmentController
+  commentId: T:CureMe.Controllers.AppointmentController
+  href: CureMe.Controllers.AppointmentController.html
+  name: AppointmentController
+  nameWithType: AppointmentController
+  fullName: CureMe.Controllers.AppointmentController
 - uid: CureMe.Controllers.AppointmentController.#ctor*
   commentId: Overload:CureMe.Controllers.AppointmentController.#ctor
   href: CureMe.Controllers.AppointmentController.html#CureMe_Controllers_AppointmentController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_

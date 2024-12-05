@@ -21,14 +21,19 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDashboardController
     path: ../Controllers/DoctorsDashboardController.cs
-    startLine: 11
+    startLine: 15
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: >-
+    Controller for managing the doctor's dashboard, including verification meeting scheduling.
+
+    It handles the doctor verification form and assigning of staff to the verification meeting
+  example: []
   syntax:
     content: >-
       [Authorize(Roles = "Doctor")]
@@ -272,25 +277,31 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/DoctorsDashboardController.cs
-    startLine: 19
+    startLine: 30
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Initializes a new instance of the <xref href="CureMe.Controllers.DoctorsDashboardController" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public DoctorsDashboardController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender, ILogger<DoctorsDashboardController> logger)
     parameters:
     - id: context
       type: CureMe.Data.ApplicationDbContext
+      description: The database context for accessing application data.
     - id: userManager
       type: Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
+      description: The user manager for accessing user-related data.
     - id: emailSender
       type: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+      description: The email sender for sending email notifications.
     - id: logger
       type: Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.DoctorsDashboardController}
+      description: The logger for logging errors and actions.
     content.vb: Public Sub New(context As ApplicationDbContext, userManager As UserManager(Of IdentityUser), emailSender As IEmailSender, logger As ILogger(Of DoctorsDashboardController))
   overload: CureMe.Controllers.DoctorsDashboardController.#ctor*
   nameWithType.vb: DoctorsDashboardController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of DoctorsDashboardController))
@@ -310,18 +321,21 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDashboard
     path: ../Controllers/DoctorsDashboardController.cs
-    startLine: 27
+    startLine: 42
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the doctor's dashboard, including the status of their verification request.
+  example: []
   syntax:
     content: public Task<IActionResult> DoctorsDashboard()
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view displaying the doctor's dashboard with the verification status.
     content.vb: Public Function DoctorsDashboard() As Task(Of IActionResult)
   overload: CureMe.Controllers.DoctorsDashboardController.DoctorsDashboard*
 - uid: CureMe.Controllers.DoctorsDashboardController.SelectStaffWithLeastMeetings(CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails)
@@ -338,21 +352,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: SelectStaffWithLeastMeetings
     path: ../Controllers/DoctorsDashboardController.cs
-    startLine: 48
+    startLine: 68
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Selects the staff member with the least number of meetings for the doctor's verification meeting.
+  example: []
   syntax:
     content: public Task<(string, bool)> SelectStaffWithLeastMeetings(DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
     parameters:
     - id: doctorAndMeetingDetails
       type: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails
+      description: The doctor and meeting details for scheduling the meeting.
     return:
       type: System.Threading.Tasks.Task{System.ValueTuple{System.String,System.Boolean}}
+      description: A tuple containing the staff ID with the least meetings and a boolean indicating availability.
     content.vb: Public Function SelectStaffWithLeastMeetings(doctorAndMeetingDetails As DoctorDetailsAndMeetingDetails) As Task(Of (String, Boolean))
   overload: CureMe.Controllers.DoctorsDashboardController.SelectStaffWithLeastMeetings*
 - uid: CureMe.Controllers.DoctorsDashboardController.SetDoctorsEmail(CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails)
@@ -369,21 +387,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: SetDoctorsEmail
     path: ../Controllers/DoctorsDashboardController.cs
-    startLine: 86
+    startLine: 109
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Sets the doctor's email in the provided doctor and meeting details.
+  example: []
   syntax:
     content: public Task<(DoctorDetailsAndMeetingDetails, bool)> SetDoctorsEmail(DoctorDetailsAndMeetingDetails doctorAndMeetingDetails)
     parameters:
     - id: doctorAndMeetingDetails
       type: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails
+      description: The doctor and meeting details to be updated with the doctor's email.
     return:
       type: System.Threading.Tasks.Task{System.ValueTuple{CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails,System.Boolean}}
+      description: A tuple containing the updated doctor and meeting details and a boolean indicating success.
     content.vb: Public Function SetDoctorsEmail(doctorAndMeetingDetails As DoctorDetailsAndMeetingDetails) As Task(Of (DoctorDetailsAndMeetingDetails, Boolean))
   overload: CureMe.Controllers.DoctorsDashboardController.SetDoctorsEmail*
 - uid: CureMe.Controllers.DoctorsDashboardController.sendEmailToStaffAndDoctor(CureMe.Models.DoctorVerificationMeeting,System.String)
@@ -400,23 +422,28 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: sendEmailToStaffAndDoctor
     path: ../Controllers/DoctorsDashboardController.cs
-    startLine: 104
+    startLine: 133
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Sends an email to the staff and doctor about a scheduled verification meeting.
+  example: []
   syntax:
     content: public Task<bool> sendEmailToStaffAndDoctor(DoctorVerificationMeeting meeting, string DoctorName)
     parameters:
     - id: meeting
       type: CureMe.Models.DoctorVerificationMeeting
+      description: The verification meeting details.
     - id: DoctorName
       type: System.String
+      description: The name of the doctor requesting the verification meeting.
     return:
       type: System.Threading.Tasks.Task{System.Boolean}
+      description: A boolean indicating whether the email was successfully sent.
     content.vb: Public Function sendEmailToStaffAndDoctor(meeting As DoctorVerificationMeeting, DoctorName As String) As Task(Of Boolean)
   overload: CureMe.Controllers.DoctorsDashboardController.sendEmailToStaffAndDoctor*
   nameWithType.vb: DoctorsDashboardController.sendEmailToStaffAndDoctor(DoctorVerificationMeeting, String)
@@ -436,14 +463,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDashboard
     path: ../Controllers/DoctorsDashboardController.cs
-    startLine: 150
+    startLine: 184
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Handles the POST request for the doctor's dashboard, including scheduling a verification meeting.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -452,8 +481,10 @@ items:
     parameters:
     - id: doctorAndMeetingDetails
       type: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails
+      description: The details of the doctor and verification meeting to be scheduled.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A redirect to the doctor's dashboard or a view with error messages.
     content.vb: >-
       <HttpPost>
 
@@ -10216,6 +10247,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   - name: )
+- uid: CureMe.Controllers.DoctorsDashboardController
+  commentId: T:CureMe.Controllers.DoctorsDashboardController
+  href: CureMe.Controllers.DoctorsDashboardController.html
+  name: DoctorsDashboardController
+  nameWithType: DoctorsDashboardController
+  fullName: CureMe.Controllers.DoctorsDashboardController
 - uid: CureMe.Controllers.DoctorsDashboardController.#ctor*
   commentId: Overload:CureMe.Controllers.DoctorsDashboardController.#ctor
   href: CureMe.Controllers.DoctorsDashboardController.html#CureMe_Controllers_DoctorsDashboardController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_DoctorsDashboardController__

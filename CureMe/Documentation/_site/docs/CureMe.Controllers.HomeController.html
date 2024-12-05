@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class HomeController | CureMe Documentation ">
       
-      
+      <meta name="description" content="Controller for handling the home page and interaction with ChatGPT for disease-related queries.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/testing/apiSpec/new?filename=CureMe_Controllers_HomeController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.HomeController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/documentation/apiSpec/new?filename=CureMe_Controllers_HomeController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.HomeController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -85,7 +85,7 @@
 
 
   <h1 id="CureMe_Controllers_HomeController" data-uid="CureMe.Controllers.HomeController" class="text-break">
-Class HomeController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/HomeController.cs/#L11"><i class="bi bi-code-slash"></i></a>
+Class HomeController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/HomeController.cs/#L14"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +93,8 @@ Class HomeController  <a class="header-action link-secondary" title="View source
   <dl><dt>Assembly</dt><dd>CureMe.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Controller for handling the home page and interaction with ChatGPT for disease-related queries.</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -748,10 +749,11 @@ Class HomeController  <a class="header-action link-secondary" title="View source
 
   <h3 id="CureMe_Controllers_HomeController__ctor_Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_HomeController__Microsoft_Extensions_Configuration_IConfiguration_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__System_Net_Http_HttpClient_" data-uid="CureMe.Controllers.HomeController.#ctor(Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.HomeController},Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},System.Net.Http.HttpClient)">
   HomeController(ILogger&lt;HomeController&gt;, IConfiguration, UserManager&lt;IdentityUser&gt;, HttpClient)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/HomeController.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/HomeController.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="CureMe.Controllers.HomeController.html">HomeController</a> class.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -761,13 +763,17 @@ Class HomeController  <a class="header-action link-secondary" title="View source
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>logger</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1">ILogger</a>&lt;<a class="xref" href="CureMe.Controllers.HomeController.html">HomeController</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>The logger to be used in the controller.</p>
+</dd>
     <dt><code>configuration</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration">IConfiguration</a></dt>
-    <dd></dd>
+    <dd><p>The configuration for application settings.</p>
+</dd>
     <dt><code>userManager</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1">UserManager</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser">IdentityUser</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>The user manager for handling user-related tasks.</p>
+</dd>
     <dt><code>httpClient</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.httpclient">HttpClient</a></dt>
-    <dd></dd>
+    <dd><p>The HTTP client for making external API requests.</p>
+</dd>
   </dl>
 
 
@@ -789,10 +795,11 @@ Class HomeController  <a class="header-action link-secondary" title="View source
 
   <h3 id="CureMe_Controllers_HomeController_GetChatCompletionResponseAsync_System_String_" data-uid="CureMe.Controllers.HomeController.GetChatCompletionResponseAsync(System.String)">
   GetChatCompletionResponseAsync(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/HomeController.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/HomeController.cs/#L112"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Makes a request to the ChatGPT API to get possible disease names, symptoms, home remedies, and the relevant medical category.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -802,13 +809,15 @@ Class HomeController  <a class="header-action link-secondary" title="View source
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>userMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The user's input message about their health issue.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="CureMe.Models.DiseaseInfo.html">DiseaseInfo</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A <a class="xref" href="CureMe.Models.DiseaseInfo.html">DiseaseInfo</a> object containing the information returned from the API.</p>
+</dd>
   </dl>
 
 
@@ -825,10 +834,11 @@ Class HomeController  <a class="header-action link-secondary" title="View source
 
   <h3 id="CureMe_Controllers_HomeController_GetChatGptResponse_System_String_" data-uid="CureMe.Controllers.HomeController.GetChatGptResponse(System.String)">
   GetChatGptResponse(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/HomeController.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/HomeController.cs/#L78"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Handles the submission of a chat prompt to get a response from ChatGPT.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -839,13 +849,15 @@ public Task&lt;IActionResult&gt; GetChatGptResponse(string prompt)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>prompt</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The query or issue the user wants to ask about.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view displaying the response from ChatGPT or an error message if the request fails.</p>
+</dd>
   </dl>
 
 
@@ -862,10 +874,12 @@ public Task&lt;IActionResult&gt; GetChatGptResponse(string prompt)</code></pre>
 
   <h3 id="CureMe_Controllers_HomeController_Index" data-uid="CureMe.Controllers.HomeController.Index">
   Index()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/HomeController.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/HomeController.cs/#L43"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>The default action that returns the home page with disease information if the user is authenticated.
+Redirects to the appropriate dashboard based on the user's role.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -876,7 +890,8 @@ public Task&lt;IActionResult&gt; GetChatGptResponse(string prompt)</code></pre>
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view displaying the home page or redirects to a dashboard based on user role.</p>
+</dd>
   </dl>
 
 
@@ -893,7 +908,7 @@ public Task&lt;IActionResult&gt; GetChatGptResponse(string prompt)</code></pre>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/HomeController.cs/#L11" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/HomeController.cs/#L14" class="edit-link">Edit this page</a>
         </div>
 
 

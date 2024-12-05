@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class StaffDashboardController | CureMe Documentation ">
       
-      
+      <meta name="description" content="Controller for managing the staff dashboard, doctor verifications, and communication with doctors. Only accessible to users with the &amp;quot;Staff&amp;quot; role.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/testing/apiSpec/new?filename=CureMe_Controllers_StaffDashboardController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.StaffDashboardController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/documentation/apiSpec/new?filename=CureMe_Controllers_StaffDashboardController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.StaffDashboardController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -85,7 +85,7 @@
 
 
   <h1 id="CureMe_Controllers_StaffDashboardController" data-uid="CureMe.Controllers.StaffDashboardController" class="text-break">
-Class StaffDashboardController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L11"><i class="bi bi-code-slash"></i></a>
+Class StaffDashboardController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L15"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +93,9 @@ Class StaffDashboardController  <a class="header-action link-secondary" title="V
   <dl><dt>Assembly</dt><dd>CureMe.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Controller for managing the staff dashboard, doctor verifications, and communication with doctors.
+Only accessible to users with the &quot;Staff&quot; role.</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -749,10 +751,11 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
 
   <h3 id="CureMe_Controllers_StaffDashboardController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_StaffDashboardController__" data-uid="CureMe.Controllers.StaffDashboardController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.StaffDashboardController})">
   StaffDashboardController(ApplicationDbContext, IEmailSender, UserManager&lt;IdentityUser&gt;, ILogger&lt;StaffDashboardController&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L30"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="CureMe.Controllers.StaffDashboardController.html">StaffDashboardController</a> class.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -762,13 +765,17 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>context</code> <a class="xref" href="CureMe.Data.ApplicationDbContext.html">ApplicationDbContext</a></dt>
-    <dd></dd>
+    <dd><p>The application database context used to access data.</p>
+</dd>
     <dt><code>emailSender</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender">IEmailSender</a></dt>
-    <dd></dd>
+    <dd><p>The email sender service used to send emails.</p>
+</dd>
     <dt><code>userManager</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1">UserManager</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser">IdentityUser</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>The user manager to interact with user-related data.</p>
+</dd>
     <dt><code>logger</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1">ILogger</a>&lt;<a class="xref" href="CureMe.Controllers.StaffDashboardController.html">StaffDashboardController</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>The logger service to log errors or information.</p>
+</dd>
   </dl>
 
 
@@ -790,10 +797,11 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
 
   <h3 id="CureMe_Controllers_StaffDashboardController_GetDoctorById_System_Int32_" data-uid="CureMe.Controllers.StaffDashboardController.GetDoctorById(System.Int32)">
   GetDoctorById(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L108"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Retrieves a doctor by their ID.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -803,13 +811,15 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>doctorId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the doctor to retrieve.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="CureMe.Models.DoctorsDetails.html">DoctorsDetails</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A task that represents the asynchronous operation, containing the doctor details.</p>
+</dd>
   </dl>
 
 
@@ -826,10 +836,11 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
 
   <h3 id="CureMe_Controllers_StaffDashboardController_MyAssignedDoctors" data-uid="CureMe.Controllers.StaffDashboardController.MyAssignedDoctors">
   MyAssignedDoctors()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L53"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Retrieves a list of doctor verification meetings assigned to the current staff user.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -840,7 +851,8 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view containing the list of doctors that the staff member is assigned to.</p>
+</dd>
   </dl>
 
 
@@ -857,10 +869,11 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
 
   <h3 id="CureMe_Controllers_StaffDashboardController_RemoveDoctor_System_Int32_System_String_" data-uid="CureMe.Controllers.StaffDashboardController.RemoveDoctor(System.Int32,System.String)">
   RemoveDoctor(int, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L156"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L205"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays the details of a doctor to be removed.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -870,15 +883,18 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>doctorId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the doctor to remove.</p>
+</dd>
     <dt><code>origin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The origin page that initiated the request for removal.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view containing the details of the doctor to remove.</p>
+</dd>
   </dl>
 
 
@@ -895,10 +911,11 @@ public class StaffDashboardController : Controller, IActionFilter, IAsyncActionF
 
   <h3 id="CureMe_Controllers_StaffDashboardController_RemoveDoctorPost_System_Int32_" data-uid="CureMe.Controllers.StaffDashboardController.RemoveDoctorPost(System.Int32)">
   RemoveDoctorPost(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L219"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Removes a doctor from the system and redirects to the origin page.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -910,13 +927,15 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>doctorId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the doctor to remove.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A redirect to the origin page after the doctor is removed.</p>
+</dd>
   </dl>
 
 
@@ -933,10 +952,11 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
 
   <h3 id="CureMe_Controllers_StaffDashboardController_SendEmailToDoctor_CureMe_Models_DoctorsDetails_" data-uid="CureMe.Controllers.StaffDashboardController.SendEmailToDoctor(CureMe.Models.DoctorsDetails)">
   SendEmailToDoctor(DoctorsDetails)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L131"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Sends a congratulatory email to a doctor after verification.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -946,13 +966,15 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>doctor</code> <a class="xref" href="CureMe.Models.DoctorsDetails.html">DoctorsDetails</a></dt>
-    <dd></dd>
+    <dd><p>The doctor to whom the email will be sent.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
-    <dd></dd>
+    <dd><p>A task representing the asynchronous operation of sending the email.</p>
+</dd>
   </dl>
 
 
@@ -969,10 +991,11 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
 
   <h3 id="CureMe_Controllers_StaffDashboardController_StaffDashBoard" data-uid="CureMe.Controllers.StaffDashboardController.StaffDashBoard">
   StaffDashBoard()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L42"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays the staff dashboard with a list of all doctors ordered by their verification status.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -983,7 +1006,8 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.actionresult">ActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view containing the list of doctors.</p>
+</dd>
   </dl>
 
 
@@ -1000,10 +1024,11 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
 
   <h3 id="CureMe_Controllers_StaffDashboardController_UpdateDoctor_CureMe_Models_DoctorsDetails_" data-uid="CureMe.Controllers.StaffDashboardController.UpdateDoctor(CureMe.Models.DoctorsDetails)">
   UpdateDoctor(DoctorsDetails)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L118"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Updates the details of a doctor in the database.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -1013,13 +1038,15 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>doctor</code> <a class="xref" href="CureMe.Models.DoctorsDetails.html">DoctorsDetails</a></dt>
-    <dd></dd>
+    <dd><p>The doctor details to update.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A task that represents the asynchronous operation, containing the result of the update.</p>
+</dd>
   </dl>
 
 
@@ -1036,10 +1063,11 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
 
   <h3 id="CureMe_Controllers_StaffDashboardController_VerifyDoctor_System_Int32_System_String_" data-uid="CureMe.Controllers.StaffDashboardController.VerifyDoctor(System.Int32,System.String)">
   VerifyDoctor(int, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L94"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays the details of a specific doctor for verification.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -1049,15 +1077,18 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>doctorId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the doctor to verify.</p>
+</dd>
     <dt><code>origin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The origin page that initiated the request for verification.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view containing the details of the doctor to verify.</p>
+</dd>
   </dl>
 
 
@@ -1074,10 +1105,11 @@ public Task&lt;IActionResult&gt; RemoveDoctorPost(int doctorId)</code></pre>
 
   <h3 id="CureMe_Controllers_StaffDashboardController_VerifyDoctorPost_System_Int32_" data-uid="CureMe.Controllers.StaffDashboardController.VerifyDoctorPost(System.Int32)">
   VerifyDoctorPost(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L166"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Verifies a doctor's account and notifies them via email.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -1089,13 +1121,15 @@ public Task&lt;IActionResult&gt; VerifyDoctorPost(int id)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the doctor to verify.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A redirect to the origin page after the verification process is completed.</p>
+</dd>
   </dl>
 
 
@@ -1112,7 +1146,7 @@ public Task&lt;IActionResult&gt; VerifyDoctorPost(int id)</code></pre>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/StaffDashboardController.cs/#L11" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/StaffDashboardController.cs/#L15" class="edit-link">Edit this page</a>
         </div>
 
 

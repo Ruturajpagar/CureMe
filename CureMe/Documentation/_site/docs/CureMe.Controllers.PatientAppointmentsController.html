@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class PatientAppointmentsController | CureMe Documentation ">
       
-      
+      <meta name="description" content="Controller for managing patient appointments assigned to the doctor. Only accessible to users with the &amp;quot;Doctor&amp;quot; role.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/testing/apiSpec/new?filename=CureMe_Controllers_PatientAppointmentsController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.PatientAppointmentsController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Ruturajpagar/CureMe/new/documentation/apiSpec/new?filename=CureMe_Controllers_PatientAppointmentsController.md&amp;value=---%0Auid%3A%20CureMe.Controllers.PatientAppointmentsController%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -85,7 +85,7 @@
 
 
   <h1 id="CureMe_Controllers_PatientAppointmentsController" data-uid="CureMe.Controllers.PatientAppointmentsController" class="text-break">
-Class PatientAppointmentsController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/PatientAppointmentsController.cs/#L11"><i class="bi bi-code-slash"></i></a>
+Class PatientAppointmentsController  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/PatientAppointmentsController.cs/#L15"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +93,9 @@ Class PatientAppointmentsController  <a class="header-action link-secondary" tit
   <dl><dt>Assembly</dt><dd>CureMe.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Controller for managing patient appointments assigned to the doctor.
+Only accessible to users with the &quot;Doctor&quot; role.</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -749,10 +751,11 @@ public class PatientAppointmentsController : Controller, IActionFilter, IAsyncAc
 
   <h3 id="CureMe_Controllers_PatientAppointmentsController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_" data-uid="CureMe.Controllers.PatientAppointmentsController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)">
   PatientAppointmentsController(ApplicationDbContext, UserManager&lt;IdentityUser&gt;, IEmailSender)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/PatientAppointmentsController.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/PatientAppointmentsController.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="CureMe.Controllers.PatientAppointmentsController.html">PatientAppointmentsController</a> class.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -762,11 +765,14 @@ public class PatientAppointmentsController : Controller, IActionFilter, IAsyncAc
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>context</code> <a class="xref" href="CureMe.Data.ApplicationDbContext.html">ApplicationDbContext</a></dt>
-    <dd></dd>
+    <dd><p>The application database context used to access data.</p>
+</dd>
     <dt><code>userManager</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.usermanager-1">UserManager</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser">IdentityUser</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>The user manager to interact with user-related data.</p>
+</dd>
     <dt><code>emailSender</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.ui.services.iemailsender">IEmailSender</a></dt>
-    <dd></dd>
+    <dd><p>The email sender service used to send emails.</p>
+</dd>
   </dl>
 
 
@@ -788,10 +794,11 @@ public class PatientAppointmentsController : Controller, IActionFilter, IAsyncAc
 
   <h3 id="CureMe_Controllers_PatientAppointmentsController_ApproveAppointment_System_Int32_" data-uid="CureMe.Controllers.PatientAppointmentsController.ApproveAppointment(System.Int32)">
   ApproveAppointment(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/PatientAppointmentsController.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/PatientAppointmentsController.cs/#L55"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays the details of a specific appointment for approval.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -801,13 +808,15 @@ public class PatientAppointmentsController : Controller, IActionFilter, IAsyncAc
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>Id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the appointment to be approved.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view containing the details of the specified appointment.</p>
+</dd>
   </dl>
 
 
@@ -824,10 +833,11 @@ public class PatientAppointmentsController : Controller, IActionFilter, IAsyncAc
 
   <h3 id="CureMe_Controllers_PatientAppointmentsController_ApproveAppointmentUpdate_System_Int32_" data-uid="CureMe.Controllers.PatientAppointmentsController.ApproveAppointmentUpdate(System.Int32)">
   ApproveAppointmentUpdate(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/PatientAppointmentsController.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/PatientAppointmentsController.cs/#L67"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Approves a patient appointment and sends an email notification to the patient.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -839,13 +849,15 @@ public Task&lt;IActionResult&gt; ApproveAppointmentUpdate(int Id)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>Id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the appointment to approve.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A redirect to the list of patient appointments after the approval.</p>
+</dd>
   </dl>
 
 
@@ -862,10 +874,11 @@ public Task&lt;IActionResult&gt; ApproveAppointmentUpdate(int Id)</code></pre>
 
   <h3 id="CureMe_Controllers_PatientAppointmentsController_DeleteAppointment_System_Int32_" data-uid="CureMe.Controllers.PatientAppointmentsController.DeleteAppointment(System.Int32)">
   DeleteAppointment(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/PatientAppointmentsController.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/PatientAppointmentsController.cs/#L112"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Displays the details of a specific appointment to be deleted.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -875,13 +888,15 @@ public Task&lt;IActionResult&gt; ApproveAppointmentUpdate(int Id)</code></pre>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>appointmentId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the appointment to be deleted.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view containing the details of the specified appointment.</p>
+</dd>
   </dl>
 
 
@@ -898,10 +913,11 @@ public Task&lt;IActionResult&gt; ApproveAppointmentUpdate(int Id)</code></pre>
 
   <h3 id="CureMe_Controllers_PatientAppointmentsController_DeleteAppointmentConfirmation_System_Int32_" data-uid="CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32)">
   DeleteAppointmentConfirmation(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/PatientAppointmentsController.cs/#L93"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/PatientAppointmentsController.cs/#L124"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Deletes a patient appointment and sends an email notification about the appointment's disapproval.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -913,13 +929,15 @@ public Task&lt;IActionResult&gt; DeleteAppointmentConfirmation(int appointmentId
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>appointmentId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd></dd>
+    <dd><p>The ID of the appointment to delete.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A redirect to the list of patient appointments after the deletion.</p>
+</dd>
   </dl>
 
 
@@ -936,10 +954,11 @@ public Task&lt;IActionResult&gt; DeleteAppointmentConfirmation(int appointmentId
 
   <h3 id="CureMe_Controllers_PatientAppointmentsController_PatientAppointmentsList" data-uid="CureMe.Controllers.PatientAppointmentsController.PatientAppointmentsList">
   PatientAppointmentsList()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/PatientAppointmentsController.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/PatientAppointmentsController.cs/#L39"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Retrieves a list of all patient appointments assigned to the current doctor.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -950,7 +969,8 @@ public Task&lt;IActionResult&gt; DeleteAppointmentConfirmation(int appointmentId
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.iactionresult">IActionResult</a>&gt;</dt>
-    <dd></dd>
+    <dd><p>A view containing the list of patient appointments for the doctor.</p>
+</dd>
   </dl>
 
 
@@ -967,7 +987,7 @@ public Task&lt;IActionResult&gt; DeleteAppointmentConfirmation(int appointmentId
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Ruturajpagar/CureMe/blob/testing/CureMe/Controllers/PatientAppointmentsController.cs/#L11" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Ruturajpagar/CureMe/blob/documentation/CureMe/Controllers/PatientAppointmentsController.cs/#L15" class="edit-link">Edit this page</a>
         </div>
 
 

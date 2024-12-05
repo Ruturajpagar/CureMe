@@ -20,7 +20,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: LoginWithRecoveryCodeModel
     path: ../Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
@@ -177,7 +177,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
@@ -213,7 +213,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Input
     path: ../Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
@@ -257,7 +257,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ReturnUrl
     path: ../Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
@@ -291,7 +291,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetAsync
     path: ../Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
@@ -325,7 +325,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostAsync
     path: ../Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml.cs

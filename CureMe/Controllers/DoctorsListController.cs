@@ -7,18 +7,34 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CureMe.Controllers
 {
+    /// <summary>
+    /// Controller for managing the doctor's list, including filtering doctors by category and location.
+    /// It handles the display of doctors list to users with proper sortings base on categories and nearest locations
+    /// </summary>
     [Authorize(Roles = "Patient")]
     public class DoctorsListController: Controller
     {
         private readonly ApplicationDbContext _context;
         private readonly CalculateDistance _calculateDistance;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DoctorsListController"/> class.
+        /// </summary>
+        /// <param name="context">The database context for accessing doctor data.</param>
+        /// <param name="calculateDistance">The service for calculating the distance between locations.</param>
         public DoctorsListController(ApplicationDbContext context, CalculateDistance calculateDistance)
         {
             _context = context;
             _calculateDistance = calculateDistance;
         }
 
+        /// <summary>
+        /// Displays a list of doctors based on selected categories or sorted by proximity to the provided location.
+        /// </summary>
+        /// <param name="categories">A comma-separated list of doctor categories to filter the results.</param>
+        /// <param name="latitude">The latitude of the patient's location to sort doctors by proximity.</param>
+        /// <param name="longitude">The longitude of the patient's location to sort doctors by proximity.</param>
+        /// <returns>A view displaying the filtered list of doctors.</returns>
         public async Task<IActionResult> DoctorsList(string categories, string latitude, string longitude)
         {
             double lat = Convert.ToDouble(latitude);
@@ -97,6 +113,11 @@ namespace CureMe.Controllers
             return View(doctors);
         }
 
+        /// <summary>
+        /// Displays the details of a specific doctor.
+        /// </summary>
+        /// <param name="id">The ID of the doctor whose details are to be displayed.</param>
+        /// <returns>A view displaying the doctor's details.</returns>
         public async Task<IActionResult> DoctorDetails(int id) {
             var doctorsDetails = await _context.DoctorsDetails.FirstOrDefaultAsync(d => d.Id == id);
 

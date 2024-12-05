@@ -17,14 +17,19 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorDetailsAndMeetingDetails
     path: ../Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-    startLine: 2
+    startLine: 6
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: >-
+    Represents a view model containing detailed information about a doctor and their associated verification meeting.
+
+    This model is used to display both the doctor's details and the meeting details for verification.
+  example: []
   syntax:
     content: public class DoctorDetailsAndMeetingDetails
     content.vb: Public Class DoctorDetailsAndMeetingDetails
@@ -52,19 +57,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDetails
     path: ../Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-    startLine: 4
+    startLine: 12
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the details of the doctor.
+  example: []
   syntax:
     content: public DoctorsDetails DoctorsDetails { get; set; }
     parameters: []
     return:
       type: CureMe.Models.DoctorsDetails
+      description: The details of the doctor, including personal information and qualifications.
     content.vb: Public Property DoctorsDetails As DoctorsDetails
   overload: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails.DoctorsDetails*
 - uid: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails.DoctorVerificationMeeting
@@ -81,19 +89,22 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorVerificationMeeting
     path: ../Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-    startLine: 6
+    startLine: 18
   assemblies:
   - CureMe
   namespace: CureMe.Models.ViewModels
+  summary: Gets or sets the details of the doctor's verification meeting.
+  example: []
   syntax:
     content: public DoctorVerificationMeeting DoctorVerificationMeeting { get; set; }
     parameters: []
     return:
       type: CureMe.Models.DoctorVerificationMeeting
+      description: The verification meeting details, including the scheduled date and time for verification.
     content.vb: Public Property DoctorVerificationMeeting As DoctorVerificationMeeting
   overload: CureMe.Models.ViewModels.DoctorDetailsAndMeetingDetails.DoctorVerificationMeeting*
 references:

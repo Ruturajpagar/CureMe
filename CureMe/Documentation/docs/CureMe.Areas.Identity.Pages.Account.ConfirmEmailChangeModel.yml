@@ -18,7 +18,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ConfirmEmailChangeModel
     path: ../Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml.cs
@@ -175,7 +175,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml.cs
@@ -209,7 +209,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StatusMessage
     path: ../Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml.cs
@@ -253,7 +253,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetAsync
     path: ../Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml.cs

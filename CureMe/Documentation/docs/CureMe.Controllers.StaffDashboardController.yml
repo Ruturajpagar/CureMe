@@ -25,14 +25,19 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StaffDashboardController
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 10
+    startLine: 14
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: >-
+    Controller for managing the staff dashboard, doctor verifications, and communication with doctors.
+
+    Only accessible to users with the "Staff" role.
+  example: []
   syntax:
     content: >-
       [Authorize(Roles = "Staff")]
@@ -276,25 +281,31 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 18
+    startLine: 29
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Initializes a new instance of the <xref href="CureMe.Controllers.StaffDashboardController" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public StaffDashboardController(ApplicationDbContext context, IEmailSender emailSender, UserManager<IdentityUser> userManager, ILogger<StaffDashboardController> logger)
     parameters:
     - id: context
       type: CureMe.Data.ApplicationDbContext
+      description: The application database context used to access data.
     - id: emailSender
       type: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
+      description: The email sender service used to send emails.
     - id: userManager
       type: Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser}
+      description: The user manager to interact with user-related data.
     - id: logger
       type: Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.StaffDashboardController}
+      description: The logger service to log errors or information.
     content.vb: Public Sub New(context As ApplicationDbContext, emailSender As IEmailSender, userManager As UserManager(Of IdentityUser), logger As ILogger(Of StaffDashboardController))
   overload: CureMe.Controllers.StaffDashboardController.#ctor*
   nameWithType.vb: StaffDashboardController.New(ApplicationDbContext, IEmailSender, UserManager(Of IdentityUser), ILogger(Of StaffDashboardController))
@@ -314,18 +325,21 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StaffDashBoard
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 26
+    startLine: 41
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the staff dashboard with a list of all doctors ordered by their verification status.
+  example: []
   syntax:
     content: public Task<ActionResult> StaffDashBoard()
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.ActionResult}
+      description: A view containing the list of doctors.
     content.vb: Public Function StaffDashBoard() As Task(Of ActionResult)
   overload: CureMe.Controllers.StaffDashboardController.StaffDashBoard*
 - uid: CureMe.Controllers.StaffDashboardController.MyAssignedDoctors
@@ -342,18 +356,21 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: MyAssignedDoctors
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 34
+    startLine: 52
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Retrieves a list of doctor verification meetings assigned to the current staff user.
+  example: []
   syntax:
     content: public Task<IActionResult> MyAssignedDoctors()
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view containing the list of doctors that the staff member is assigned to.
     content.vb: Public Function MyAssignedDoctors() As Task(Of IActionResult)
   overload: CureMe.Controllers.StaffDashboardController.MyAssignedDoctors*
 - uid: CureMe.Controllers.StaffDashboardController.VerifyDoctor(System.Int32,System.String)
@@ -370,23 +387,28 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: VerifyDoctor
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 69
+    startLine: 93
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the details of a specific doctor for verification.
+  example: []
   syntax:
     content: public Task<IActionResult> VerifyDoctor(int doctorId, string origin)
     parameters:
     - id: doctorId
       type: System.Int32
+      description: The ID of the doctor to verify.
     - id: origin
       type: System.String
+      description: The origin page that initiated the request for verification.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view containing the details of the doctor to verify.
     content.vb: Public Function VerifyDoctor(doctorId As Integer, origin As String) As Task(Of IActionResult)
   overload: CureMe.Controllers.StaffDashboardController.VerifyDoctor*
   nameWithType.vb: StaffDashboardController.VerifyDoctor(Integer, String)
@@ -406,21 +428,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: GetDoctorById
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 78
+    startLine: 107
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Retrieves a doctor by their ID.
+  example: []
   syntax:
     content: public Task<DoctorsDetails?> GetDoctorById(int doctorId)
     parameters:
     - id: doctorId
       type: System.Int32
+      description: The ID of the doctor to retrieve.
     return:
       type: System.Threading.Tasks.Task{CureMe.Models.DoctorsDetails}
+      description: A task that represents the asynchronous operation, containing the doctor details.
     content.vb: Public Function GetDoctorById(doctorId As Integer) As Task(Of DoctorsDetails)
   overload: CureMe.Controllers.StaffDashboardController.GetDoctorById*
   nameWithType.vb: StaffDashboardController.GetDoctorById(Integer)
@@ -440,21 +466,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: UpdateDoctor
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 83
+    startLine: 117
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Updates the details of a doctor in the database.
+  example: []
   syntax:
     content: public Task<bool> UpdateDoctor(DoctorsDetails doctor)
     parameters:
     - id: doctor
       type: CureMe.Models.DoctorsDetails
+      description: The doctor details to update.
     return:
       type: System.Threading.Tasks.Task{System.Boolean}
+      description: A task that represents the asynchronous operation, containing the result of the update.
     content.vb: Public Function UpdateDoctor(doctor As DoctorsDetails) As Task(Of Boolean)
   overload: CureMe.Controllers.StaffDashboardController.UpdateDoctor*
 - uid: CureMe.Controllers.StaffDashboardController.SendEmailToDoctor(CureMe.Models.DoctorsDetails)
@@ -471,21 +501,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: SendEmailToDoctor
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 91
+    startLine: 130
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Sends a congratulatory email to a doctor after verification.
+  example: []
   syntax:
     content: public Task SendEmailToDoctor(DoctorsDetails doctor)
     parameters:
     - id: doctor
       type: CureMe.Models.DoctorsDetails
+      description: The doctor to whom the email will be sent.
     return:
       type: System.Threading.Tasks.Task
+      description: A task representing the asynchronous operation of sending the email.
     content.vb: Public Function SendEmailToDoctor(doctor As DoctorsDetails) As Task
   overload: CureMe.Controllers.StaffDashboardController.SendEmailToDoctor*
 - uid: CureMe.Controllers.StaffDashboardController.VerifyDoctorPost(System.Int32)
@@ -502,14 +536,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: VerifyDoctorPost
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 122
+    startLine: 165
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Verifies a doctor's account and notifies them via email.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -520,8 +556,10 @@ items:
     parameters:
     - id: id
       type: System.Int32
+      description: The ID of the doctor to verify.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A redirect to the origin page after the verification process is completed.
     content.vb: >-
       <HttpPost>
 
@@ -555,23 +593,28 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RemoveDoctor
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 155
+    startLine: 204
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the details of a doctor to be removed.
+  example: []
   syntax:
     content: public Task<IActionResult> RemoveDoctor(int doctorId, string origin)
     parameters:
     - id: doctorId
       type: System.Int32
+      description: The ID of the doctor to remove.
     - id: origin
       type: System.String
+      description: The origin page that initiated the request for removal.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view containing the details of the doctor to remove.
     content.vb: Public Function RemoveDoctor(doctorId As Integer, origin As String) As Task(Of IActionResult)
   overload: CureMe.Controllers.StaffDashboardController.RemoveDoctor*
   nameWithType.vb: StaffDashboardController.RemoveDoctor(Integer, String)
@@ -591,14 +634,16 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RemoveDoctorPost
     path: ../Controllers/StaffDashboardController.cs
-    startLine: 164
+    startLine: 218
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Removes a doctor from the system and redirects to the origin page.
+  example: []
   syntax:
     content: >-
       [HttpPost]
@@ -609,8 +654,10 @@ items:
     parameters:
     - id: doctorId
       type: System.Int32
+      description: The ID of the doctor to remove.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A redirect to the origin page after the doctor is removed.
     content.vb: >-
       <HttpPost>
 
@@ -10383,6 +10430,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   - name: )
+- uid: CureMe.Controllers.StaffDashboardController
+  commentId: T:CureMe.Controllers.StaffDashboardController
+  href: CureMe.Controllers.StaffDashboardController.html
+  name: StaffDashboardController
+  nameWithType: StaffDashboardController
+  fullName: CureMe.Controllers.StaffDashboardController
 - uid: CureMe.Controllers.StaffDashboardController.#ctor*
   commentId: Overload:CureMe.Controllers.StaffDashboardController.#ctor
   href: CureMe.Controllers.StaffDashboardController.html#CureMe_Controllers_StaffDashboardController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_StaffDashboardController__

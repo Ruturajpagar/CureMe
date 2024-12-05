@@ -19,14 +19,16 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DiseaseInfo
     path: ../Models/DiseaseInfo.cs
-    startLine: 2
+    startLine: 5
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Represents the information about a disease, including its possible names, symptoms, home remedies, and categories.
+  example: []
   syntax:
     content: public class DiseaseInfo
     content.vb: Public Class DiseaseInfo
@@ -54,19 +56,22 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PossibleDiseaseName
     path: ../Models/DiseaseInfo.cs
-    startLine: 4
+    startLine: 11
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the list of possible disease names.
+  example: []
   syntax:
     content: public List<string> PossibleDiseaseName { get; set; }
     parameters: []
     return:
       type: System.Collections.Generic.List{System.String}
+      description: A list of disease names that might be associated with the symptoms.
     content.vb: Public Property PossibleDiseaseName As List(Of String)
   overload: CureMe.Models.DiseaseInfo.PossibleDiseaseName*
 - uid: CureMe.Models.DiseaseInfo.Symptoms
@@ -83,19 +88,22 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Symptoms
     path: ../Models/DiseaseInfo.cs
-    startLine: 6
+    startLine: 17
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the list of symptoms associated with the disease.
+  example: []
   syntax:
     content: public List<string> Symptoms { get; set; }
     parameters: []
     return:
       type: System.Collections.Generic.List{System.String}
+      description: A list of symptoms that are typically observed for the disease.
     content.vb: Public Property Symptoms As List(Of String)
   overload: CureMe.Models.DiseaseInfo.Symptoms*
 - uid: CureMe.Models.DiseaseInfo.HomeRemedies
@@ -112,19 +120,22 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: HomeRemedies
     path: ../Models/DiseaseInfo.cs
-    startLine: 8
+    startLine: 23
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the list of home remedies for treating the disease.
+  example: []
   syntax:
     content: public List<string> HomeRemedies { get; set; }
     parameters: []
     return:
       type: System.Collections.Generic.List{System.String}
+      description: A list of home remedies that can help alleviate the symptoms or treat the disease.
     content.vb: Public Property HomeRemedies As List(Of String)
   overload: CureMe.Models.DiseaseInfo.HomeRemedies*
 - uid: CureMe.Models.DiseaseInfo.Category
@@ -141,19 +152,22 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Category
     path: ../Models/DiseaseInfo.cs
-    startLine: 10
+    startLine: 29
   assemblies:
   - CureMe
   namespace: CureMe.Models
+  summary: Gets or sets the list of categories that the disease falls under.
+  example: []
   syntax:
     content: public List<string> Category { get; set; }
     parameters: []
     return:
       type: System.Collections.Generic.List{System.String}
+      description: A list of categories such as 'General Practitioner', 'Neurologist', etc., that classify the disease.
     content.vb: Public Property Category As List(Of String)
   overload: CureMe.Models.DiseaseInfo.Category*
 references:

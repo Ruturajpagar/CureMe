@@ -18,14 +18,19 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsListController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsListController
     path: ../Controllers/DoctorsListController.cs
-    startLine: 9
+    startLine: 13
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: >-
+    Controller for managing the doctor's list, including filtering doctors by category and location.
+
+    It handles the display of doctors list to users with proper sortings base on categories and nearest locations
+  example: []
   syntax:
     content: >-
       [Authorize(Roles = "Patient")]
@@ -269,21 +274,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsListController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/DoctorsListController.cs
-    startLine: 15
+    startLine: 24
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Initializes a new instance of the <xref href="CureMe.Controllers.DoctorsListController" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public DoctorsListController(ApplicationDbContext context, CalculateDistance calculateDistance)
     parameters:
     - id: context
       type: CureMe.Data.ApplicationDbContext
+      description: The database context for accessing doctor data.
     - id: calculateDistance
       type: CureMe.Services.CalculateDistance
+      description: The service for calculating the distance between locations.
     content.vb: Public Sub New(context As ApplicationDbContext, calculateDistance As CalculateDistance)
   overload: CureMe.Controllers.DoctorsListController.#ctor*
   nameWithType.vb: DoctorsListController.New(ApplicationDbContext, CalculateDistance)
@@ -303,25 +312,31 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsListController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsList
     path: ../Controllers/DoctorsListController.cs
-    startLine: 21
+    startLine: 37
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays a list of doctors based on selected categories or sorted by proximity to the provided location.
+  example: []
   syntax:
     content: public Task<IActionResult> DoctorsList(string categories, string latitude, string longitude)
     parameters:
     - id: categories
       type: System.String
+      description: A comma-separated list of doctor categories to filter the results.
     - id: latitude
       type: System.String
+      description: The latitude of the patient's location to sort doctors by proximity.
     - id: longitude
       type: System.String
+      description: The longitude of the patient's location to sort doctors by proximity.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view displaying the filtered list of doctors.
     content.vb: Public Function DoctorsList(categories As String, latitude As String, longitude As String) As Task(Of IActionResult)
   overload: CureMe.Controllers.DoctorsListController.DoctorsList*
   nameWithType.vb: DoctorsListController.DoctorsList(String, String, String)
@@ -341,21 +356,25 @@ items:
   source:
     remote:
       path: CureMe/Controllers/DoctorsListController.cs
-      branch: testing
+      branch: documentation
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorDetails
     path: ../Controllers/DoctorsListController.cs
-    startLine: 99
+    startLine: 120
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
+  summary: Displays the details of a specific doctor.
+  example: []
   syntax:
     content: public Task<IActionResult> DoctorDetails(int id)
     parameters:
     - id: id
       type: System.Int32
+      description: The ID of the doctor whose details are to be displayed.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
+      description: A view displaying the doctor's details.
     content.vb: Public Function DoctorDetails(id As Integer) As Task(Of IActionResult)
   overload: CureMe.Controllers.DoctorsListController.DoctorDetails*
   nameWithType.vb: DoctorsListController.DoctorDetails(Integer)
@@ -10114,6 +10133,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   - name: )
+- uid: CureMe.Controllers.DoctorsListController
+  commentId: T:CureMe.Controllers.DoctorsListController
+  href: CureMe.Controllers.DoctorsListController.html
+  name: DoctorsListController
+  nameWithType: DoctorsListController
+  fullName: CureMe.Controllers.DoctorsListController
 - uid: CureMe.Controllers.DoctorsListController.#ctor*
   commentId: Overload:CureMe.Controllers.DoctorsListController.#ctor
   href: CureMe.Controllers.DoctorsListController.html#CureMe_Controllers_DoctorsListController__ctor_CureMe_Data_ApplicationDbContext_CureMe_Services_CalculateDistance_
