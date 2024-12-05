@@ -5,11 +5,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using CureMe.Controllers.Interfaces;
 
 namespace CureMe.Controllers
 {
-    public class AppointmentController: Controller, IAppointmentController
+    public class AppointmentController: Controller
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;

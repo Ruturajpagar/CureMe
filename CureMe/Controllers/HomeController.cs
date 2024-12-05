@@ -2,13 +2,12 @@ using CureMe.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
-using CureMe.Controllers.Interfaces;
 using System.Net.Http.Headers;
 using System.Text;
 
 namespace CureMe.Controllers
 {
-    public class HomeController : Controller, IHomeController
+    public class HomeController : Controller
     {
         private IConfiguration _configuration { get; }
         private readonly ILogger<HomeController> _logger;

@@ -5,12 +5,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using CureMe.Controllers.Interfaces;
 
 namespace CureMe.Controllers
 {
     [Authorize(Roles = "Staff")]
-    public class StaffDashboardController: Controller, IStaffDashboardController
+    public class StaffDashboardController: Controller
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
