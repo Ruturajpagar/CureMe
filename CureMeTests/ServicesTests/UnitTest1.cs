@@ -1,7 +1,6 @@
-using Xunit;
 using CureMe.Services;
 
-namespace CureMeTests
+namespace CureMeTests.ServicesTests
 {
     public class UnitTest1
     {
@@ -13,6 +12,8 @@ namespace CureMeTests
         [InlineData(double.MaxValue, double.MaxValue, null)]
         [InlineData(null, null, "12.12312321, 70.2133213")]
         [InlineData(17.1233, 0, "1.7976931348623157E+308, 70.2133213")]
+        [InlineData(-213.213, -231.0, "1.7976931348623157E+308, -70.2133213")]
+        [InlineData(-213.213, -231.0, "-1.7976931348623157E+308, -70.2133213")]
         public void CalculateGeoDistance_ValidAndInvalidInputs_ReturnsCorrectDistanceOrMaxValue(double userLat, double userLong, string doctorGeolocation)
         {
             //arrange

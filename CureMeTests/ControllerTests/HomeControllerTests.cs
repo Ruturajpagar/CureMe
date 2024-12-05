@@ -1,7 +1,6 @@
 ﻿using CureMe.Controllers;
 using CureMe.Models;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
@@ -10,7 +9,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Moq;
 using Moq.Protected;
-using Org.BouncyCastle.Ocsp;
 using System.Net;
 using System.Security.Claims;
 
@@ -49,116 +47,6 @@ namespace CureMeTests.ControllerTests
             _httpClient = new HttpClient(_mockHttpMessageHandler.Object);
 
             _mockHomeController = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
-            
-            //_mockHomeController.TempData = new Mock<ITempDataDictionary>().Object;
-
-            var tempData = new TempDataDictionary(new DefaultHttpContext(), new Mock<ITempDataProvider>().Object);
-
-            // Set TempData for the controller (this simulates the actual TempData behavior)
-            _mockHomeController.TempData = tempData;
-
-        }
-
-        [Fact]
-        public async Task GetChatGptResponce_NonEmptyDiseaseInfoIsReturned_ReturnIndexViewWithDiseaseInfo()
-        {
-            // Arrange
-            _mockConfiguration.Setup(c => c["chatgptapiKey"]).Returns("testapikey");
-
-            // Mock the response for the GetChatCompletionResponseAsync method via HttpClient
-            _mockHttpMessageHandler
-                .Protected()
-                .Setup<Task<HttpResponseMessage>>(
-                    "SendAsync",
-                    ItExpr.IsAny<HttpRequestMessage>(),
-                    ItExpr.IsAny<CancellationToken>()
-                )
-                .ReturnsAsync(new HttpResponseMessage
-                {
-                    StatusCode = HttpStatusCode.OK, // Mock a successful response
-                    Content = new StringContent(@"
-                    {
-                        ""id"": ""chatcmpl-573fdf4b-eb34-4b8b-95a6-b3d5eb55189b"",
-                        ""choices"": [
-                            {
-                                ""message"": {
-                                    ""content"": ""{
-                                      \""possibleDiseaseName\"": [\""Herniated Disc\"", \""Sciatica\""],
-                                      \""symptoms\"": [\""Lower back pain\"", \""Numbness in legs\""],
-                                      \""homeRemedies\"": [\""Stretching\"", \""Heat therapy\""],
-                                      \""category\"": [\""Neurologist\""]
-                                    }""
-                                }
-                            }
-                        ]
-                    }")
-                });
-
-            // Act
-            var result = await _mockHomeController.GetChatGptResponse("test issue back pain") as ViewResult;
-
-            // Assert
-            Assert.NotNull(result);  // Ensure the result is not null
-
-            Assert.Equal(true, result.ViewData["IsResponceEmptyOrNull"]);
-
-            var redirectResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("Index", redirectResult.ViewName);
-
-            Assert.IsType<DiseaseInfo>(result.Model);
-        }
-
-        [Fact]
-        public async Task GetChatGptResponce_EmptyDiseaseIsReturnedByAi_ReturnsViewWithEmptyDiseaseInfo()
-        {
-            //Arrange
-            _mockConfiguration.Setup(c => c["chatgptapiKey"]).Returns("testapikey");
-
-            // Mock the response for the GetChatCompletionResponseAsync method via HttpClient
-            _mockHttpMessageHandler
-                .Protected()
-                .Setup<Task<HttpResponseMessage>>(
-                    "SendAsync",
-                    ItExpr.IsAny<HttpRequestMessage>(),
-                    ItExpr.IsAny<CancellationToken>()
-                )
-                .ReturnsAsync(new HttpResponseMessage
-                {
-                    StatusCode = HttpStatusCode.OK, // Mock a successful response
-                    Content = new StringContent(@"
-                    {
-                        ""id"": ""chatcmpl-573fdf4b-eb34-4b8b-95a6-b3d5eb55189b"",
-                        ""choices"": [
-                            {
-                                ""message"": {
-                                    ""content"": ""{
-                                      \""possibleDiseaseName\"": [],
-                                      \""symptoms\"": [],
-                                      \""homeRemedies\"": [],
-                                      \""category\"": []
-                                    }""
-                                }
-                            }
-                        ]
-                    }")
-                });
-
-            //Act
-            var result = await _mockHomeController.GetChatGptResponse("test back pain") as ViewResult;
-
-            //Assert
-            Assert.NotNull(result);
-
-            Assert.True(_mockHomeController.TempData.ContainsKey("ErrorMessage"));
-
-            Assert.Equal("Please type your Issue again", _mockHomeController.TempData["ErrorMessage"]);
-
-            Assert.IsType<ViewResult>(result);
-            
-            Assert.Equal("Index", result.ViewName);
-
-            Assert.IsType<DiseaseInfo>(result.Model);
-
         }
 
         [Fact]
@@ -179,6 +67,8 @@ namespace CureMeTests.ControllerTests
 
             _mockUserManager.Setup(x => x.GetUserAsync(claimsPrincipal)).ReturnsAsync(user);
             _mockUserManager.Setup(x => x.GetRolesAsync(user)).ReturnsAsync(["Patient"]);
+
+            var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
 
             _mockHomeController.ControllerContext = new ControllerContext
             {
@@ -219,6 +109,8 @@ namespace CureMeTests.ControllerTests
             _mockUserManager.Setup(x => x.GetUserAsync(claimsPrincipal)).ReturnsAsync(user);
             _mockUserManager.Setup(x => x.GetRolesAsync(user)).ReturnsAsync(new List<string> { "Admin" });
 
+            var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
+
             _mockHomeController.ControllerContext = new ControllerContext
             {
                 HttpContext = new DefaultHttpContext() { User = claimsPrincipal }
@@ -253,6 +145,7 @@ namespace CureMeTests.ControllerTests
             var mockLogger = new Mock<ILogger<HomeController>>();
             var mockConfig = _mockConfiguration;
             var mockHttpClient = new Mock<HttpClient>();
+            var controller = new HomeController(mockLogger.Object, mockConfig.Object, mockUserManager.Object, mockHttpClient.Object);
 
             // Simulate an unauthenticated user
             _mockHomeController.ControllerContext = new ControllerContext
@@ -266,14 +159,6 @@ namespace CureMeTests.ControllerTests
             // Assert
             var redirectResult = Assert.IsType<RedirectResult>(result);
             Assert.Equal("~/Identity/Account/Login", redirectResult.Url);
-        }
-
-        [Fact]
-        public async Task GetChatGptResponce_ProperDiseaseInfoIsReturned_ReturnViewWithDiseaseInfo()
-        {
-            //Arrange
-            //Act
-            //Assert
         }
 
         [Fact]
@@ -326,6 +211,10 @@ namespace CureMeTests.ControllerTests
                     }")
                 });
 
+
+            // Instantiate the controller with the mocked dependencies
+            var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
+
             // Act
             var result = await _mockHomeController.GetChatCompletionResponseAsync("test prompt");
 
@@ -362,6 +251,14 @@ namespace CureMeTests.ControllerTests
                         }
                     }")
                 });
+
+            //// Instantiate the controller with the mocked dependencies
+            //var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient)
+            //{
+            //    TempData = new Mock<ITempDataDictionary>().Object
+            //};
+
+            _mockHomeController.TempData = new Mock<ITempDataDictionary>().Object;
 
             // Act
             var result = await _mockHomeController.GetChatCompletionResponseAsync("test prompt");

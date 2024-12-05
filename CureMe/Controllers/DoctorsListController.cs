@@ -31,7 +31,7 @@ namespace CureMe.Controllers
             {
                 if (string.IsNullOrEmpty(latitude) || string.IsNullOrEmpty(longitude))
                 {
-                    List<DoctorsDetails> doctorsDetails = await _context.DoctorsDetails
+                    IEnumerable<DoctorsDetails> doctorsDetails = await _context.DoctorsDetails
                         .Where(d => d.Verified == true)
                         .OrderBy(d => d.Name)
                         .ToListAsync();
@@ -39,7 +39,7 @@ namespace CureMe.Controllers
                     return View(doctorsDetails);
                 }
 
-                List<DoctorsDetails> doctorsSorted = await _context.DoctorsDetails
+                IEnumerable<DoctorsDetails> doctorsSorted = await _context.DoctorsDetails
                 .ToListAsync();
 
                 doctorsSorted = doctorsSorted
@@ -58,18 +58,17 @@ namespace CureMe.Controllers
                     .Where(d => d.Distance > -1 && d.Verified == true)
                     .OrderBy(d => d.Distance)
                     .ToList();
-
+                    // in above where remove distance > -1 as it will always be more than 0
+                    
                 return View(doctorsSorted);
-
-
             }
 
-            List<string> categoriesList = categories
+            IEnumerable<string> categoriesList = categories
             .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
             .Select(c => c.Trim())
             .ToList();
 
-            List<DoctorsDetails> doctors = await _context.DoctorsDetails
+            IEnumerable<DoctorsDetails> doctors = await _context.DoctorsDetails
                 .Where(d => categoriesList.Contains(d.Category) && d.Verified == true)
                 .OrderBy(d => d.Name)
                 .ToListAsync();

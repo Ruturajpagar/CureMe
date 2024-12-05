@@ -1,6 +1,5 @@
 ﻿using CureMe.Data;
 using CureMe.Models;
-using CureMe.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -21,12 +20,13 @@ namespace CureMe.Controllers
             _userManager = userManager;
         }
 
-        // get users appointments with doctors
+        // get current users appointments with doctors
         public async Task<IActionResult> UserAppointments() 
         {   
-            var userId = _userManager.GetUserId(User);
+            var user = await _userManager.GetUserAsync(User);
+            var userId = user?.Id;
 
-            List<Appointment> appointments = await _context.Appointment.Where(a => a.UserId == userId).ToListAsync();
+            IEnumerable<Appointment> appointments = await _context.Appointment.Where(a => a.UserId == userId).ToListAsync();
 
             return View(appointments);
         }
