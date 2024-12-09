@@ -47,7 +47,6 @@ namespace CureMeTests.IdentityTests
                 /* IAuthenticationSchemeProvider schemes */null,
                 /* IUserConfirmation<TUser> confirmation */null);
 
-
             // Mock the logger
             _mockLogger = new Mock<ILogger<LoginModel>>();
 
@@ -167,6 +166,5 @@ namespace CureMeTests.IdentityTests
             var redirectResult = Assert.IsType<RedirectToPageResult>(result);
             Assert.Equal("./LoginWith2fa", redirectResult.PageName);
         }
-
     }
 }

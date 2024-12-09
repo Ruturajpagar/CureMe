@@ -1,11 +1,18 @@
 ﻿using CureMe.Data;
 using CureMe.Models;
 using CureMe.Models.ViewModels;
+using CureMe.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
+using Newtonsoft.Json;
+using System.Net.Http.Headers;
+using System.Net.Http;
+using System.Text;
+using System.Configuration;
 
 namespace CureMe.Controllers
 {
@@ -20,6 +27,8 @@ namespace CureMe.Controllers
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IEmailSender _emailSender;
         private readonly ILogger<DoctorsDashboardController> _logger;
+        private IConfiguration _configuration { get; }
+        private readonly HttpClient _httpClient;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DoctorsDashboardController"/> class.
@@ -28,12 +37,14 @@ namespace CureMe.Controllers
         /// <param name="userManager">The user manager for accessing user-related data.</param>
         /// <param name="emailSender">The email sender for sending email notifications.</param>
         /// <param name="logger">The logger for logging errors and actions.</param>
-        public DoctorsDashboardController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender, ILogger<DoctorsDashboardController> logger)
+        public DoctorsDashboardController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender, ILogger<DoctorsDashboardController> logger, IConfiguration configuration, HttpClient httpClient)
         {
             _context = context;
             _userManager = userManager;
             _emailSender = emailSender;
             _logger = logger;
+            _configuration = configuration;
+            _httpClient = httpClient;
         }
 
         /// <summary>

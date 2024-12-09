@@ -25,6 +25,7 @@ namespace CureMeTests.ControllerTests
         private readonly Mock<IConfiguration> _mockConfiguration;
         private readonly Mock<EmailSender> _mockEmailSender;
         private readonly Mock<ILogger<DoctorsDashboardController>> _mockLogger;
+        private readonly Mock<HttpClient> _mockHttpClient;
 
         public DoctorDashboardControllerTests()
         {
@@ -49,23 +50,15 @@ namespace CureMeTests.ControllerTests
             
             _mockLogger = new Mock<ILogger<DoctorsDashboardController>>();
 
-            _mockController = new DoctorsDashboardController(_testContext, _mockUserManager.Object, _mockEmailSender.Object, _mockLogger.Object);
+            _mockHttpClient = new Mock<HttpClient>();
+            _mockController = new DoctorsDashboardController(_testContext, _mockUserManager.Object, _mockEmailSender.Object, _mockLogger.Object, _mockConfiguration.Object, _mockHttpClient.Object);
         }
 
         [Theory]
         [MemberData(nameof(DoctorVerificationMeetingsSampleData))]
         public async Task SelectStaffWithLeastMeetings_ForDifferentInputs_ReturnProperStaffId(List<DoctorVerificationMeeting> meetings)
         {
-            //Arrange
-            //var mockSet = new Mock<DbSet<DoctorVerificationMeeting>>();
-
-            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.Provider).Returns(meetings.AsQueryable().Provider);
-            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.Expression).Returns(meetings.AsQueryable().Expression);
-            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.ElementType).Returns(meetings.AsQueryable().ElementType);
-            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.GetEnumerator()).Returns(meetings.AsQueryable().GetEnumerator());
-
-            //_mockContext.Setup(x => x.DoctorVerificationMeetings).Returns(mockSet.Object);
-
+            
             _testContext.DoctorVerificationMeetings.RemoveRange(_testContext.DoctorVerificationMeetings);
             _testContext.SaveChanges();
 
