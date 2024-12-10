@@ -5,7 +5,7 @@ items:
   id: AdminController
   parent: CureMe.Controllers
   children:
-  - CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
+  - CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController})
   - CureMe.Controllers.AdminController.AdminDashboard
   - CureMe.Controllers.AdminController.ConfirmDeleteStaff(System.String)
   - CureMe.Controllers.AdminController.CreateStaff
@@ -21,7 +21,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: AdminController
     path: ../Controllers/AdminController.cs
@@ -263,32 +263,32 @@ items:
     - name: Roles
       type: System.String
       value: Admin
-- uid: CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
-  commentId: M:CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
-  id: '#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)'
+- uid: CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController})
+  commentId: M:CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController})
+  id: '#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController})'
   parent: CureMe.Controllers.AdminController
   langs:
   - csharp
   - vb
-  name: AdminController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender)
-  nameWithType: AdminController.AdminController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender)
-  fullName: CureMe.Controllers.AdminController.AdminController(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser>, Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
+  name: AdminController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender, ILogger<AdminController>)
+  nameWithType: AdminController.AdminController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender, ILogger<AdminController>)
+  fullName: CureMe.Controllers.AdminController.AdminController(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser>, Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Microsoft.Extensions.Logging.ILogger<CureMe.Controllers.AdminController>)
   type: Constructor
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/AdminController.cs
-    startLine: 27
+    startLine: 28
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
   summary: Initializes a new instance of the <xref href="CureMe.Controllers.AdminController" data-throw-if-not-resolved="false"></xref> class.
   example: []
   syntax:
-    content: public AdminController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
+    content: public AdminController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender, ILogger<AdminController> logger)
     parameters:
     - id: context
       type: CureMe.Data.ApplicationDbContext
@@ -299,11 +299,13 @@ items:
     - id: emailSender
       type: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
       description: The <xref href="Microsoft.AspNetCore.Identity.UI.Services.IEmailSender" data-throw-if-not-resolved="false"></xref> for sending emails.
-    content.vb: Public Sub New(context As ApplicationDbContext, userManager As UserManager(Of IdentityUser), emailSender As IEmailSender)
+    - id: logger
+      type: Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController}
+    content.vb: Public Sub New(context As ApplicationDbContext, userManager As UserManager(Of IdentityUser), emailSender As IEmailSender, logger As ILogger(Of AdminController))
   overload: CureMe.Controllers.AdminController.#ctor*
-  nameWithType.vb: AdminController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender)
-  fullName.vb: CureMe.Controllers.AdminController.New(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager(Of Microsoft.AspNetCore.Identity.IdentityUser), Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
-  name.vb: New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender)
+  nameWithType.vb: AdminController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of AdminController))
+  fullName.vb: CureMe.Controllers.AdminController.New(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager(Of Microsoft.AspNetCore.Identity.IdentityUser), Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Microsoft.Extensions.Logging.ILogger(Of CureMe.Controllers.AdminController))
+  name.vb: New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of AdminController))
 - uid: CureMe.Controllers.AdminController.AdminDashboard
   commentId: M:CureMe.Controllers.AdminController.AdminDashboard
   id: AdminDashboard
@@ -318,11 +320,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: AdminDashboard
     path: ../Controllers/AdminController.cs
-    startLine: 40
+    startLine: 42
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -349,11 +351,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: CreateStaff
     path: ../Controllers/AdminController.cs
-    startLine: 62
+    startLine: 64
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -380,11 +382,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: CreateStaff
     path: ../Controllers/AdminController.cs
-    startLine: 74
+    startLine: 76
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -425,11 +427,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DeleteStaff
     path: ../Controllers/AdminController.cs
-    startLine: 161
+    startLine: 163
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -463,11 +465,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/AdminController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ConfirmDeleteStaff
     path: ../Controllers/AdminController.cs
-    startLine: 175
+    startLine: 177
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -10310,7 +10312,7 @@ references:
   fullName: Microsoft.AspNetCore.Identity.UI.Services.IEmailSender
 - uid: CureMe.Controllers.AdminController.#ctor*
   commentId: Overload:CureMe.Controllers.AdminController.#ctor
-  href: CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_
+  href: CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_AdminController__
   name: AdminController
   nameWithType: AdminController.AdminController
   fullName: CureMe.Controllers.AdminController.AdminController
@@ -10351,6 +10353,39 @@ references:
     name: IdentityUser
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser
+  - name: )
+- uid: Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController}
+  commentId: T:Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController}
+  parent: Microsoft.Extensions.Logging
+  definition: Microsoft.Extensions.Logging.ILogger`1
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  name: ILogger<AdminController>
+  nameWithType: ILogger<AdminController>
+  fullName: Microsoft.Extensions.Logging.ILogger<CureMe.Controllers.AdminController>
+  nameWithType.vb: ILogger(Of AdminController)
+  fullName.vb: Microsoft.Extensions.Logging.ILogger(Of CureMe.Controllers.AdminController)
+  name.vb: ILogger(Of AdminController)
+  spec.csharp:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: <
+  - uid: CureMe.Controllers.AdminController
+    name: AdminController
+    href: CureMe.Controllers.AdminController.html
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CureMe.Controllers.AdminController
+    name: AdminController
+    href: CureMe.Controllers.AdminController.html
   - name: )
 - uid: CureMe.Data
   commentId: N:CureMe.Data
@@ -10468,6 +10503,71 @@ references:
     name: Identity
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity
+- uid: Microsoft.Extensions.Logging.ILogger`1
+  commentId: T:Microsoft.Extensions.Logging.ILogger`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  name: ILogger<TCategoryName>
+  nameWithType: ILogger<TCategoryName>
+  fullName: Microsoft.Extensions.Logging.ILogger<TCategoryName>
+  nameWithType.vb: ILogger(Of TCategoryName)
+  fullName.vb: Microsoft.Extensions.Logging.ILogger(Of TCategoryName)
+  name.vb: ILogger(Of TCategoryName)
+  spec.csharp:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: <
+  - name: TCategoryName
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TCategoryName
+  - name: )
+- uid: Microsoft.Extensions.Logging
+  commentId: N:Microsoft.Extensions.Logging
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.Extensions.Logging
+  nameWithType: Microsoft.Extensions.Logging
+  fullName: Microsoft.Extensions.Logging
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Logging
+    name: Logging
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Logging
+    name: Logging
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging
 - uid: System.Threading.Tasks.Task`1
   commentId: T:System.Threading.Tasks.Task`1
   isExternal: true

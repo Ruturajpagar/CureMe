@@ -2493,6 +2493,19 @@ references:
   isSpec: "True"
   fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.ExternalLogins
   nameWithType: RegisterModel.ExternalLogins
+- uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
+  name: GetEmailStore()
+  href: docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.html#CureMe_Areas_Identity_Pages_Account_RegisterModel_GetEmailStore
+  commentId: M:CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
+  fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore()
+  nameWithType: RegisterModel.GetEmailStore()
+- uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore*
+  name: GetEmailStore
+  href: docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.html#CureMe_Areas_Identity_Pages_Account_RegisterModel_GetEmailStore_
+  commentId: Overload:CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
+  isSpec: "True"
+  fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
+  nameWithType: RegisterModel.GetEmailStore
 - uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.Input
   name: Input
   href: docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.html#CureMe_Areas_Identity_Pages_Account_RegisterModel_Input
@@ -2564,6 +2577,19 @@ references:
   isSpec: "True"
   fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.InputModel.Password
   nameWithType: RegisterModel.InputModel.Password
+- uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
+  name: NotTesting()
+  href: docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.html#CureMe_Areas_Identity_Pages_Account_RegisterModel_NotTesting
+  commentId: M:CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
+  fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting()
+  nameWithType: RegisterModel.NotTesting()
+- uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting*
+  name: NotTesting
+  href: docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.html#CureMe_Areas_Identity_Pages_Account_RegisterModel_NotTesting_
+  commentId: Overload:CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
+  isSpec: "True"
+  fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
+  nameWithType: RegisterModel.NotTesting
 - uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.OnGetAsync(System.String)
   name: OnGetAsync(string)
   href: docs/CureMe.Areas.Identity.Pages.Account.RegisterModel.html#CureMe_Areas_Identity_Pages_Account_RegisterModel_OnGetAsync_System_String_
@@ -2893,15 +2919,15 @@ references:
   commentId: T:CureMe.Controllers.AdminController
   fullName: CureMe.Controllers.AdminController
   nameWithType: AdminController
-- uid: CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
-  name: AdminController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender)
-  href: docs/CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_
-  commentId: M:CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
-  name.vb: New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender)
-  fullName: CureMe.Controllers.AdminController.AdminController(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser>, Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
-  fullName.vb: CureMe.Controllers.AdminController.New(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager(Of Microsoft.AspNetCore.Identity.IdentityUser), Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
-  nameWithType: AdminController.AdminController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender)
-  nameWithType.vb: AdminController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender)
+- uid: CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController})
+  name: AdminController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender, ILogger<AdminController>)
+  href: docs/CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_AdminController__
+  commentId: M:CureMe.Controllers.AdminController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.AdminController})
+  name.vb: New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of AdminController))
+  fullName: CureMe.Controllers.AdminController.AdminController(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser>, Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Microsoft.Extensions.Logging.ILogger<CureMe.Controllers.AdminController>)
+  fullName.vb: CureMe.Controllers.AdminController.New(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager(Of Microsoft.AspNetCore.Identity.IdentityUser), Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Microsoft.Extensions.Logging.ILogger(Of CureMe.Controllers.AdminController))
+  nameWithType: AdminController.AdminController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender, ILogger<AdminController>)
+  nameWithType.vb: AdminController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of AdminController))
 - uid: CureMe.Controllers.AdminController.#ctor*
   name: AdminController
   href: docs/CureMe.Controllers.AdminController.html#CureMe_Controllers_AdminController__ctor_
@@ -3029,15 +3055,15 @@ references:
   commentId: T:CureMe.Controllers.DoctorsDashboardController
   fullName: CureMe.Controllers.DoctorsDashboardController
   nameWithType: DoctorsDashboardController
-- uid: CureMe.Controllers.DoctorsDashboardController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.DoctorsDashboardController})
-  name: DoctorsDashboardController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender, ILogger<DoctorsDashboardController>)
-  href: docs/CureMe.Controllers.DoctorsDashboardController.html#CureMe_Controllers_DoctorsDashboardController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_DoctorsDashboardController__
-  commentId: M:CureMe.Controllers.DoctorsDashboardController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.DoctorsDashboardController})
-  name.vb: New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of DoctorsDashboardController))
-  fullName: CureMe.Controllers.DoctorsDashboardController.DoctorsDashboardController(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser>, Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Microsoft.Extensions.Logging.ILogger<CureMe.Controllers.DoctorsDashboardController>)
-  fullName.vb: CureMe.Controllers.DoctorsDashboardController.New(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager(Of Microsoft.AspNetCore.Identity.IdentityUser), Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Microsoft.Extensions.Logging.ILogger(Of CureMe.Controllers.DoctorsDashboardController))
-  nameWithType: DoctorsDashboardController.DoctorsDashboardController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender, ILogger<DoctorsDashboardController>)
-  nameWithType.vb: DoctorsDashboardController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of DoctorsDashboardController))
+- uid: CureMe.Controllers.DoctorsDashboardController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.DoctorsDashboardController},Microsoft.Extensions.Configuration.IConfiguration,System.Net.Http.HttpClient)
+  name: DoctorsDashboardController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender, ILogger<DoctorsDashboardController>, IConfiguration, HttpClient)
+  href: docs/CureMe.Controllers.DoctorsDashboardController.html#CureMe_Controllers_DoctorsDashboardController__ctor_CureMe_Data_ApplicationDbContext_Microsoft_AspNetCore_Identity_UserManager_Microsoft_AspNetCore_Identity_IdentityUser__Microsoft_AspNetCore_Identity_UI_Services_IEmailSender_Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_DoctorsDashboardController__Microsoft_Extensions_Configuration_IConfiguration_System_Net_Http_HttpClient_
+  commentId: M:CureMe.Controllers.DoctorsDashboardController.#ctor(CureMe.Data.ApplicationDbContext,Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.DoctorsDashboardController},Microsoft.Extensions.Configuration.IConfiguration,System.Net.Http.HttpClient)
+  name.vb: New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of DoctorsDashboardController), IConfiguration, HttpClient)
+  fullName: CureMe.Controllers.DoctorsDashboardController.DoctorsDashboardController(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser>, Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Microsoft.Extensions.Logging.ILogger<CureMe.Controllers.DoctorsDashboardController>, Microsoft.Extensions.Configuration.IConfiguration, System.Net.Http.HttpClient)
+  fullName.vb: CureMe.Controllers.DoctorsDashboardController.New(CureMe.Data.ApplicationDbContext, Microsoft.AspNetCore.Identity.UserManager(Of Microsoft.AspNetCore.Identity.IdentityUser), Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Microsoft.Extensions.Logging.ILogger(Of CureMe.Controllers.DoctorsDashboardController), Microsoft.Extensions.Configuration.IConfiguration, System.Net.Http.HttpClient)
+  nameWithType: DoctorsDashboardController.DoctorsDashboardController(ApplicationDbContext, UserManager<IdentityUser>, IEmailSender, ILogger<DoctorsDashboardController>, IConfiguration, HttpClient)
+  nameWithType.vb: DoctorsDashboardController.New(ApplicationDbContext, UserManager(Of IdentityUser), IEmailSender, ILogger(Of DoctorsDashboardController), IConfiguration, HttpClient)
 - uid: CureMe.Controllers.DoctorsDashboardController.#ctor*
   name: DoctorsDashboardController
   href: docs/CureMe.Controllers.DoctorsDashboardController.html#CureMe_Controllers_DoctorsDashboardController__ctor_
@@ -3115,15 +3141,15 @@ references:
   commentId: T:CureMe.Controllers.DoctorsListController
   fullName: CureMe.Controllers.DoctorsListController
   nameWithType: DoctorsListController
-- uid: CureMe.Controllers.DoctorsListController.#ctor(CureMe.Data.ApplicationDbContext,CureMe.Services.CalculateDistance)
-  name: DoctorsListController(ApplicationDbContext, CalculateDistance)
-  href: docs/CureMe.Controllers.DoctorsListController.html#CureMe_Controllers_DoctorsListController__ctor_CureMe_Data_ApplicationDbContext_CureMe_Services_CalculateDistance_
-  commentId: M:CureMe.Controllers.DoctorsListController.#ctor(CureMe.Data.ApplicationDbContext,CureMe.Services.CalculateDistance)
-  name.vb: New(ApplicationDbContext, CalculateDistance)
-  fullName: CureMe.Controllers.DoctorsListController.DoctorsListController(CureMe.Data.ApplicationDbContext, CureMe.Services.CalculateDistance)
-  fullName.vb: CureMe.Controllers.DoctorsListController.New(CureMe.Data.ApplicationDbContext, CureMe.Services.CalculateDistance)
-  nameWithType: DoctorsListController.DoctorsListController(ApplicationDbContext, CalculateDistance)
-  nameWithType.vb: DoctorsListController.New(ApplicationDbContext, CalculateDistance)
+- uid: CureMe.Controllers.DoctorsListController.#ctor(CureMe.Data.ApplicationDbContext,CureMe.Services.CalculateDistance,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.DoctorsListController})
+  name: DoctorsListController(ApplicationDbContext, CalculateDistance, ILogger<DoctorsListController>)
+  href: docs/CureMe.Controllers.DoctorsListController.html#CureMe_Controllers_DoctorsListController__ctor_CureMe_Data_ApplicationDbContext_CureMe_Services_CalculateDistance_Microsoft_Extensions_Logging_ILogger_CureMe_Controllers_DoctorsListController__
+  commentId: M:CureMe.Controllers.DoctorsListController.#ctor(CureMe.Data.ApplicationDbContext,CureMe.Services.CalculateDistance,Microsoft.Extensions.Logging.ILogger{CureMe.Controllers.DoctorsListController})
+  name.vb: New(ApplicationDbContext, CalculateDistance, ILogger(Of DoctorsListController))
+  fullName: CureMe.Controllers.DoctorsListController.DoctorsListController(CureMe.Data.ApplicationDbContext, CureMe.Services.CalculateDistance, Microsoft.Extensions.Logging.ILogger<CureMe.Controllers.DoctorsListController>)
+  fullName.vb: CureMe.Controllers.DoctorsListController.New(CureMe.Data.ApplicationDbContext, CureMe.Services.CalculateDistance, Microsoft.Extensions.Logging.ILogger(Of CureMe.Controllers.DoctorsListController))
+  nameWithType: DoctorsListController.DoctorsListController(ApplicationDbContext, CalculateDistance, ILogger<DoctorsListController>)
+  nameWithType.vb: DoctorsListController.New(ApplicationDbContext, CalculateDistance, ILogger(Of DoctorsListController))
 - uid: CureMe.Controllers.DoctorsListController.#ctor*
   name: DoctorsListController
   href: docs/CureMe.Controllers.DoctorsListController.html#CureMe_Controllers_DoctorsListController__ctor_
@@ -3347,15 +3373,15 @@ references:
   isSpec: "True"
   fullName: CureMe.Controllers.PatientAppointmentsController.DeleteAppointment
   nameWithType: PatientAppointmentsController.DeleteAppointment
-- uid: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32)
-  name: DeleteAppointmentConfirmation(int)
-  href: docs/CureMe.Controllers.PatientAppointmentsController.html#CureMe_Controllers_PatientAppointmentsController_DeleteAppointmentConfirmation_System_Int32_
-  commentId: M:CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32)
-  name.vb: DeleteAppointmentConfirmation(Integer)
-  fullName: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(int)
-  fullName.vb: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(Integer)
-  nameWithType: PatientAppointmentsController.DeleteAppointmentConfirmation(int)
-  nameWithType.vb: PatientAppointmentsController.DeleteAppointmentConfirmation(Integer)
+- uid: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32,System.String)
+  name: DeleteAppointmentConfirmation(int, string)
+  href: docs/CureMe.Controllers.PatientAppointmentsController.html#CureMe_Controllers_PatientAppointmentsController_DeleteAppointmentConfirmation_System_Int32_System_String_
+  commentId: M:CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32,System.String)
+  name.vb: DeleteAppointmentConfirmation(Integer, String)
+  fullName: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(int, string)
+  fullName.vb: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(Integer, String)
+  nameWithType: PatientAppointmentsController.DeleteAppointmentConfirmation(int, string)
+  nameWithType.vb: PatientAppointmentsController.DeleteAppointmentConfirmation(Integer, String)
 - uid: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation*
   name: DeleteAppointmentConfirmation
   href: docs/CureMe.Controllers.PatientAppointmentsController.html#CureMe_Controllers_PatientAppointmentsController_DeleteAppointmentConfirmation_

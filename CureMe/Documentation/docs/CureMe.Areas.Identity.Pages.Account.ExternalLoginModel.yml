@@ -24,7 +24,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ExternalLoginModel
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -191,7 +191,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -231,7 +231,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Input
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -275,7 +275,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ProviderDisplayName
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -309,7 +309,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ReturnUrl
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -343,7 +343,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ErrorMessage
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -387,7 +387,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGet
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -415,7 +415,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPost
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -451,7 +451,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetCallbackAsync
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
@@ -487,7 +487,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostConfirmationAsync
     path: ../Areas/Identity/Pages/Account/ExternalLogin.cshtml.cs

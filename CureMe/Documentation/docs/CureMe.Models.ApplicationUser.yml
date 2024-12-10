@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ApplicationUser.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApplicationUser
     path: ../Models/ApplicationUser.cs
@@ -71,7 +71,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ApplicationUser.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: IsDoctor
     path: ../Models/ApplicationUser.cs
@@ -103,7 +103,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ApplicationUser.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: FullName
     path: ../Models/ApplicationUser.cs

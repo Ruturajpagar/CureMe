@@ -24,7 +24,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDetails
     path: ../Models/DoctorsDetails.cs
@@ -61,7 +61,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Id
     path: ../Models/DoctorsDetails.cs
@@ -93,7 +93,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Name
     path: ../Models/DoctorsDetails.cs
@@ -156,7 +156,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Email
     path: ../Models/DoctorsDetails.cs
@@ -198,7 +198,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Qualification
     path: ../Models/DoctorsDetails.cs
@@ -257,7 +257,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ShortAddress
     path: ../Models/DoctorsDetails.cs
@@ -316,7 +316,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: GeoLocation
     path: ../Models/DoctorsDetails.cs
@@ -362,7 +362,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Category
     path: ../Models/DoctorsDetails.cs
@@ -408,7 +408,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Verified
     path: ../Models/DoctorsDetails.cs
@@ -440,7 +440,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorsDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Distance
     path: ../Models/DoctorsDetails.cs

@@ -23,7 +23,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: TwoFactorAuthenticationModel
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
@@ -180,7 +180,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
@@ -216,7 +216,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: HasAuthenticator
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
@@ -250,7 +250,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RecoveryCodesLeft
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
@@ -284,7 +284,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Is2faEnabled
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
@@ -328,7 +328,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: IsMachineRemembered
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
@@ -362,7 +362,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StatusMessage
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
@@ -406,7 +406,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetAsync
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
@@ -434,7 +434,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostAsync
     path: ../Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml.cs

@@ -75,7 +75,6 @@ namespace CureMe.Controllers
                     .Where(d => d.Distance > -1 && d.Verified == true)
                     .OrderBy(d => d.Distance)
                     .ToList();
-                    // in above where remove distance > -1 as it will always be more than 0
                     
                 return View(doctorsSorted);
             }

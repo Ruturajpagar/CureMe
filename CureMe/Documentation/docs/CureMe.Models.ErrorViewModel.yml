@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ErrorViewModel.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ErrorViewModel
     path: ../Models/ErrorViewModel.cs
@@ -57,7 +57,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ErrorViewModel.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RequestId
     path: ../Models/ErrorViewModel.cs
@@ -89,7 +89,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ErrorViewModel.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ShowRequestId
     path: ../Models/ErrorViewModel.cs

@@ -19,7 +19,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DiseaseInfo
     path: ../Models/DiseaseInfo.cs
@@ -56,7 +56,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PossibleDiseaseName
     path: ../Models/DiseaseInfo.cs
@@ -88,7 +88,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Symptoms
     path: ../Models/DiseaseInfo.cs
@@ -120,7 +120,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: HomeRemedies
     path: ../Models/DiseaseInfo.cs
@@ -152,7 +152,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DiseaseInfo.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Category
     path: ../Models/DiseaseInfo.cs

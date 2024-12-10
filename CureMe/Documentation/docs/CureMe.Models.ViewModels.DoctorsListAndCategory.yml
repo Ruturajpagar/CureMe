@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorsListAndCategory.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsListAndCategory
     path: ../Models/ViewModels/DoctorsListAndCategory.cs
@@ -57,7 +57,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorsListAndCategory.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDetails
     path: ../Models/ViewModels/DoctorsListAndCategory.cs
@@ -89,7 +89,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorsListAndCategory.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Category
     path: ../Models/ViewModels/DoctorsListAndCategory.cs

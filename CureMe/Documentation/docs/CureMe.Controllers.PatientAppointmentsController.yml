@@ -9,7 +9,7 @@ items:
   - CureMe.Controllers.PatientAppointmentsController.ApproveAppointment(System.Int32)
   - CureMe.Controllers.PatientAppointmentsController.ApproveAppointmentUpdate(System.Int32)
   - CureMe.Controllers.PatientAppointmentsController.DeleteAppointment(System.Int32)
-  - CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32)
+  - CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32,System.String)
   - CureMe.Controllers.PatientAppointmentsController.PatientAppointmentsList
   langs:
   - csharp
@@ -21,11 +21,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PatientAppointmentsController
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 14
+    startLine: 13
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -277,11 +277,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 27
+    startLine: 26
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -318,11 +318,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PatientAppointmentsList
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 38
+    startLine: 37
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -349,11 +349,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApproveAppointment
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 54
+    startLine: 53
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -387,11 +387,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApproveAppointmentUpdate
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 66
+    startLine: 65
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -444,11 +444,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DeleteAppointment
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 111
+    startLine: 110
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -468,29 +468,32 @@ items:
   nameWithType.vb: PatientAppointmentsController.DeleteAppointment(Integer)
   fullName.vb: CureMe.Controllers.PatientAppointmentsController.DeleteAppointment(Integer)
   name.vb: DeleteAppointment(Integer)
-- uid: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32)
-  commentId: M:CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32)
-  id: DeleteAppointmentConfirmation(System.Int32)
+- uid: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32,System.String)
+  commentId: M:CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(System.Int32,System.String)
+  id: DeleteAppointmentConfirmation(System.Int32,System.String)
   parent: CureMe.Controllers.PatientAppointmentsController
   langs:
   - csharp
   - vb
-  name: DeleteAppointmentConfirmation(int)
-  nameWithType: PatientAppointmentsController.DeleteAppointmentConfirmation(int)
-  fullName: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(int)
+  name: DeleteAppointmentConfirmation(int, string)
+  nameWithType: PatientAppointmentsController.DeleteAppointmentConfirmation(int, string)
+  fullName: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(int, string)
   type: Method
   source:
     remote:
       path: CureMe/Controllers/PatientAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DeleteAppointmentConfirmation
     path: ../Controllers/PatientAppointmentsController.cs
-    startLine: 123
+    startLine: 124
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
-  summary: Deletes a patient appointment and sends an email notification about the appointment's disapproval.
+  summary: >-
+    Deletes a patient appointment if it is pending approval, sends an email notification about the appointment's disapproval,
+
+    and provides available time slots for rescheduling the appointment.
   example: []
   syntax:
     content: >-
@@ -498,20 +501,23 @@ items:
 
       [ActionName("DeleteAppointment")]
 
-      public Task<IActionResult> DeleteAppointmentConfirmation(int appointmentId)
+      public Task<IActionResult> DeleteAppointmentConfirmation(int appointmentId, string selectedSlots)
     parameters:
     - id: appointmentId
       type: System.Int32
       description: The ID of the appointment to delete.
+    - id: selectedSlots
+      type: System.String
+      description: A comma-separated list of available time slots provided by the doctor for rescheduling.
     return:
       type: System.Threading.Tasks.Task{Microsoft.AspNetCore.Mvc.IActionResult}
-      description: A redirect to the list of patient appointments after the deletion.
+      description: A redirect to the list of patient appointments after the deletion process is completed.
     content.vb: >-
       <HttpPost>
 
       <ActionName("DeleteAppointment")>
 
-      Public Function DeleteAppointmentConfirmation(appointmentId As Integer) As Task(Of IActionResult)
+      Public Function DeleteAppointmentConfirmation(appointmentId As Integer, selectedSlots As String) As Task(Of IActionResult)
   overload: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation*
   attributes:
   - type: Microsoft.AspNetCore.Mvc.HttpPostAttribute
@@ -522,9 +528,9 @@ items:
     arguments:
     - type: System.String
       value: DeleteAppointment
-  nameWithType.vb: PatientAppointmentsController.DeleteAppointmentConfirmation(Integer)
-  fullName.vb: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(Integer)
-  name.vb: DeleteAppointmentConfirmation(Integer)
+  nameWithType.vb: PatientAppointmentsController.DeleteAppointmentConfirmation(Integer, String)
+  fullName.vb: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation(Integer, String)
+  name.vb: DeleteAppointmentConfirmation(Integer, String)
 references:
 - uid: CureMe.Controllers
   commentId: N:CureMe.Controllers
@@ -10624,7 +10630,18 @@ references:
   fullName: CureMe.Controllers.PatientAppointmentsController.DeleteAppointment
 - uid: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation*
   commentId: Overload:CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation
-  href: CureMe.Controllers.PatientAppointmentsController.html#CureMe_Controllers_PatientAppointmentsController_DeleteAppointmentConfirmation_System_Int32_
+  href: CureMe.Controllers.PatientAppointmentsController.html#CureMe_Controllers_PatientAppointmentsController_DeleteAppointmentConfirmation_System_Int32_System_String_
   name: DeleteAppointmentConfirmation
   nameWithType: PatientAppointmentsController.DeleteAppointmentConfirmation
   fullName: CureMe.Controllers.PatientAppointmentsController.DeleteAppointmentConfirmation
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

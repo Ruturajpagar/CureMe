@@ -20,7 +20,7 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApplicationDbContext
     path: ../Data/ApplicationDbContext.cs
@@ -130,7 +130,7 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Data/ApplicationDbContext.cs
@@ -165,7 +165,7 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDetails
     path: ../Data/ApplicationDbContext.cs
@@ -196,7 +196,7 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Appointment
     path: ../Data/ApplicationDbContext.cs
@@ -227,7 +227,7 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ApplicationUsers
     path: ../Data/ApplicationDbContext.cs
@@ -258,7 +258,7 @@ items:
   source:
     remote:
       path: CureMe/Data/ApplicationDbContext.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorVerificationMeetings
     path: ../Data/ApplicationDbContext.cs

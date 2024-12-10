@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/MyAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: MyAppointmentsController
     path: ../Controllers/MyAppointmentsController.cs
@@ -273,7 +273,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/MyAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/MyAppointmentsController.cs
@@ -311,7 +311,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/MyAppointmentsController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: UserAppointments
     path: ../Controllers/MyAppointmentsController.cs

@@ -87,7 +87,6 @@ namespace CureMeTests.IdentityTests
             _mockUrlHelper = new Mock<IUrlHelper>();
             _mockUrlHelper.Setup(s => s.Content(It.IsAny<string>())).Returns((string url) => url);
 
-            // Set up RegisterModel with the mocks
             _registerModel = new Mock<RegisterModel>(
                 _mockUserManager.Object,
                 _mockUserStore.Object,
@@ -97,7 +96,7 @@ namespace CureMeTests.IdentityTests
             );
 
             _registerModel
-            .Setup(x => x.GetEmailStore())  // This is the method you want to mock
+            .Setup(x => x.GetEmailStore())
             .Returns(_mockUserEmailStore.Object);
 
             _registerModel.Object.Url = _mockUrlHelper.Object;
@@ -125,35 +124,21 @@ namespace CureMeTests.IdentityTests
             var user = new ApplicationUser { UserName = inputEmail, Email = inputEmail, IsDoctor = inputIsDoctor };
             var userCreationResult = IdentityResult.Success;
 
-            // Set up the CreateAsync method to return success
             _mockUserManager.Setup(um => um.CreateAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                             .ReturnsAsync(userCreationResult);
 
-
-            // Set up getting user ID
             _mockUserManager.Setup(um => um.GetUserIdAsync(It.IsAny<ApplicationUser>()))
                             .ReturnsAsync("user-id");
 
-            // Set up adding to role (Patient or Doctor)
             _mockUserManager.Setup(um => um.AddToRoleAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                             .ReturnsAsync(IdentityResult.Success);
 
-            // Set up email sending
             _mockEmailSender.Setup(es => es.SendEmailAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()))
                             .Returns(Task.CompletedTask);
 
-            // Set up sign-in
             _mockSignInManager.Setup(sm => sm.SignInAsync(It.IsAny<ApplicationUser>(), false, null))
-                              .Returns(Task.CompletedTask);
+                              .Returns(Task.CompletedTask);            
 
-
-            // Set up URL generation for confirmation
-            //_mockUrlHelper.Setup(uh => uh.Page(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<object>(), It.IsAny<string>()))
-            //              .Returns("dummy-callback-url");
-
-            
-
-            // Set up email confirmation token generation
             _mockUserManager.Setup(um => um.GenerateEmailConfirmationTokenAsync(It.IsAny<IdentityUser>()))
                             .ReturnsAsync("dummy-token");
 
@@ -166,7 +151,6 @@ namespace CureMeTests.IdentityTests
 
             // Check email sending
             _mockEmailSender.Verify(es => es.SendEmailAsync(inputEmail, "Confirm your email", It.IsAny<string>()), Times.Once);
-
         }
     }
 }

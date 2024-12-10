@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorDetailsAndMeetingDetails
     path: ../Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
@@ -57,7 +57,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorsDetails
     path: ../Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
@@ -89,7 +89,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorDetailsAndMeetingDetails.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorVerificationMeeting
     path: ../Models/ViewModels/DoctorDetailsAndMeetingDetails.cs

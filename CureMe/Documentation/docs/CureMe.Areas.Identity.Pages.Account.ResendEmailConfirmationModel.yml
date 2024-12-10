@@ -19,7 +19,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ResendEmailConfirmationModel
     path: ../Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
@@ -186,7 +186,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
@@ -220,7 +220,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Input
     path: ../Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
@@ -264,7 +264,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGet
     path: ../Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
@@ -290,7 +290,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostAsync
     path: ../Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml.cs

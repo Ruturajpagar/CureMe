@@ -23,7 +23,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Appointment
     path: ../Models/Appointment.cs
@@ -60,7 +60,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Id
     path: ../Models/Appointment.cs
@@ -92,7 +92,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: UserId
     path: ../Models/Appointment.cs
@@ -124,7 +124,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: UserName
     path: ../Models/Appointment.cs
@@ -156,7 +156,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorId
     path: ../Models/Appointment.cs
@@ -188,7 +188,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorName
     path: ../Models/Appointment.cs
@@ -220,7 +220,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Date
     path: ../Models/Appointment.cs
@@ -252,7 +252,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Time
     path: ../Models/Appointment.cs
@@ -284,7 +284,7 @@ items:
   source:
     remote:
       path: CureMe/Models/Appointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Status
     path: ../Models/Appointment.cs

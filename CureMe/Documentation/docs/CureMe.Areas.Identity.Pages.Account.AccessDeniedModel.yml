@@ -16,7 +16,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/AccessDenied.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: AccessDeniedModel
     path: ../Areas/Identity/Pages/Account/AccessDenied.cshtml.cs
@@ -178,7 +178,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/AccessDenied.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGet
     path: ../Areas/Identity/Pages/Account/AccessDenied.cshtml.cs

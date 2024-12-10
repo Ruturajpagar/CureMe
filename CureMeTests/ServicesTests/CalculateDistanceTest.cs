@@ -2,7 +2,7 @@ using CureMe.Services;
 
 namespace CureMeTests.ServicesTests
 {
-    public class UnitTest1
+    public class CalculateDistanceTest
     {
         [Theory]
         [InlineData(17.1233, 70.12323, "12.12312321, 70.2133213")]

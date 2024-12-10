@@ -20,7 +20,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RegisterConfirmationModel
     path: ../Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
@@ -187,7 +187,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
@@ -221,7 +221,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Email
     path: ../Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
@@ -255,7 +255,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DisplayConfirmAccountLink
     path: ../Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
@@ -289,7 +289,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: EmailConfirmationUrl
     path: ../Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
@@ -323,7 +323,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetAsync
     path: ../Areas/Identity/Pages/Account/RegisterConfirmation.cshtml.cs

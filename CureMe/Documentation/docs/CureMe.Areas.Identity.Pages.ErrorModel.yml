@@ -18,7 +18,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Error.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ErrorModel
     path: ../Areas/Identity/Pages/Error.cshtml.cs
@@ -207,7 +207,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Error.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RequestId
     path: ../Areas/Identity/Pages/Error.cshtml.cs
@@ -241,7 +241,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Error.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ShowRequestId
     path: ../Areas/Identity/Pages/Error.cshtml.cs
@@ -275,7 +275,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Error.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGet
     path: ../Areas/Identity/Pages/Error.cshtml.cs

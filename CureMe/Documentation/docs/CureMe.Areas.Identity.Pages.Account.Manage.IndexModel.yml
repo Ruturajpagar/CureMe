@@ -21,7 +21,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: IndexModel
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
@@ -178,7 +178,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
@@ -212,7 +212,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Username
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
@@ -246,7 +246,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StatusMessage
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
@@ -290,7 +290,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Input
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
@@ -334,7 +334,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetAsync
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
@@ -362,7 +362,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostAsync
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs

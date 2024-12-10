@@ -24,7 +24,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ExternalLoginsModel
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -181,7 +181,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -217,7 +217,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: CurrentLogins
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -251,7 +251,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OtherLogins
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -285,7 +285,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ShowRemoveButton
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -319,7 +319,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StatusMessage
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -363,7 +363,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetAsync
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -391,7 +391,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostRemoveLoginAsync
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -427,7 +427,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostLinkLoginAsync
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
@@ -461,7 +461,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetLinkLoginCallbackAsync
     path: ../Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml.cs

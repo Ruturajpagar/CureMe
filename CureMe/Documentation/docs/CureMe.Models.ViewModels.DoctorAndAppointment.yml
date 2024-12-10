@@ -19,7 +19,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorAndAppointment
     path: ../Models/ViewModels/DoctorAndAppointment.cs
@@ -59,7 +59,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorId
     path: ../Models/ViewModels/DoctorAndAppointment.cs
@@ -91,7 +91,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorName
     path: ../Models/ViewModels/DoctorAndAppointment.cs
@@ -123,7 +123,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorEmail
     path: ../Models/ViewModels/DoctorAndAppointment.cs
@@ -155,7 +155,7 @@ items:
   source:
     remote:
       path: CureMe/Models/ViewModels/DoctorAndAppointment.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Appointment
     path: ../Models/ViewModels/DoctorAndAppointment.cs

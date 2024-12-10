@@ -20,7 +20,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorVerificationMeeting.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorVerificationMeeting
     path: ../Models/DoctorVerificationMeeting.cs
@@ -57,7 +57,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorVerificationMeeting.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Id
     path: ../Models/DoctorVerificationMeeting.cs
@@ -89,7 +89,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorVerificationMeeting.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StaffId
     path: ../Models/DoctorVerificationMeeting.cs
@@ -132,7 +132,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorVerificationMeeting.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DoctorId
     path: ../Models/DoctorVerificationMeeting.cs
@@ -164,7 +164,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorVerificationMeeting.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Date
     path: ../Models/DoctorVerificationMeeting.cs
@@ -196,7 +196,7 @@ items:
   source:
     remote:
       path: CureMe/Models/DoctorVerificationMeeting.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Time
     path: ../Models/DoctorVerificationMeeting.cs

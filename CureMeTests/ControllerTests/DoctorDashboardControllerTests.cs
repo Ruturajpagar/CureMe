@@ -30,7 +30,7 @@ namespace CureMeTests.ControllerTests
         public DoctorDashboardControllerTests()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-            .UseInMemoryDatabase("TestDatabase") // Use InMemory Database for testing
+            .UseInMemoryDatabase("TestDatabase")
             .Options;
 
             _testContext = new ApplicationDbContext(options);
@@ -43,10 +43,7 @@ namespace CureMeTests.ControllerTests
             _mockConfiguration = new Mock<IConfiguration>();
             _mockConfiguration.Setup(c => c["emailPassword"]).Returns("fake-email-password");
 
-            // Pass the mocked IConfiguration to EmailSender
             _mockEmailSender = new Mock<EmailSender>(_mockConfiguration.Object);
-
-            //_mockEmailSender = new Mock<EmailSender>();
             
             _mockLogger = new Mock<ILogger<DoctorsDashboardController>>();
 
@@ -54,6 +51,7 @@ namespace CureMeTests.ControllerTests
             _mockController = new DoctorsDashboardController(_testContext, _mockUserManager.Object, _mockEmailSender.Object, _mockLogger.Object, _mockConfiguration.Object, _mockHttpClient.Object);
         }
 
+        // test selectStaffWithLeastMeetings method with different Doctor verification Meetings Records 
         [Theory]
         [MemberData(nameof(DoctorVerificationMeetingsSampleData))]
         public async Task SelectStaffWithLeastMeetings_ForDifferentInputs_ReturnProperStaffId(List<DoctorVerificationMeeting> meetings)
@@ -98,19 +96,13 @@ namespace CureMeTests.ControllerTests
             Assert.NotEmpty(result.staffId);
         }
         
+        // when wrong or undesired doctorVerificationMeeting data records are available check for null staff selection
+        // and method not throwing any error
         [Theory]
         [MemberData(nameof(DoctorVerificationMeetingsFailingSampleData))]
         public async Task SelectStaffWithLeastMeetings_ForImproperMeetingsStructure_ReturnNoStaffAvailable(List<DoctorVerificationMeeting> meetings)
         {
             //Arrange
-            //var mockSet = new Mock<DbSet<DoctorVerificationMeeting>>();
-
-            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.Provider).Returns(meetings.AsQueryable().Provider);
-            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.Expression).Returns(meetings.AsQueryable().Expression);
-            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.ElementType).Returns(meetings.AsQueryable().ElementType);
-            //mockSet.As<IQueryable<DoctorVerificationMeeting>>().Setup(m => m.GetEnumerator()).Returns(meetings.AsQueryable().GetEnumerator());
-
-            //_mockContext.Setup(x => x.DoctorVerificationMeetings).Returns(mockSet.Object);
 
             _testContext.DoctorVerificationMeetings.RemoveRange(_testContext.DoctorVerificationMeetings);
             _testContext.SaveChanges();

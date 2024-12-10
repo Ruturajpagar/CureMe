@@ -116,12 +116,14 @@ namespace CureMe.Controllers
         }
 
         /// <summary>
-        /// Deletes a patient appointment and sends an email notification about the appointment's disapproval.
+        /// Deletes a patient appointment if it is pending approval, sends an email notification about the appointment's disapproval,
+        /// and provides available time slots for rescheduling the appointment.
         /// </summary>
         /// <param name="appointmentId">The ID of the appointment to delete.</param>
-        /// <returns>A redirect to the list of patient appointments after the deletion.</returns>
+        /// <param name="selectedSlots">A comma-separated list of available time slots provided by the doctor for rescheduling.</param>
+        /// <returns>A redirect to the list of patient appointments after the deletion process is completed.</returns>
         [HttpPost, ActionName("DeleteAppointment")]
-        public async Task<IActionResult> DeleteAppointmentConfirmation(int appointmentId)
+        public async Task<IActionResult> DeleteAppointmentConfirmation(int appointmentId, string selectedSlots)
         {
             Appointment appointment = await _context.Appointment.FirstOrDefaultAsync(a => a.Id == appointmentId);
             
@@ -130,6 +132,21 @@ namespace CureMe.Controllers
             {
                 var doctorDetails = await _context.DoctorsDetails.FirstOrDefaultAsync(d => appointment.DoctorId == d.Id);
                 var patientDetails = await _userManager.FindByIdAsync(appointment.UserId);
+
+                var table = "<table style='width: 100%; border-collapse: collapse; margin-top: 20px;'>"
+                    + "<tr style='background-color: #f2f2f2;'><th style='padding: 8px; text-align: left; border: 1px solid #ddd;'>Date and Time</th></tr>";
+                
+                if (!string.IsNullOrEmpty(selectedSlots))
+                {
+                    var slots = selectedSlots.Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries);
+
+                    foreach (var slot in slots)
+                    {
+                        table += "<tr><td style='padding: 8px; border: 1px solid #ddd;'>" + slot + "</td></tr>";
+                    }
+
+                    table += "</table>";
+                }
 
                 var htmlMessage = @"
                     <html>
@@ -150,7 +167,9 @@ namespace CureMe.Controllers
                                 </p>
 
                                 <p style='font-size: 16px; color: #333;'>
-                                    Please <strong>reschedule</strong> your appointment at a time that works better for you. You can contact us at any time for assistance with finding a new available slot.
+                                    Please <strong>reschedule</strong> your appointment at a time among this slots provided by the doctor.
+                                    
+                                    " + table + @"
                                 </p>
 
                                 <p style='font-size: 16px; color: #333;'>

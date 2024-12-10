@@ -19,11 +19,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: HomeController
     path: ../Controllers/HomeController.cs
-    startLine: 13
+    startLine: 12
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -258,11 +258,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/HomeController.cs
-    startLine: 27
+    startLine: 26
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -302,11 +302,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Index
     path: ../Controllers/HomeController.cs
-    startLine: 42
+    startLine: 39
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -336,11 +336,11 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: GetChatGptResponse
     path: ../Controllers/HomeController.cs
-    startLine: 77
+    startLine: 74
   assemblies:
   - CureMe
   namespace: CureMe.Controllers
@@ -384,7 +384,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/HomeController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: GetChatCompletionResponseAsync
     path: ../Controllers/HomeController.cs

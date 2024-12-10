@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWith2fa.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: InputModel
     path: ../Areas/Identity/Pages/Account/LoginWith2fa.cshtml.cs
@@ -57,7 +57,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWith2fa.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: TwoFactorCode
     path: ../Areas/Identity/Pages/Account/LoginWith2fa.cshtml.cs
@@ -137,7 +137,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/LoginWith2fa.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RememberMachine
     path: ../Areas/Identity/Pages/Account/LoginWith2fa.cshtml.cs

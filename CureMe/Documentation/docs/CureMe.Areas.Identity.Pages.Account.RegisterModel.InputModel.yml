@@ -19,7 +19,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: InputModel
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -59,7 +59,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Email
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -121,7 +121,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Password
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -201,7 +201,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ConfirmPassword
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -271,7 +271,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: IsDoctor
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs

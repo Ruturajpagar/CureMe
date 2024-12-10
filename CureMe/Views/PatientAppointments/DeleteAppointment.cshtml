@@ -18,12 +18,98 @@
             <!-- Form to confirm delete -->
             <form method="post">
                 <div class="mb-3">
-                    <span class="text-danger">Please confirm if you want to disapprove and delete this appointment permanently.</span>
+                    <span class="text-danger">Please confirm if you want to disapprove and delete this appointment permanently and provide patient with available time slots.</span>
                 </div>
                 <input asp-for="Id" hidden value="@Model.Id" />
 
+                <input id="selectedSlots" name="selectedSlots" type="text" hidden />
+
+                @if (Model.Status == "Pending Approval")
+                {
+                    <div class="mt-4">
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label for="date" class="form-label">Select Date</label>
+                                <input id="date" type="date" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="time" class="form-label">Select Time</label>
+                                <input id="time" type="time" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <button type="button" class="btn btn-primary" style="margin-top:31px" onclick="addSlot()">Add Slot</button>
+                            </div>
+
+                        </div>
+
+                        <div class="my-3">
+                            <h6 class="mb-2">Selected Slots:</h6>
+                            <ul id="selectedSlotsList" class="list-group" style="display: flex; flex-direction: row;flex-wrap: wrap;">
+                            </ul>
+                        </div>
+                    </div>
+                }
+
                 <button type="submit" class="btn btn-danger btn-lg btn-block">Confirm Delete</button>
             </form>
+
+            
         </div>
     </div>
 </div>
+<script>
+    function addSlot () {
+        var date = document.getElementById("date").value;
+        var time = document.getElementById("time").value;
+        var selectedSlotsInput = document.getElementById("selectedSlots");
+        var list = document.getElementById("selectedSlotsList");
+        var listItem = document.createElement("li");
+        listItem.id = date + " " + time;
+        
+        if ((date == null || date == "") || (time == null || time == "")) { 
+            toastr.error('Please select date and time');
+            return;
+        }
+
+        for (var i = 0; i < list.children.length; i++) {
+            var duplicateListItem = list.children[i];
+
+            if (duplicateListItem.id == listItem.id) {
+                toastr.error('date and time already exists');
+                return;
+            }
+        }
+
+        listItem.classList.add("list-group-item", "d-flex", "justify-content-between", "align-items-center", "col-md-3", "m-2");
+        listItem.innerHTML = date + " " + time + ' <button class="delete-btn btn btn-danger">X</button>';
+        list.appendChild(listItem);
+
+        var deleteButton = listItem.querySelector(".delete-btn");
+        deleteButton.addEventListener('click', () => removeSlot(date + " " + time));
+
+        if (selectedSlotsInput.value === "") {
+            selectedSlotsInput.value = date + " " + time;
+        } else {
+            selectedSlotsInput.value += ", " + date + " " + time;
+        }
+    }
+
+    function removeSlot(slot) {
+        var list = document.getElementById("selectedSlotsList");
+
+        for (var i = 0; i < list.children.length; i++) {
+            var listItem = list.children[i];
+
+            if (listItem.id === slot) {
+                listItem.remove();
+                break;
+            }
+        }
+
+        var selectedSlotsInput = document.getElementById("selectedSlots");
+        var slotsArray = selectedSlotsInput.value.split(", ").filter(function(item) {
+            return item !== slot;
+        });
+        selectedSlotsInput.value = slotsArray.join(", ");
+    }
+</script>

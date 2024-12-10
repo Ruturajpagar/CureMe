@@ -49,6 +49,8 @@ namespace CureMeTests.ControllerTests
             _mockHomeController = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
         }
 
+        // check when current user does not have any administrative role he will stay on home dashboard
+        // and will not get redirected to admin or staff dashboard
         [Fact]
         public async Task Index_UserNotFromAnyAdministrativeRole_StayOnHomePageWithEmptyDiseaseInfo()
         {
@@ -80,9 +82,9 @@ namespace CureMeTests.ControllerTests
             var resultView = result as ViewResult;
 
             // Assert
-            Assert.NotNull(result);  // Ensure the result is not null
+            Assert.NotNull(result);
             
-            Assert.IsType<ViewResult>(result);  // Ensure the result is a ViewResult
+            Assert.IsType<ViewResult>(result);
 
             var redirectResult = Assert.IsType<ViewResult>(result);
 
@@ -92,12 +94,12 @@ namespace CureMeTests.ControllerTests
 
         }
 
+        // after login if user has admin role he will get redirected to admin dashboard
         [Fact]
         public async Task Index_UserIsAuthenticated_RedirectsToCorrectDashboard()
         {
             // Arrange
 
-            // Create a mock user and ClaimsPrincipal (representing an authenticated user)
             var user = new IdentityUser { UserName = "testuser" };
             var claimsPrincipal = new ClaimsPrincipal(new ClaimsIdentity(
             [
@@ -105,7 +107,6 @@ namespace CureMeTests.ControllerTests
                 new Claim(ClaimTypes.NameIdentifier, "1")
             ], "mocked"));
 
-            // Mock the GetUserAsync and GetRolesAsync methods
             _mockUserManager.Setup(x => x.GetUserAsync(claimsPrincipal)).ReturnsAsync(user);
             _mockUserManager.Setup(x => x.GetRolesAsync(user)).ReturnsAsync(new List<string> { "Admin" });
 
@@ -124,16 +125,16 @@ namespace CureMeTests.ControllerTests
             Assert.Equal("AdminDashboard", redirectResult.ActionName);
         }
 
+        // when user is not authenticated he will get redirect back to login page
         [Fact]
         public async Task Index_UserIsNotAuthenticated_RedirectsToLoginPage()
         {
             // Arrange
             var mockUserStore = new Mock<IUserStore<IdentityUser>>();
 
-            // Mocking the UserManager<IdentityUser> dependency
             var mockUserManager = new Mock<UserManager<IdentityUser>>(
                 mockUserStore.Object,
-                null, // You can pass null for other parameters if they are not needed
+                null,
                 null,
                 null,
                 null,
@@ -141,13 +142,12 @@ namespace CureMeTests.ControllerTests
                 null,
                 null,
                 null
-            ); // Mock dependencies as needed
+            );
             var mockLogger = new Mock<ILogger<HomeController>>();
             var mockConfig = _mockConfiguration;
             var mockHttpClient = new Mock<HttpClient>();
             var controller = new HomeController(mockLogger.Object, mockConfig.Object, mockUserManager.Object, mockHttpClient.Object);
 
-            // Simulate an unauthenticated user
             _mockHomeController.ControllerContext = new ControllerContext
             {
                 HttpContext = new DefaultHttpContext()
@@ -161,23 +161,23 @@ namespace CureMeTests.ControllerTests
             Assert.Equal("~/Identity/Account/Login", redirectResult.Url);
         }
 
+        // when proper disease info is returned by the ai , proper disease info should be returned to the view
         [Fact]
         public async Task GetChatCompletionResponseAsync_SuccessfulApiCall_ReturnsDiseaseInfo()
         {
             // Arrange
             _mockConfiguration.Setup(c => c["chatgptapiKey"]).Returns("testapikey");
 
-            // Mock the successful response with all fields (including id, object, created, model, etc.)
             _mockHttpMessageHandler
-                .Protected()  // Protected method, so we need to use .Protected()
+                .Protected()
                 .Setup<Task<HttpResponseMessage>>(
                     "SendAsync",
-                    ItExpr.IsAny<HttpRequestMessage>(), // Use ItExpr.IsAny for HttpRequestMessage
-                    ItExpr.IsAny<CancellationToken>() // Use ItExpr.IsAny for CancellationToken
+                    ItExpr.IsAny<HttpRequestMessage>(),
+                    ItExpr.IsAny<CancellationToken>()
                 )
                 .ReturnsAsync(new HttpResponseMessage
                 {
-                    StatusCode = HttpStatusCode.OK, // 200 OK for a successful response
+                    StatusCode = HttpStatusCode.OK,
                     Content = new StringContent(@"
                     {
                         ""id"": ""chatcmpl-573fdf4b-eb34-4b8b-95a6-b3d5eb55189b"",
@@ -212,18 +212,19 @@ namespace CureMeTests.ControllerTests
                 });
 
 
-            // Instantiate the controller with the mocked dependencies
             var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient);
 
             // Act
             var result = await _mockHomeController.GetChatCompletionResponseAsync("test prompt");
 
             // Assert
-            Assert.IsType<DiseaseInfo>(result);  // Ensure the result is of type DiseaseInfo
-            Assert.NotEmpty(result.PossibleDiseaseName);  // Ensure the result contains possible disease names
-            Assert.Equal("Herniated Disc", result.PossibleDiseaseName.First());  // Verify the disease name
+            Assert.IsType<DiseaseInfo>(result);
+            Assert.NotEmpty(result.PossibleDiseaseName);
+            Assert.Equal("Herniated Disc", result.PossibleDiseaseName.First());
         }
 
+        // when unstructure disease info or ai call failure
+        // will the method handle its error and return empty disease info
         [Fact]
         public async Task GetChatCompletionResponseAsync_ApiError_ReturnsEmptyDiseaseInfo()
         {
@@ -231,17 +232,16 @@ namespace CureMeTests.ControllerTests
 
             _mockConfiguration.Setup(c => c["chatgptapiKey"]).Returns("testapikey");
 
-            // Mock the error response for an invalid API key with the error structure
             _mockHttpMessageHandler
-                .Protected()  // Protected method, so we need to use .Protected()
+                .Protected()
                 .Setup<Task<HttpResponseMessage>>(
                     "SendAsync",
-                    ItExpr.IsAny<HttpRequestMessage>(), // Use ItExpr.IsAny for HttpRequestMessage
-                    ItExpr.IsAny<CancellationToken>() // Use ItExpr.IsAny for CancellationToken
+                    ItExpr.IsAny<HttpRequestMessage>(),
+                    ItExpr.IsAny<CancellationToken>()
                 )
                 .ReturnsAsync(new HttpResponseMessage
                 {
-                    StatusCode = HttpStatusCode.Unauthorized, // 401 Unauthorized for invalid API key
+                    StatusCode = HttpStatusCode.Unauthorized,
                     Content = new StringContent(@"
                     {
                         ""error"": {
@@ -252,20 +252,14 @@ namespace CureMeTests.ControllerTests
                     }")
                 });
 
-            //// Instantiate the controller with the mocked dependencies
-            //var controller = new HomeController(_mockLogger.Object, _mockConfiguration.Object, _mockUserManager.Object, _httpClient)
-            //{
-            //    TempData = new Mock<ITempDataDictionary>().Object
-            //};
-
             _mockHomeController.TempData = new Mock<ITempDataDictionary>().Object;
 
             // Act
             var result = await _mockHomeController.GetChatCompletionResponseAsync("test prompt");
 
             // Assert
-            Assert.IsType<DiseaseInfo>(result);  // Ensure the result is of type DiseaseInfo
-            Assert.Empty(result.PossibleDiseaseName);  // Assuming the result is empty due to API failure
+            Assert.IsType<DiseaseInfo>(result);
+            Assert.Empty(result.PossibleDiseaseName);
         }
 
     }

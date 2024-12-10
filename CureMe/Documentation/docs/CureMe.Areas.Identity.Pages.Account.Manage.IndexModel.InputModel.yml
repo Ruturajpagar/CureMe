@@ -16,7 +16,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: InputModel
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
@@ -56,7 +56,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/Index.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PhoneNumber
     path: ../Areas/Identity/Pages/Account/Manage/Index.cshtml.cs

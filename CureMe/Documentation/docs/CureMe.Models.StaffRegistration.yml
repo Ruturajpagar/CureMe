@@ -20,7 +20,7 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StaffRegistration
     path: ../Models/StaffRegistration.cs
@@ -60,7 +60,7 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Name
     path: ../Models/StaffRegistration.cs
@@ -122,7 +122,7 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Email
     path: ../Models/StaffRegistration.cs
@@ -195,7 +195,7 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Password
     path: ../Models/StaffRegistration.cs
@@ -269,7 +269,7 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ConfirmPassword
     path: ../Models/StaffRegistration.cs
@@ -340,7 +340,7 @@ items:
   source:
     remote:
       path: CureMe/Models/StaffRegistration.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: IsAdmin
     path: ../Models/StaffRegistration.cs

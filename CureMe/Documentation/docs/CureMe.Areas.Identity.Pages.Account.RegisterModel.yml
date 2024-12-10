@@ -8,7 +8,9 @@ items:
   - CureMe.Areas.Identity.Pages.Account.RegisterModel.#ctor(Microsoft.AspNetCore.Identity.UserManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.IUserStore{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.AspNetCore.Identity.SignInManager{Microsoft.AspNetCore.Identity.IdentityUser},Microsoft.Extensions.Logging.ILogger{CureMe.Areas.Identity.Pages.Account.RegisterModel},Microsoft.AspNetCore.Identity.UI.Services.IEmailSender)
   - CureMe.Areas.Identity.Pages.Account.RegisterModel.CreateUser
   - CureMe.Areas.Identity.Pages.Account.RegisterModel.ExternalLogins
+  - CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
   - CureMe.Areas.Identity.Pages.Account.RegisterModel.Input
+  - CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
   - CureMe.Areas.Identity.Pages.Account.RegisterModel.OnGetAsync(System.String)
   - CureMe.Areas.Identity.Pages.Account.RegisterModel.OnPostAsync(System.String)
   - CureMe.Areas.Identity.Pages.Account.RegisterModel.ReturnUrl
@@ -22,7 +24,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RegisterModel
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -179,7 +181,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -219,7 +221,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Input
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -263,7 +265,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ReturnUrl
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -297,7 +299,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ExternalLogins
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -331,7 +333,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnGetAsync
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -365,7 +367,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: OnPostAsync
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
@@ -399,11 +401,11 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: CreateUser
     path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
-    startLine: 184
+    startLine: 193
   assemblies:
   - CureMe
   namespace: CureMe.Areas.Identity.Pages.Account
@@ -413,6 +415,62 @@ items:
       type: CureMe.Models.ApplicationUser
     content.vb: Public Function CreateUser() As ApplicationUser
   overload: CureMe.Areas.Identity.Pages.Account.RegisterModel.CreateUser*
+- uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
+  commentId: M:CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
+  id: GetEmailStore
+  parent: CureMe.Areas.Identity.Pages.Account.RegisterModel
+  langs:
+  - csharp
+  - vb
+  name: GetEmailStore()
+  nameWithType: RegisterModel.GetEmailStore()
+  fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore()
+  type: Method
+  source:
+    remote:
+      path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
+      branch: development
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: GetEmailStore
+    path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
+    startLine: 207
+  assemblies:
+  - CureMe
+  namespace: CureMe.Areas.Identity.Pages.Account
+  syntax:
+    content: public virtual IUserEmailStore<IdentityUser> GetEmailStore()
+    return:
+      type: Microsoft.AspNetCore.Identity.IUserEmailStore{Microsoft.AspNetCore.Identity.IdentityUser}
+    content.vb: Public Overridable Function GetEmailStore() As IUserEmailStore(Of IdentityUser)
+  overload: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore*
+- uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
+  commentId: M:CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
+  id: NotTesting
+  parent: CureMe.Areas.Identity.Pages.Account.RegisterModel
+  langs:
+  - csharp
+  - vb
+  name: NotTesting()
+  nameWithType: RegisterModel.NotTesting()
+  fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting()
+  type: Method
+  source:
+    remote:
+      path: CureMe/Areas/Identity/Pages/Account/Register.cshtml.cs
+      branch: development
+      repo: https://github.com/Ruturajpagar/CureMe.git
+    id: NotTesting
+    path: ../Areas/Identity/Pages/Account/Register.cshtml.cs
+    startLine: 216
+  assemblies:
+  - CureMe
+  namespace: CureMe.Areas.Identity.Pages.Account
+  syntax:
+    content: public virtual bool NotTesting()
+    return:
+      type: System.Boolean
+    content.vb: Public Overridable Function NotTesting() As Boolean
+  overload: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting*
 references:
 - uid: CureMe.Areas.Identity.Pages.Account
   commentId: N:CureMe.Areas.Identity.Pages.Account
@@ -7080,3 +7138,89 @@ references:
   - uid: CureMe.Models
     name: Models
     href: CureMe.Models.html
+- uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore*
+  commentId: Overload:CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
+  href: CureMe.Areas.Identity.Pages.Account.RegisterModel.html#CureMe_Areas_Identity_Pages_Account_RegisterModel_GetEmailStore
+  name: GetEmailStore
+  nameWithType: RegisterModel.GetEmailStore
+  fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.GetEmailStore
+- uid: Microsoft.AspNetCore.Identity.IUserEmailStore{Microsoft.AspNetCore.Identity.IdentityUser}
+  commentId: T:Microsoft.AspNetCore.Identity.IUserEmailStore{Microsoft.AspNetCore.Identity.IdentityUser}
+  parent: Microsoft.AspNetCore.Identity
+  definition: Microsoft.AspNetCore.Identity.IUserEmailStore`1
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.iuseremailstore-1
+  name: IUserEmailStore<IdentityUser>
+  nameWithType: IUserEmailStore<IdentityUser>
+  fullName: Microsoft.AspNetCore.Identity.IUserEmailStore<Microsoft.AspNetCore.Identity.IdentityUser>
+  nameWithType.vb: IUserEmailStore(Of IdentityUser)
+  fullName.vb: Microsoft.AspNetCore.Identity.IUserEmailStore(Of Microsoft.AspNetCore.Identity.IdentityUser)
+  name.vb: IUserEmailStore(Of IdentityUser)
+  spec.csharp:
+  - uid: Microsoft.AspNetCore.Identity.IUserEmailStore`1
+    name: IUserEmailStore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.iuseremailstore-1
+  - name: <
+  - uid: Microsoft.AspNetCore.Identity.IdentityUser
+    name: IdentityUser
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.AspNetCore.Identity.IUserEmailStore`1
+    name: IUserEmailStore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.iuseremailstore-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Microsoft.AspNetCore.Identity.IdentityUser
+    name: IdentityUser
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.identityuser
+  - name: )
+- uid: Microsoft.AspNetCore.Identity.IUserEmailStore`1
+  commentId: T:Microsoft.AspNetCore.Identity.IUserEmailStore`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.iuseremailstore-1
+  name: IUserEmailStore<TUser>
+  nameWithType: IUserEmailStore<TUser>
+  fullName: Microsoft.AspNetCore.Identity.IUserEmailStore<TUser>
+  nameWithType.vb: IUserEmailStore(Of TUser)
+  fullName.vb: Microsoft.AspNetCore.Identity.IUserEmailStore(Of TUser)
+  name.vb: IUserEmailStore(Of TUser)
+  spec.csharp:
+  - uid: Microsoft.AspNetCore.Identity.IUserEmailStore`1
+    name: IUserEmailStore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.iuseremailstore-1
+  - name: <
+  - name: TUser
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.AspNetCore.Identity.IUserEmailStore`1
+    name: IUserEmailStore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.identity.iuseremailstore-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TUser
+  - name: )
+- uid: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting*
+  commentId: Overload:CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
+  href: CureMe.Areas.Identity.Pages.Account.RegisterModel.html#CureMe_Areas_Identity_Pages_Account_RegisterModel_NotTesting
+  name: NotTesting
+  nameWithType: RegisterModel.NotTesting
+  fullName: CureMe.Areas.Identity.Pages.Account.RegisterModel.NotTesting
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

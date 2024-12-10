@@ -32,7 +32,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ManageNavPages
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -72,7 +72,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Index
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -106,7 +106,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: Email
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -140,7 +140,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ChangePassword
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -174,7 +174,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DownloadPersonalData
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -208,7 +208,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DeletePersonalData
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -242,7 +242,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ExternalLogins
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -276,7 +276,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PersonalData
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -310,7 +310,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: TwoFactorAuthentication
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -344,7 +344,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: IndexNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -380,7 +380,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: EmailNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -416,7 +416,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ChangePasswordNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -452,7 +452,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DownloadPersonalDataNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -488,7 +488,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: DeletePersonalDataNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -524,7 +524,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: ExternalLoginsNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -560,7 +560,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PersonalDataNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -596,7 +596,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: TwoFactorAuthenticationNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
@@ -632,7 +632,7 @@ items:
   source:
     remote:
       path: CureMe/Areas/Identity/Pages/Account/Manage/ManageNavPages.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: PageNavClass
     path: ../Areas/Identity/Pages/Account/Manage/ManageNavPages.cs

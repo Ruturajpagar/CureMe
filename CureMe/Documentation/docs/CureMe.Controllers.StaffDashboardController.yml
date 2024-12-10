@@ -25,7 +25,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StaffDashboardController
     path: ../Controllers/StaffDashboardController.cs
@@ -281,7 +281,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: .ctor
     path: ../Controllers/StaffDashboardController.cs
@@ -325,7 +325,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: StaffDashBoard
     path: ../Controllers/StaffDashboardController.cs
@@ -356,7 +356,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: MyAssignedDoctors
     path: ../Controllers/StaffDashboardController.cs
@@ -387,7 +387,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: VerifyDoctor
     path: ../Controllers/StaffDashboardController.cs
@@ -428,7 +428,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: GetDoctorById
     path: ../Controllers/StaffDashboardController.cs
@@ -466,7 +466,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: UpdateDoctor
     path: ../Controllers/StaffDashboardController.cs
@@ -501,7 +501,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: SendEmailToDoctor
     path: ../Controllers/StaffDashboardController.cs
@@ -536,7 +536,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: VerifyDoctorPost
     path: ../Controllers/StaffDashboardController.cs
@@ -593,7 +593,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RemoveDoctor
     path: ../Controllers/StaffDashboardController.cs
@@ -634,7 +634,7 @@ items:
   source:
     remote:
       path: CureMe/Controllers/StaffDashboardController.cs
-      branch: documentation
+      branch: development
       repo: https://github.com/Ruturajpagar/CureMe.git
     id: RemoveDoctorPost
     path: ../Controllers/StaffDashboardController.cs
